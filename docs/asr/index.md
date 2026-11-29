@@ -5,10 +5,9 @@ last_update:
   date: 2026-11-26
   author: Shamsuddeen Hassan Muhammad
 ---
-
 # Automatic Speech Recognition (ASR)
 
-Automatic speech recognition (ASR) turns spoken audio into text. It is the most developed speech task for African languages and the gateway to the rest, because transcription is the bridge from a recording to something a machine can read.
+Automatic speech recognition (ASR) converts spoken audio into an equivalent text. It is the most developed speech task for African languages and the gateway to the rest, because transcription is the bridge from a recording to something a machine can read.
 
 This page covers the practical how-to:
 
@@ -54,7 +53,7 @@ Self-supervised models such as AfriHuBERT let a little labelled data go further,
 
 ASR datasets are usually distributed as a manifest: one record per utterance pointing at an audio file and its transcript, with the metadata a trainer needs. Keeping duration and sample rate in the manifest lets you filter and batch without re-reading every file. Each record is one line in the file, shown indented here for readability:
 
-```json
+```
 {
   "audio_filepath": "clips/hau_0001.wav",
   "text": "ina kwana, yaya gida?",
@@ -85,7 +84,7 @@ ASR datasets are usually distributed as a manifest: one record per utterance poi
 }
 ```
 
-The last group of fields records where the clip came from and how it was checked. `original_file` and `original_sample_rate` point at the archived recording the training copy was derived from, and `original_codec` says how it was stored ([Capture high, derive down](#capture-high-derive-down)). `source_recording_id`, `segment_index`, `segment_start` and `segment_end` place a clip cut from a longer recording within that recording, in seconds ([Segmenting long recordings](#segmenting-long-recordings)). `prompt_id` links a read clip to the sentence it was read from, and stays empty for spontaneous speech. The vote counts and `validation` record the outcome of [peer validation](#peer-validation-of-crowd-recordings). `timing` says whether the clip has word-level or only utterance-level timestamps ([Time alignment](#time-alignment-word-and-phoneme-timestamps)).
+The last group of fields records where the clip came from and how it was checked. `original*file*`* and `original`*`sample*rate*`* point at the archived recording the training copy was derived from, and `original`*`codec` says how it was stored ([Capture high, derive down](#capture-high-derive-down)). `source*recording*id`, `segment*index*`*, `segment`*`start` and `segment*end*`* place a clip cut from a longer recording within that recording, in seconds ([Segmenting long recordings](#segmenting-long-recordings)). `prompt`*`id` links a read clip to the sentence it was read from, and stays empty for spontaneous speech. The vote counts and `validation` record the outcome of [peer validation](#peer-validation-of-crowd-recordings). `timing` says whether the clip has word-level or only utterance-level timestamps ([Time alignment](#time-alignment-word-and-phoneme-timestamps)).
 
 Recording `speaker_id` is what lets you split train and test by speaker, which matters more than it looks: if the same voice appears in both, the reported error rate flatters the model, because it has heard that speaker before.
 
@@ -140,7 +139,7 @@ Read-speech projects usually run out of usable prompt text before they run out o
 - **Submission with a source and licence.** Each sentence comes with a statement of where it came from: the contributor wrote it, or it comes from a source whose licence is compatible with the planned release. Record this per sentence, not per batch.
 - **Peer review before use.** Other native speakers approve each sentence before anyone records it. Reviewers check spelling, orthography and diacritics against the project's conventions, whether the sentence sounds like something a person would say, offensive content, personal data such as real names and phone numbers, and whether it can be read aloud comfortably in one go.
 - **A per-language length limit.** Set a maximum in words or in characters, whichever suits the script and the morphology. A word count means little for a language that writes long agglutinated words, or one that does not separate words with spaces. Tie the limit to recording length: Common Voice, for example, caps recorded clips at 15 seconds ([Mozilla Common Voice, 2024](../references.md#mozilla-cv-clip-length-2024)).
-- **Provenance on every recording.** Give each accepted sentence an ID and carry that ID, with its source and licence, into every recording made from it. The prompt ID is also what lets you keep each sentence in only one split (see [Evaluation](#evaluation)), and it belongs in the lineage record described in [Data provenance and traceability](../2_data-collection/8_data-provenance-traceability.md#data-lineage).
+- **Provenance on every recording.** Give each accepted sentence an ID and carry that ID, with its source and licence, into every recording made from it. The prompt ID is also what lets you keep each sentence in only one split (see [Evaluation](#evaluation)), and it belongs in the lineage record described in [Data provenance and traceability](../2<em>data-collection/8</em>data-provenance-traceability.md#data-lineage).
 - **A licence that matches the release.** Common Voice accepts only public-domain sentences, because it releases its datasets under CC0 ([Mozilla Common Voice, n.d.](../references.md#mozilla-cv-playbook-text)). That rule follows from its release licence and is not a recommendation for yours: see [Licence selection](../legal-consent/index.md#licence-selection). A project releasing under an attribution or non-commercial licence should state the licence for contributed sentences up front and have contributors agree to it when they submit.
 
 The result is a prompt set written in the language rather than translated into it. Check the accepted pool for phonetic coverage as described in [TTS · Phonetic coverage](../text-to-speech/index.md#phonetic-coverage-what-enough-means-per-language-family).
@@ -151,7 +150,7 @@ The quality of the original recording is the ceiling for every copy made from it
 
 - **Capture and archive the original at a higher sample rate**, in a lossless format (WAV or another PCM container) where the capture path allows it. 48 kHz is a sensible choice, not a rule. Common Voice collects at 48 kHz, although it collects and releases MP3 rather than a lossless format, because MP3 is the most widely supported audio format on the web ([Ardila et al., 2020](../references.md#ardila-2020)).
 - **Derive the training copies at export.** Convert to 16 kHz mono for ASR training when you build a release. The original stays untouched, so a later TTS or speaker project can derive a different copy from the same recording.
-- **Process copies, never the original.** Loudness normalisation, silence trimming and resampling run on derived copies and never overwrite the archived file. Record each step in the transformation log ([Data provenance and traceability](../2_data-collection/8_data-provenance-traceability.md#a-transformation-log-that-travels-with-the-data)).
+- **Process copies, never the original.** Loudness normalisation, silence trimming and resampling run on derived copies and never overwrite the archived file. Record each step in the transformation log ([Data provenance and traceability](../2<em>data-collection/8</em>data-provenance-traceability.md#a-transformation-log-that-travels-with-the-data)).
 - **Record the codec when you cannot avoid a lossy one.** Browser and phone capture often produces Opus in WebM, AAC in M4A, or MP3. Store the codec, and the bitrate for a lossy one, with the original (in the manifest, as `original_codec` above, or in the provenance record), so later users know what the audio went through.
 - **Convert MP3 to PCM WAV before time-aligned annotation.** MP3 encoders and decoders add delay and padding samples at the start and end of a file. The LAME encoder writes the leading padding into a header tag that a decoder can use to trim it ([Taylor, 2000](../references.md#lame-tech-faq)). Decode once, with a decoder that reads the encoder tag and removes the leading delay, check that the decoded length matches the expected duration, and annotate the WAV. Otherwise timestamps from one tool may not line up with the audio played in another.
 
@@ -164,7 +163,7 @@ Interviews, radio programmes and field sessions arrive as files of an hour or mo
 - **Let silence detection suggest the cuts, and let a person decide.** Set a loudness threshold and a minimum pause length. Place each suggested cut in the middle of a pause, not at its edge, so the clip keeps a little room tone at both ends. A person then listens and confirms, moves or removes each cut. Never cut inside a word.
 - **Bound the clip length.** Set a minimum and a maximum segment length for the project. Merge very short fragments with a neighbour; split long turns at the next pause.
 - **Cut losslessly from the archived original**, then derive training copies from the clips as above.
-- **Store provenance on every clip:** the source recording ID and file name, the clip's index, and its start and end in seconds within the original. Keep the original until the clips have been checked against it. These fields let anyone trace a clip back to its source ([Data provenance and traceability](../2_data-collection/8_data-provenance-traceability.md#data-lineage)).
+- **Store provenance on every clip:** the source recording ID and file name, the clip's index, and its start and end in seconds within the original. Keep the original until the clips have been checked against it. These fields let anyone trace a clip back to its source ([Data provenance and traceability](../2<em>data-collection/8</em>data-provenance-traceability.md#data-lineage)).
 - **Check the segment boundaries.** Where the workflow is segment-then-transcribe, check that segments do not overlap, that no stretch of speech falls between two segments, and that the start and end times survive export unchanged.
 - **Plan for heavy files.** Measure each file's duration and size before assigning it, and flag the heavy ones. Annotators working on phones or on metered data should get short clips, or a precomputed waveform with streamed audio, rather than a two-hour file to download.
 
@@ -184,7 +183,7 @@ The transcription task plays the audio and gives the transcriber a text box, plu
 |---|---|
 | Annotator sees | One audio clip, loaded from the manifest's `audio_filepath`, so the same file feeds collection, transcription and training |
 | Annotator gives | (1) A verbatim transcript, following the guidelines; (2) the languages present; (3) any conditions heard |
-| Choice | Transcript: free text, required. Languages present: one or more, required, from the project's controlled ISO 639-3 list (for example `hau`, `eng`), plus `other_language_needs_review`. Conditions: one or more, optional: code-switching, overlapping speech, background noise, disfluency or false start, unclear (needs review) |
+| Choice | Transcript: free text, required. Languages present: one or more, required, from the project's controlled ISO 639-3 list (for example `hau`, `eng`), plus `other*language*needs_review`. Conditions: one or more, optional: code-switching, overlapping speech, background noise, disfluency or false start, unclear (needs review) |
 | Notes | The text box must accept the target script and its diacritics |
 
 ### Use drafts without losing the reference
@@ -198,7 +197,7 @@ The transcription interface should provide keyboard-controlled playback, adjusta
 - **Orthography and script.** Which convention applies (Latin vs. Ajami for Hausa, Ge'ez vs. Latin transliteration for Amharic). Mixing scripts within a single corpus teaches the model a bimodal spelling distribution that later inference cannot reproduce.
 - **Diacritic and tone marking.** Preserve fully, normalise to Unicode NFC, or strip, with the reasoning documented and enforced in evaluation. See the [non-Latin scripts in real UIs](../deployment/non-latin-scripts.md) chapter for the deployment-side implications.
 - **Canonical spelling list.** Maintain a living list of proper names, place names, loanwords and code-switched terms, visible during transcription and extended during adjudication. Inconsistent spellings inflate WER and CER and fragment the vocabulary; the same reviewed list can feed a TTS pronunciation lexicon.
-- **Languages present and code-switching notation.** Record every language heard in `languages_present`, chosen from a controlled list of ISO 639-3 codes limited to the languages expected in the project's country or region. Store codes such as `pcm` (Nigerian Pidgin), not free-text language names ([SIL International, n.d.](../references.md#iso-639-3)). ISO 639-3 gives a language and all its dialects one code, so if the project distinguishes varieties, record them in a separate field with a documented, project-defined list (as `language_varieties` does in the manifest above). Provide a controlled `other_language_needs_review` route for a missing language or variety, and resolve it during adjudication rather than inventing a new code. Mark the span-level switch using the project's inline-tag, separate-field or no-marking convention, and apply it consistently; the text equivalent is in [Sequence labelling](../sequence-labelling/index.md#language-identification-of-code-switched-text).
+- **Languages present and code-switching notation.** Record every language heard in `languages*present*`*, chosen from a controlled list of ISO 639-3 codes limited to the languages expected in the project's country or region. Store codes such as `pcm` (Nigerian Pidgin), not free-text language names ([SIL International, n.d.](../references.md#iso-639-3)). ISO 639-3 gives a language and all its dialects one code, so if the project distinguishes varieties, record them in a separate field with a documented, project-defined list (as `language`*`varieties` does in the manifest above). Provide a controlled `other*language*needs_review` route for a missing language or variety, and resolve it during adjudication rather than inventing a new code. Mark the span-level switch using the project's inline-tag, separate-field or no-marking convention, and apply it consistently; the text equivalent is in [Sequence labelling](../sequence-labelling/index.md#language-identification-of-code-switched-text).
 - **Disfluencies and false starts.** Verbatim transcription including fillers (`um`, `eh`, restarts) produces models that transcribe those tokens, which is useful for some downstream tasks and noise for others. Decide up front and document.
 - **Numbers, dates, abbreviations.** Written as spoken, in the target language. Same discipline as the [TTS chapter's normalisation section](../text-to-speech/index.md#text-preparation-and-normalisation).
 - **Speaker-turn overlaps.** Two speakers talking over each other: transcribe both with a turn marker, or split into per-speaker clips, or discard. Document the rule.
@@ -258,7 +257,7 @@ When many contributors record, a small review team cannot listen to every clip. 
 
 **Judge against a written criteria card.** Validators make a yes-or-no decision, so they need to know exactly what "yes" means. Derive the card from the same specification as the recording instructions and the threshold table, and keep it visible while people judge. A card you can copy and adapt:
 
-```text
+```
 Say YES only if all of these hold:
   - Every word is audible.
   - The speech matches the prompt exactly (read speech only).
@@ -285,13 +284,13 @@ The [agri-advisory speech layer](../agri-advisory/speech-layer.md#quality-contro
 
 ## Evaluation
 
-ASR is scored by error rate against a reference transcript. [Word Error Rate (WER)](https://en.wikipedia.org/wiki/Word_error_rate) is standard but punishes morphologically rich languages unfairly, since one wrong morpheme can mark a whole word wrong, so report [Character Error Rate (CER)](https://en.wikipedia.org/wiki/Word_error_rate#Character_error_rate) alongside it. CER is more forgiving and more informative for the agglutinative and tonal languages common on the continent. As always, a human listen to a sample catches failures, such as a systematically mis-transcribed dialect, that an aggregate error rate hides.
+ASR is scored by error rate against a reference transcript. [Word Error Rate (WER)](https://en.wikipedia.org/wiki/Word<em>error</em>rate) is standard but punishes morphologically rich languages unfairly, since one wrong morpheme can mark a whole word wrong, so report [Character Error Rate (CER)](https://en.wikipedia.org/wiki/Word<em>error</em>rate#Character<em>error</em>rate) alongside it. CER is more forgiving and more informative for the agglutinative and tonal languages common on the continent. As always, a human listen to a sample catches failures, such as a systematically mis-transcribed dialect, that an aggregate error rate hides.
 
 **Split by speaker and, for read speech, by prompt.** An error rate means something only if the test speakers and the test sentences are new to the model. For read or prompted corpora, no speaker and no prompt sentence should appear in more than one of train, dev and test: if the same sentence is read by one speaker in train and another in test, the model can score well by remembering the sentence rather than recognising the speech. When you keep several recordings of each sentence, split by connected components of shared speakers and prompts, and record in the dataset card how many recordings were dropped. The method and code are in [Data integrity · Read speech: keep speakers and prompts apart](../8_model-building/data-integrity.md#read-speech-keep-speakers-and-prompts-apart).
 
 Both rates are one function call each with `jiwer`, and computing them side by side makes the WER-versus-CER gap visible:
 
-```python
+```
 # pip install jiwer
 import jiwer
 
@@ -323,7 +322,7 @@ For a language covered by [Meta MMS](https://huggingface.co/facebook/mms-1b-all)
 ## What breaks: common failure modes
 
 - **Diacritic-flat transcripts, tone-flat model.** Transcribers dropped diacritics inconsistently and the model learned to omit them. Fix: audit tone marks in a batch review before continuing collection.
-- **Speaker or prompt leakage across splits.** Same speaker, or for read speech the same prompt sentence, in train and test; error rate flatters. Fix: split by `speaker_id` and `prompt_id`, not by clip, and assert that neither crosses a split (see [Evaluation](#evaluation)).
+- **Speaker or prompt leakage across splits.** Same speaker, or for read speech the same prompt sentence, in train and test; error rate flatters. Fix: split by `speaker*id*`* and `prompt`*`id`, not by clip, and assert that neither crosses a split (see [Evaluation](#evaluation)).
 - **Corpus-domain vs. deployment-domain gap.** Model trained on read speech, deployed on spontaneous WhatsApp voice notes; the error rate rises sharply. Fix: match training recording condition to deployment condition, or budget a domain-adaptation fine-tune.
 - **Systematic dialect blindness.** Aggregate CER looks acceptable; a per-dialect breakdown shows one variety far above the average error. Fix: per-dialect evaluation is not optional; if your target deployment covers multiple varieties, the corpus needs to too.
 - **Code-switching collapse.** Monolingual corpus, model fails immediately on real user code-switched input. Fix: include a proportion of code-switched examples in training, marked consistently.
