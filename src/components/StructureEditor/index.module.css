@@ -1743,3 +1743,65 @@
   line-height: 1;
 }
 .batchRemoveBtn:hover { color: var(--ifm-color-danger); }
+
+/* ── Confirm before creating a pull request ───────────────────────────── */
+
+.pendingHint {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ifm-color-content-secondary);
+  margin: 0;
+}
+
+.confirmOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.confirmPanel {
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  font-size: 0.9rem;
+}
+
+[data-theme='dark'] .confirmPanel {
+  background: #1b1b1d;
+  border: 1px solid #444950;
+}
+
+.confirmTitle {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+.confirmList {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.confirmWarning {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--ifm-color-warning);
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+  border-radius: 4px;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

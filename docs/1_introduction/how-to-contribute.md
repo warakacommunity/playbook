@@ -2,7 +2,7 @@
 sidebar_position: 3
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-11-29
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -13,8 +13,9 @@ You do not need to be a researcher: volunteers, students, community organisers a
 :::tip[Key points]
 
 - Anyone can contribute: a typo fix, a case study, an example or a translation all count.
-- Small edits: use the online editor or GitHub's web editor; no setup needed.
-- New chapters or multi-file changes: open an issue, then fork, build locally and open a pull request.
+- Text edits, on one page or several: use the online editor; no setup needed.
+- Finish all your edits before you submit: each submission creates one pull request.
+- New chapters or large changes: open an issue, then fork, build locally and open a pull request.
 - Write plainly and cite only real, verifiable sources.
 
 :::
@@ -36,22 +37,37 @@ There are three ways to make a change, from the quickest to the most hands-on. C
 
 | If you want to… | Use… | Needs |
 |------|------|-------|
-| Fix or edit text on a page | **The online editor** (below) | A GitHub account |
+| Fix or edit text on one page or several | **The online editor** (below) | A GitHub account and a fork (the editor guides you) |
 | Make a small change to one file | **GitHub's web editor** | A GitHub account |
-| Add a chapter or change several files | **Fork and pull request** | Git on your computer |
+| Write a chapter, or make large changes you want to preview | **Fork and pull request** | Git on your computer |
 
 ---
 
 ## Path 1: Edit on the site (easiest)
 
-Best for fixing typos, rewording a sentence, or adding a link. You never leave the browser.
+Best for fixing typos, rewording sentences, or adding links, on one page or several. You never leave the browser.
 
 1. Open the **[online editor](/?contribute=1)**.
 2. Sign in with GitHub when prompted. One click authorises you securely on GitHub, so nothing is ever typed into this site. This lets us credit your work and open the change under your name.
-3. Find the page you want to change and make your edit.
-4. Add a short note describing what you changed, then submit.
+3. Click **✎** next to a page, make your edit, and click **Save to changes**. The page is added to the **Pending changes** list.
+4. Repeat step 3 for every other page you want to change. If you move to another page without saving, your edit is added to the list for you.
+5. When you have finished **all** your edits, click **Submit as one PR** (the button also shows how many files are waiting).
+6. The editor lists every changed file and asks if you are sure. Choose **Keep editing** if you want to change more. If you are done, choose **Yes, I'm done: create the pull request**.
 
-The site opens a pull request for you automatically. A maintainer reviews it and merges. That is the whole process: no git, no setup.
+All the files in the list go into **one** pull request. None of your edits are sent to GitHub before you confirm in step 6. A maintainer reviews the pull request and merges it.
+
+:::warning[Finish all your edits before you submit]
+
+Each submission creates its own pull request. Anything you change later goes into a new, separate one. The editor always starts from the published version of a page, so it does not show edits from a pull request that is still waiting for review. If you need to change the same page again, wait until the first pull request is merged.
+
+:::
+
+A few things to know:
+
+- **Your fork.** If you cannot write to the main repository, the editor asks you to [fork it](https://github.com/warakacommunity/playbook/fork) the first time you submit. Wait a few seconds after forking, click **Retry** and confirm. Your pending changes are kept. Each submission goes on its own branch in your fork.
+- **Taking a break.** Pending changes are stored in your browser, so you can close the editor and continue later on the same device and browser. They are lost if you clear the site's data or use a private window.
+- **Changing your mind.** Click **↩** next to a file to drop it from the list, or **Clear all** to start again.
+- **If a page changed while you were editing.** The editor warns you before you submit, so that you do not undo someone else's work.
 
 :::note
 
@@ -61,7 +77,7 @@ If **Contribute** opens a new tab on `afriplaybook.waraka.org`, that is expected
 
 ## Path 2: Edit one file on GitHub
 
-Best for a small change when you would rather work on GitHub directly.
+Best for a small change to a single file when you would rather work on GitHub directly.
 
 1. Find the file in the repository. Chapters live under [`docs/`](https://github.com/warakacommunity/playbook/tree/main/docs).
 2. Click the **pencil icon** (Edit this file) at the top right of the file.
@@ -71,7 +87,7 @@ Best for a small change when you would rather work on GitHub directly.
 
 ## Path 3: Fork and pull request (for chapters and larger changes)
 
-Best for adding a new chapter or editing several files at once. This needs [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) on your computer. Even if you are new to git, you can follow these steps.
+Best for adding a new chapter or making large changes that you want to preview before submitting. This needs [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) on your computer. Even if you are new to git, you can follow these steps.
 
 ### Step 1: Open an issue first
 

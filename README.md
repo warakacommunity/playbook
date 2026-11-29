@@ -39,9 +39,9 @@ You can help by fixing a sentence, reviewing a chapter, translating a page, addi
 
 ### Three ways to contribute
 
-1. **Edit on the site (easiest).** Open the online editor from the site's **Contribute** menu, sign in with GitHub, make your change, add a short note, and submit. The site opens a pull request for you. You do not need git or any setup.
+1. **Edit on the site (easiest).** Open the online editor from the site's **Contribute** menu, sign in with GitHub, and edit one page or several. Submit once, when all your edits are done: they go into one pull request, and each later submission creates a separate one. You do not need git or any setup.
 2. **Edit one file on GitHub.** Find the file under [`docs/`](docs/), click the pencil icon, make your change, and click **Propose changes**. GitHub forks the repository for you.
-3. **Fork and pull request.** For new chapters or changes across several files. Open an issue with a short outline first, then fork, clone, run `yarn install --frozen-lockfile` and `yarn start`, write on a branch, run `yarn build`, and open a pull request.
+3. **Fork and pull request.** For new chapters or large changes. Open an issue with a short outline first, then fork, clone, run `yarn install --frozen-lockfile` and `yarn start`, write on a branch, run `yarn build`, and open a pull request.
 
 Full steps for all three are in [How to contribute](https://afriplaybook.waraka.org/introduction/how-to-contribute) on the site. [CONTRIBUTING.md](CONTRIBUTING.md) covers local setup and how the repository is put together.
 

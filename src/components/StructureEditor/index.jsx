@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM, { flushSync } from 'react-dom';
 import clsx from 'clsx';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
@@ -206,7 +206,14 @@ function structureToTree(nodes) {
   );
 }
 
-export function StructureEditorContent({ onClose }) {
+/** Small content fingerprint, used to notice when a page changed under a pending edit. */
+function fingerprint(text) {
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return `${text.length}-${h.toString(36)}`;
+}
+
+export function StructureEditorContent({ onClose: closeDialog }) {
   const { siteConfig } = useDocusaurusContext();
   const oauthClientId = siteConfig.customFields?.GITHUB_OAUTH_CLIENT_ID || '';
   const oauthProxyUrl    = siteConfig.customFields?.GITHUB_OAUTH_PROXY_URL || '';
@@ -251,6 +258,8 @@ export function StructureEditorContent({ onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(null);
   const [submitError, setSubmitError] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false); // "create one PR?" dialog
+  const [outdated, setOutdated] = useState([]);          // pending files that changed on main meanwhile
 
   const [expanded, setExpanded] = useState(new Set());
   const [activeForm, setActiveForm] = useState(null);
@@ -269,10 +278,14 @@ export function StructureEditorContent({ onClose }) {
   // Used to preview pending (not-yet-committed) images in the editor.
   const assetUris = useRef({});
 
+  // Fingerprints of published files as first loaded, keyed by path.
+  const baseHashes = useRef({});
+
   // Translation tab
   const [rightPanelTab, setRightPanelTab] = useState('edit'); // 'edit' | 'translate'
   const [translationLang, setTranslationLang] = useState('ha');
   const [translationHtml, setTranslationHtml] = useState('');
+  const [translationDirty, setTranslationDirty] = useState(false);
   const [translateKey, setTranslateKey] = useState(0);
   const [translating, setTranslating] = useState(false);
   const [translateError, setTranslateError] = useState('');
@@ -844,6 +857,10 @@ export function StructureEditorContent({ onClose }) {
   /* ── Change helpers ─────────────────────────────────────────────────── */
 
   function upsert(path, content) {
+    const withBase = (prev, change) => {
+      const baseHash = prev[path]?.baseHash || baseHashes.current[path];
+      return baseHash ? { ...change, baseHash } : change;
+    };
     // For markdown pages, extract any embedded base64 images into real files
     // co-located in an `images/` folder next to the page, and reference them by
     // a relative `images/<name>` path instead of bloating the page with data-URIs.
@@ -857,7 +874,7 @@ export function StructureEditorContent({ onClose }) {
         const baseName = path.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
         const { markdown, assets } = extractDataUriImages(normalized, baseName);
         setChanges(prev => {
-          const next = { ...prev, [path]: { op: 'upsert', content: markdown } };
+          const next = { ...prev, [path]: withBase(prev, { op: 'upsert', content: markdown }) };
           for (const a of assets) {
             const assetPath = `${dir}/${IMAGE_DIR}/${a.name}`;
             assetUris.current[assetPath] = `data:${a.contentType};base64,${a.base64}`;
@@ -867,10 +884,10 @@ export function StructureEditorContent({ onClose }) {
         });
         return;
       }
-      setChanges(prev => ({ ...prev, [path]: { op: 'upsert', content: normalized } }));
+      setChanges(prev => ({ ...prev, [path]: withBase(prev, { op: 'upsert', content: normalized }) }));
       return;
     }
-    setChanges(prev => ({ ...prev, [path]: { op: 'upsert', content } }));
+    setChanges(prev => ({ ...prev, [path]: withBase(prev, { op: 'upsert', content }) }));
   }
 
   /**
@@ -906,6 +923,7 @@ export function StructureEditorContent({ onClose }) {
     if (changes[path]?.op === 'upsert') return changes[path].content;
     if (pageCache[path]) return pageCache[path];
     const content = await fetchRawFile(path);
+    baseHashes.current[path] = fingerprint(content);
     setPageCache(prev => ({ ...prev, [path]: content }));
     return content;
   }
@@ -923,33 +941,37 @@ export function StructureEditorContent({ onClose }) {
   async function handleEditSection(node) {
     const indexPath = `${node.path}/index.md`;
     if (rightPanel?.path === indexPath && !rightPanel.fetching) return;
+    flushEdits();
     setRightPanel({ path: indexPath, htmlContent: null, frontmatter: '', fetching: true, dirty: false });
     setRightPanelTab('edit');
     setTranslationHtml('');
+    setTranslationDirty(false);
     try {
       const md = await getPageContent(indexPath);
       const { frontmatter, content } = splitFrontmatter(md);
-      setRightPanel({ path: indexPath, htmlContent: mdToHtml(resolveAssetsForDisplay(content, indexPath)), frontmatter, fetching: false, dirty: false });
+      openIfCurrent(indexPath, { path: indexPath, htmlContent: mdToHtml(resolveAssetsForDisplay(content, indexPath)), frontmatter, fetching: false, dirty: false });
     } catch {
       // File doesn't exist yet — open a blank starter (saved to pendingChanges on save)
       const starter = `---\nsidebar_label: ${JSON.stringify(node.label)}\nsidebar_position: 0\n---\n\n# ${node.label}\n\n`;
       const { frontmatter, content } = splitFrontmatter(starter);
-      setRightPanel({ path: indexPath, htmlContent: mdToHtml(content), frontmatter, fetching: false, dirty: true });
+      openIfCurrent(indexPath, { path: indexPath, htmlContent: mdToHtml(content), frontmatter, fetching: false, dirty: false });
     }
   }
 
   async function handleEditPage(node) {
     if (rightPanel?.path === node.path && !rightPanel.fetching) return;
+    flushEdits();
     setRightPanel({ path: node.path, htmlContent: null, frontmatter: '', fetching: true, dirty: false });
     setRightPanelTab('edit');
     setTranslationHtml('');
+    setTranslationDirty(false);
     try {
       const md = await getPageContent(node.path);
       const { frontmatter, content } = splitFrontmatter(md);
-      setRightPanel({ path: node.path, htmlContent: mdToHtml(resolveAssetsForDisplay(content, node.path)), frontmatter, fetching: false, dirty: false });
+      openIfCurrent(node.path, { path: node.path, htmlContent: mdToHtml(resolveAssetsForDisplay(content, node.path)), frontmatter, fetching: false, dirty: false });
     } catch (e) {
       setError(`Could not load page: ${e.message}`);
-      setRightPanel(null);
+      openIfCurrent(node.path, null);
     }
   }
 
@@ -960,6 +982,36 @@ export function StructureEditorContent({ onClose }) {
     setRightPanel(prev => ({ ...prev, dirty: false }));
   }
 
+  const hasUnsaved = !!auth && !!rightPanel && !rightPanel.fetching
+    && (rightPanel.dirty || (translationDirty && !!translationHtml.trim()));
+
+  /** Moves whatever is being typed into the pending changes, so nothing is lost. */
+  function flushEdits() {
+    if (!hasUnsaved) return;
+    if (rightPanel.dirty) saveRightPanel();
+    if (translationDirty && translationHtml.trim()) saveTranslation();
+  }
+
+  /** Shows a loaded page only if the user has not moved to another one meanwhile. */
+  function openIfCurrent(path, panel) {
+    setRightPanel(prev => (prev?.path === path ? panel : prev));
+  }
+
+  function onClose() {
+    if (submitting) return; // closing mid-submit would keep changes that were already sent
+    // flushSync so the pending changes reach localStorage before we unmount.
+    flushSync(() => flushEdits());
+    closeDialog();
+  }
+
+  // Closing the browser tab mid-edit cannot save in time, so ask first.
+  useEffect(() => {
+    if (!hasUnsaved) return undefined;
+    const warn = e => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [hasUnsaved]);
+
   function translationFilePath(docPath, lang) {
     return `i18n/${lang}/docusaurus-plugin-content-docs/current/${docPath.replace(/^docs\//, '')}`;
   }
@@ -968,6 +1020,7 @@ export function StructureEditorContent({ onClose }) {
     if (!rightPanel || !translationHtml.trim()) return;
     const md = htmlToMd(translationHtml);
     upsert(translationFilePath(rightPanel.path, translationLang), (rightPanel.frontmatter || '') + md + '\n');
+    setTranslationDirty(false);
   }
 
   async function gtTranslateBlock(text, tgtLang) {
@@ -1042,6 +1095,7 @@ export function StructureEditorContent({ onClose }) {
   }
 
   async function addPage(sectionNode, label) {
+    flushEdits();
     const slug = slugify(label);
     const position = sectionNode.children.length + 1;
     const path = `${sectionFolder(sectionNode)}/${slug}.md`;
@@ -1072,6 +1126,7 @@ export function StructureEditorContent({ onClose }) {
   }
 
   async function addChapter(sectionNode, label) {
+    flushEdits();
     const folder = slugify(label);
     const pagePath = `docs/${folder}/index.md`;
     try {
@@ -1175,6 +1230,26 @@ export function StructureEditorContent({ onClose }) {
 
   /* ── Submit ─────────────────────────────────────────────────────────── */
 
+  /** Gathers every edit, then asks before anything is sent to GitHub. */
+  function requestSubmit() {
+    if (!auth?.token) { setSubmitError('Connect your GitHub account first.'); return; }
+    flushEdits();
+    setSubmitError('');
+    setConfirmOpen(true);
+  }
+
+  // While asking, check whether any edited page has changed on main meanwhile.
+  useEffect(() => {
+    if (!confirmOpen) { setOutdated([]); return undefined; }
+    let cancelled = false;
+    const tracked = Object.entries(changes).filter(([, c]) => c.baseHash);
+    Promise.all(tracked.map(([path, c]) => fetchRawFile(path, { cache: 'no-store' })
+      .then(text => (fingerprint(text) !== c.baseHash ? path : null))
+      .catch(() => null)))
+      .then(paths => { if (!cancelled) setOutdated(paths.filter(Boolean)); });
+    return () => { cancelled = true; };
+  }, [confirmOpen, changes]);
+
   async function handleSubmit() {
     if (!auth?.token) { setSubmitError('Connect your GitHub account first.'); return; }
     const changeList = Object.entries(changes).map(([path, c]) => ({ path, ...c }));
@@ -1204,6 +1279,7 @@ export function StructureEditorContent({ onClose }) {
       setSubmitError(e.message);
     } finally {
       setSubmitting(false);
+      setConfirmOpen(false);
     }
   }
 
@@ -1245,6 +1321,9 @@ export function StructureEditorContent({ onClose }) {
                 View PR #{success.number} on GitHub →
               </a>
               <p className={styles.successNote}>A maintainer will review and merge your changes. Thank you!</p>
+              <p className={styles.successNote}>
+                Any further edit you submit from here will be a new, separate pull request.
+              </p>
               <button className={styles.closeSuccessBtn} onClick={onClose}>Close</button>
             </div>
           ) : (
@@ -1397,6 +1476,9 @@ export function StructureEditorContent({ onClose }) {
                           Clear all
                         </button>
                       </div>
+                      <p className={styles.pendingHint}>
+                        Keep editing other pages. Everything listed here goes into one pull request when you submit.
+                      </p>
                       <ul className={styles.changeList}>
                         {pendingList.map(c => (
                           <li key={c.path} className={styles.changeItem}>
@@ -1443,7 +1525,7 @@ export function StructureEditorContent({ onClose }) {
                             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                               <button
                                 className={clsx('button', styles.primaryButton)}
-                                onClick={handleSubmit}
+                                onClick={requestSubmit}
                                 disabled={submitting}
                                 style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
                                 type="button"
@@ -1540,7 +1622,7 @@ export function StructureEditorContent({ onClose }) {
                           <div style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
                             <button
                               className={clsx('button', styles.primaryButton)}
-                              onClick={handleSubmit}
+                              onClick={requestSubmit}
                               disabled={submitting}
                               style={{ flex: 1 }}
                               type="button"
@@ -1565,12 +1647,12 @@ export function StructureEditorContent({ onClose }) {
                     <button className={styles.cancelBtn} onClick={onClose} type="button">Close</button>
                     <button
                       className={styles.submitBtn}
-                      onClick={handleSubmit}
-                      disabled={submitting || pendingList.length === 0 || !auth}
-                      title={!auth ? 'Connect GitHub first' : pendingList.length === 0 ? 'No changes to submit' : ''}
+                      onClick={requestSubmit}
+                      disabled={submitting || (pendingList.length === 0 && !hasUnsaved) || !auth}
+                      title={!auth ? 'Connect GitHub first' : pendingList.length === 0 && !hasUnsaved ? 'No changes to submit' : 'Submit every pending change as one pull request'}
                       type="button"
                     >
-                      {submitting ? 'Creating PR…' : `Submit${pendingList.length > 0 ? ` (${pendingList.length})` : ''} as PR`}
+                      {submitting ? 'Creating PR…' : `Submit${pendingList.length > 0 ? ` (${pendingList.length})` : ''} as one PR`}
                     </button>
                   </div>
                 </div>}
@@ -1638,7 +1720,7 @@ export function StructureEditorContent({ onClose }) {
                           <button
                             className={styles.rightPanelCloseBtn}
                             type="button"
-                            onClick={() => setRightPanel(null)}
+                            onClick={() => { flushEdits(); setRightPanel(null); }}
                             title="Close editor"
                           >
                             ✕
@@ -1673,7 +1755,7 @@ export function StructureEditorContent({ onClose }) {
                             <select
                               className={styles.translateLangSelect}
                               value={translationLang}
-                              onChange={e => { setTranslationLang(e.target.value); setTranslationHtml(''); setTranslateError(''); }}
+                              onChange={e => { flushEdits(); setTranslationLang(e.target.value); setTranslationHtml(''); setTranslationDirty(false); setTranslateError(''); }}
                             >
                               <option value="ha">Hausa</option>
                               <option value="am">Amharic</option>
@@ -1737,7 +1819,7 @@ export function StructureEditorContent({ onClose }) {
                                 <WysiwygEditor
                                   key={`${rightPanel.path}-${translationLang}-${translateKey}`}
                                   initialHtml={translationHtml}
-                                  onChange={html => setTranslationHtml(html)}
+                                  onChange={html => { setTranslationHtml(html); setTranslationDirty(true); }}
                                 />
                                 {!auth && (
                                   <div className={styles.editorLockOverlay}>
@@ -1758,7 +1840,8 @@ export function StructureEditorContent({ onClose }) {
                     <span className={styles.rightPanelPlaceholderIcon}>📄</span>
                     <p>Click <strong>✎</strong> next to any page to edit its content here.</p>
                     <p className={styles.rightPanelPlaceholderHint}>
-                      Changes are saved locally. Close and reopen this dialog anytime without losing your work.
+                      Edit as many pages as you like: they are collected in this browser and go into one pull request when you submit.
+                      You can close and reopen this dialog without losing your work.
                     </p>
                   </div>
                 )}
@@ -1791,6 +1874,50 @@ export function StructureEditorContent({ onClose }) {
             {fullscreen ? 'Exit full screen' : 'Full screen'}
           </button>
         </div>
+
+        {/* Confirm before creating the pull request */}
+        {confirmOpen && (
+          <div className={styles.confirmOverlay}>
+            <div className={styles.confirmPanel} role="alertdialog" aria-modal="true" aria-labelledby="confirm-pr-title" aria-describedby="confirm-pr-text">
+              <h3 id="confirm-pr-title" className={styles.confirmTitle}>Are you sure you want to create a pull request?</h3>
+              <div id="confirm-pr-text">
+                <p>
+                  {pendingList.length === 1
+                    ? 'This file will be sent for review in one pull request:'
+                    : `All ${pendingList.length} files below will be sent for review together in one pull request:`}
+                </p>
+                <ul className={`${styles.changeList} ${styles.confirmList}`}>
+                  {pendingList.map(c => (
+                    <li key={c.path} className={styles.changeItem}>
+                      <span className={`${styles.changeOp} ${c.op === 'delete' ? styles.opDelete : styles.opUpsert}`}>
+                        {c.op === 'delete' ? '–' : '+'}
+                      </span>
+                      <span className={styles.changePath} title={c.path}>{c.path.replace('docs/', '')}</span>
+                    </li>
+                  ))}
+                </ul>
+                {outdated.length > 0 && (
+                  <p className={styles.confirmWarning}>
+                    <strong>Changed on the site since you started editing:</strong> {outdated.map(p => p.replace('docs/', '')).join(', ')}.
+                    {' '}Submitting may undo that newer text. To be safe, keep editing, copy your text, undo the page with ↩, and redo your edit on the new version.
+                  </p>
+                )}
+                <p>
+                  <strong>Have you finished editing?</strong> Any change you make after this will need another, separate pull request.
+                  If you have more pages to change, choose <em>Keep editing</em>; nothing is sent yet.
+                </p>
+              </div>
+              <div className={styles.confirmActions}>
+                <button type="button" autoFocus className={clsx('button', styles.secondaryButton)} onClick={() => setConfirmOpen(false)} disabled={submitting}>
+                  Keep editing
+                </button>
+                <button type="button" className={clsx('button', styles.primaryButton)} onClick={handleSubmit} disabled={submitting || pendingList.length === 0}>
+                  {submitting ? 'Creating PR…' : "Yes, I'm done: create the pull request"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Upload preview overlay */}
         {uploadPreview && (

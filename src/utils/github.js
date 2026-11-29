@@ -139,8 +139,8 @@ export async function verifyGitHubToken(token) {
   return { username: user.login, avatarUrl: user.avatar_url, name: user.name || user.login };
 }
 
-export async function fetchRawFile(filePath) {
-  const res = await fetch(`${RAW}/${filePath}`);
+export async function fetchRawFile(filePath, opts) {
+  const res = await fetch(`${RAW}/${filePath}`, opts);
   if (!res.ok) throw new Error(`Cannot fetch ${filePath}: ${res.status}`);
   return res.text();
 }
@@ -269,141 +269,124 @@ export async function fetchDocsTree(token) {
   return { files, cats };
 }
 
-export async function createStructurePR({ token, changes, prTitle, prBody }) {
-  try {
-    const user = await ghFetch('/user', token);
-    const userLogin = user.login;
+/** Thrown when the contributor has neither write access nor a fork yet. */
+function forkRequiredError(userLogin) {
+  return new Error(
+    `You don't have write access to the main repository.\n\n` +
+    `To contribute publicly, please:\n\n` +
+    `1️⃣  Fork the repository:\n` +
+    `   https://github.com/${OWNER}/${REPO}/fork\n\n` +
+    `2️⃣  Wait 10-15 seconds for the fork to be created\n\n` +
+    `3️⃣  Return to this window and submit your PR again\n\n` +
+    `Your fork will be available at:\n` +
+    `https://github.com/${userLogin}/${REPO}`
+  );
+}
 
-    let targetRepoOwner = OWNER;
-    let targetRepoName = REPO;
-    let useFork = false;
-    let defaultBranch = BASE_BRANCH;
-    let hasWriteAccess = false;
+/**
+ * Commits every change as ONE commit on a NEW branch of `repo` ("owner/name"),
+ * starting from `baseCommitSha`. Nothing is visible on GitHub until the final
+ * ref call, so a failure part-way leaves no half-finished branch behind.
+ */
+async function commitToNewBranch({ token, repo, branch, baseCommitSha, changes, message }) {
+  const baseCommit = await ghFetch(`/repos/${repo}/git/commits/${baseCommitSha}`, token);
 
-    // Check if user has write access to the main repo
-    try {
-      const repo = await ghFetch(`/repos/${OWNER}/${REPO}`, token);
-      // Check if user has push permission (write access)
-      hasWriteAccess = repo.permissions?.push === true;
-    } catch {
-      hasWriteAccess = false;
-    }
-
-    if (!hasWriteAccess) {
-      // No write access to main repo; check for fork
-      try {
-        const fork = await ghFetch(`/repos/${userLogin}/${REPO}`, token);
-        if (fork?.fork) {
-          targetRepoOwner = userLogin;
-          useFork = true;
-          defaultBranch = fork.default_branch || BASE_BRANCH;
-        } else {
-          throw new Error('user-no-fork');
-        }
-      } catch (forkError) {
-        // Fork doesn't exist
-        throw new Error(
-          `You don't have write access to the main repository.\n\n` +
-          `To contribute publicly, please:\n\n` +
-          `1️⃣  Fork the repository:\n` +
-          `   https://github.com/${OWNER}/${REPO}/fork\n\n` +
-          `2️⃣  Wait 10-15 seconds for the fork to be created\n\n` +
-          `3️⃣  Return to this window and submit your PR again\n\n` +
-          `Your fork will be available at:\n` +
-          `https://github.com/${userLogin}/${REPO}`
-        );
-      }
-    }
-
-    const branch = `structure/edit-${Date.now().toString(36)}`;
-
-    // If using fork, use contents API (write to default branch directly)
-    if (useFork) {
-      for (const change of changes) {
-        if (change.op === 'delete') {
-          const existing = await ghFetch(
-            `/repos/${targetRepoOwner}/${targetRepoName}/contents/${change.path}?ref=${defaultBranch}`,
-            token
-          );
-          await ghFetch(`/repos/${targetRepoOwner}/${targetRepoName}/contents/${change.path}`, token, {
-            method: 'DELETE',
-            body: JSON.stringify({
-              message: `delete: ${change.path}`,
-              sha: existing.sha,
-            }),
-          });
-        } else {
-          let existing = null;
-          try {
-            existing = await ghFetch(
-              `/repos/${targetRepoOwner}/${targetRepoName}/contents/${change.path}?ref=${defaultBranch}`,
-              token
-            );
-          } catch {
-            // File doesn't exist yet
-          }
-
-          await ghFetch(`/repos/${targetRepoOwner}/${targetRepoName}/contents/${change.path}`, token, {
-            method: 'PUT',
-            body: JSON.stringify({
-              message: `${change.op === 'add' ? 'add' : 'edit'}: ${change.path}`,
-              // Binary images arrive already base64-encoded; text must be encoded here.
-              content: change.encoding === 'base64' ? change.content : encodeBase64(change.content),
-              sha: existing?.sha,
-            }),
-          });
-        }
-      }
-    } else {
-      // Use tree API for main repo (owner only)
-      const ref = await ghFetch(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, token);
-      const baseCommitSha = ref.object.sha;
-      const baseCommit = await ghFetch(`/repos/${OWNER}/${REPO}/git/commits/${baseCommitSha}`, token);
-
-      // Binary images (encoding: 'base64') can't ride along as inline tree `content`
-      // (the trees API treats it as UTF-8 text) — upload them as blobs and reference the sha.
-      const treeEntries = await Promise.all(
-        changes
-          .filter(c => c.op !== 'delete')
-          .map(async c => {
-            if (c.encoding === 'base64') {
-              const blob = await ghFetch(`/repos/${OWNER}/${REPO}/git/blobs`, token, {
-                method: 'POST',
-                body: JSON.stringify({ content: c.content, encoding: 'base64' }),
-              });
-              return { path: c.path, mode: '100644', type: 'blob', sha: blob.sha };
-            }
-            return { path: c.path, mode: '100644', type: 'blob', content: c.content };
-          }),
-      );
-
-      const treeResult = await ghFetch(`/repos/${OWNER}/${REPO}/git/trees`, token, {
-        method: 'POST',
-        body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: treeEntries }),
-      });
-
-      const newCommit = await ghFetch(`/repos/${OWNER}/${REPO}/git/commits`, token, {
-        method: 'POST',
-        body: JSON.stringify({ message: prTitle, tree: treeResult.sha, parents: [baseCommitSha] }),
-      });
-
-      await ghFetch(`/repos/${OWNER}/${REPO}/git/refs`, token, {
-        method: 'POST',
-        body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: newCommit.sha }),
-      });
-    }
-
-    // Create PR from fork/branch to main repo
-    const prHead = useFork ? `${targetRepoOwner}:${defaultBranch}` : branch;
-    const pr = await ghFetch(`/repos/${OWNER}/${REPO}/pulls`, token, {
-      method: 'POST',
-      body: JSON.stringify({ title: prTitle, head: prHead, base: BASE_BRANCH, body: prBody }),
-    });
-
-    return { number: pr.number, url: pr.html_url, branch: defaultBranch };
-  } catch (error) {
-    throw error;
+  // Deleting a path that is not in the base tree is an API error, so drop those.
+  let basePaths = null;
+  if (changes.some(c => c.op === 'delete')) {
+    const base = await ghFetch(`/repos/${repo}/git/trees/${baseCommit.tree.sha}?recursive=1`, token);
+    basePaths = new Set(base.tree.map(f => f.path));
   }
+
+  // Binary images (encoding: 'base64') can't ride along as inline tree `content`
+  // (the trees API treats it as UTF-8 text) — upload them as blobs and reference the sha.
+  const entries = await Promise.all(
+    changes
+      .filter(c => c.op !== 'delete' || basePaths.has(c.path))
+      .map(async c => {
+        const entry = { path: c.path, mode: '100644', type: 'blob' };
+        if (c.op === 'delete') return { ...entry, sha: null };
+        if (c.encoding !== 'base64') return { ...entry, content: c.content };
+        const blob = await ghFetch(`/repos/${repo}/git/blobs`, token, {
+          method: 'POST',
+          body: JSON.stringify({ content: c.content, encoding: 'base64' }),
+        });
+        return { ...entry, sha: blob.sha };
+      }),
+  );
+  if (entries.length === 0) throw new Error('There is nothing to submit: the deleted pages are not in the playbook.');
+
+  const tree = await ghFetch(`/repos/${repo}/git/trees`, token, {
+    method: 'POST',
+    body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: entries }),
+  });
+  const commit = await ghFetch(`/repos/${repo}/git/commits`, token, {
+    method: 'POST',
+    body: JSON.stringify({ message, tree: tree.sha, parents: [baseCommitSha] }),
+  });
+  await ghFetch(`/repos/${repo}/git/refs`, token, {
+    method: 'POST',
+    body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.sha }),
+  });
+}
+
+/**
+ * Submits all `changes` as exactly one pull request: one new branch, one commit.
+ * Contributors without write access get the branch on their fork; the fork's own
+ * `main` is never written to, so a later submission is a clean, separate PR.
+ */
+export async function createStructurePR({ token, changes, prTitle, prBody }) {
+  const { login } = await ghFetch('/user', token);
+
+  let hasWriteAccess = false;
+  try {
+    const repo = await ghFetch(`/repos/${OWNER}/${REPO}`, token);
+    hasWriteAccess = repo.permissions?.push === true;
+  } catch { /* treat as no write access */ }
+
+  let repo = `${OWNER}/${REPO}`;
+  let forkDefaultBranch = BASE_BRANCH;
+  if (!hasWriteAccess) {
+    let fork = null;
+    try {
+      fork = await ghFetch(`/repos/${login}/${REPO}`, token);
+    } catch (e) {
+      if (e.status !== 404) throw e;
+    }
+    if (!fork?.fork) throw forkRequiredError(login);
+    repo = fork.full_name || `${login}/${REPO}`;
+    forkDefaultBranch = fork.default_branch || BASE_BRANCH;
+  }
+
+  const branch = `contribute/edit-${Date.now().toString(36)}`;
+  const commitArgs = { token, repo, branch, changes, message: prTitle };
+  const ref = await ghFetch(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, token);
+
+  try {
+    // Forks share git objects with the main repo, so the branch can start from
+    // the latest published commit even when the fork itself is out of date.
+    await commitToNewBranch({ ...commitArgs, baseCommitSha: ref.object.sha });
+  } catch (e) {
+    if (hasWriteAccess || ![403, 404, 409, 422].includes(e.status)) throw e;
+    // GitHub can refuse that (for example when newer workflow files are missing
+    // from the fork). Start from the last commit the fork shares with us instead.
+    const cmp = await ghFetch(
+      `/repos/${OWNER}/${REPO}/compare/${BASE_BRANCH}...${login}:${forkDefaultBranch}`, token,
+    );
+    await commitToNewBranch({ ...commitArgs, baseCommitSha: cmp.merge_base_commit.sha });
+  }
+
+  const pr = await ghFetch(`/repos/${OWNER}/${REPO}/pulls`, token, {
+    method: 'POST',
+    body: JSON.stringify({
+      title: prTitle,
+      head: hasWriteAccess ? branch : `${login}:${branch}`,
+      base: BASE_BRANCH,
+      body: prBody,
+    }),
+  });
+
+  return { number: pr.number, url: pr.html_url, branch };
 }
 
 /**
