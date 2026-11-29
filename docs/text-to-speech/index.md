@@ -5,10 +5,9 @@ last_update:
   date: 2026-11-26
   author: Shamsuddeen Hassan Muhammad
 ---
-
 # Text-to-Speech
 
-Text-to-speech (TTS) is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio. A good TTS voice makes a language usable by people who cannot read it or cannot see a screen. This matters a great deal where literacy and connectivity vary widely.
+**Text-to-speech (TTS) **is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio. A good TTS voice makes a language usable by people who cannot read it or cannot see a screen. This matters a great deal where literacy and connectivity vary widely.
 
 TTS is data-hungry in a particular way. It needs not just a lot of speech, but very clean, consistent speech from voices you have the right to reproduce. This chapter covers the data shape, the recording pipeline, text preparation, annotation and consent, quality assurance during collection, and evaluation.
 
@@ -37,7 +36,7 @@ BibleTTS is the model African resource here. It offers up to 86 hours of clean s
 
 The common layout, popularised by the LJSpeech dataset, is a folder of single-speaker WAV files and one metadata file linking each clip to its text. A pipe-separated file holds the original text and a normalised, spoken-form version side by side. Numbers, dates and abbreviations must be written as they are actually said before the model ever sees them:
 
-```text
+```
 # metadata.csv:  clip_id | original text | normalized (spoken) text
 yor_0001|Ó dé ní aago 8.|Ó dé ní aago mẹ́jọ.
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.
@@ -140,7 +139,7 @@ A TTS corpus needs cleaner audio than an ASR corpus. Ask for a quiet background,
 
 ## Evaluation
 
-TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean_opinion_score): listeners rate samples for naturalness, usually on a 1 to 5 scale. Intelligibility tests then check whether listeners can actually understand the output.
+TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean<em>opinion</em>score): listeners rate samples for naturalness, usually on a 1 to 5 scale. Intelligibility tests then check whether listeners can actually understand the output.
 
 Objective measures such as Mel-Cepstral Distortion exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md).
 
