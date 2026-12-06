@@ -6,16 +6,15 @@ last_update:
   date: 2026-11-26
   author: Shamsuddeen Hassan Muhammad
 ---
-
 # Introduction
 
 > The bullet was the means of the physical subjugation. Language was the means of the spiritual subjugation.
->
+> 
 > Ngũgĩ wa Thiong'o, *Decolonising the Mind: The Politics of Language in African Literature* (1986)
 
 Africa is home to almost a third of the world's living languages: about 2,140 of the roughly 7,160 spoken on Earth ([Ethnologue, 2024](../references.md#ethnologue-2024)). Most of them remain out of reach of the systems now reshaping how the rest of the world reads, writes, searches, translates and speaks. Even the best-supported, such as Swahili, Hausa and Amharic, lag far behind high-resource languages.
 
-When a language model mangles Yorùbá, Chichewa or Wolof, the cause is usually not the model but the data. The text and speech these systems learn from barely exist in a usable form.
+When a language model mangles Yorùbá, Chichewa or Wolof, the cause is usually not the model but the data. The text and speech these systems learn from barely exist in a usable form.[https://scholar.google.com/scholar?hl](https://scholar.google.com/scholar?hl)
 
 :::tip[Key points]
 
@@ -90,7 +89,7 @@ If the AfriPlaybook informs your research, teaching, or project, please cite it.
 
 **BibTeX:**
 
-```bibtex
+```
 @misc{waraka2026playbook,
   author       = {{Waraka Community}},
   title        = {AfriPlaybook: A Practical Guide to Building High-Quality Datasets for African Languages},
