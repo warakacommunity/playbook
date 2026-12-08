@@ -5,10 +5,20 @@ last_update:
   date: 2026-11-26
   author: Tadesse Destaw
 ---
-
 # Document AI
 
-Document AI turns images of documents into machine-readable text and structure. It is where vision meets language, and for African languages it carries a special weight, because it unlocks two things at once: the printed and handwritten material that holds much of the world's African-language text, and the historical and cultural record kept in scripts that mainstream tools ignore. Optical character recognition (OCR) for African scripts lags behind Latin-script languages, held back by script complexity and scarce data ([Fidel, 2025](../references.md#fidel-2025)).
+Understanding documents is a difficult task for both industry and research. Documents are available in a variety of formats, from digitally generated files to scanned copies. Invoices, receipts, resumes, scientific publications, and other documents fall under this category. The complexity of understanding documents  is increased by the variety of formats, layouts, document quality, and intricate template structures, even though the essential information included in these documents is usually communicated through Natural language.
+
+Companies currently use time-consuming, labor-intensive methods to extract information from documents, which results in high expenses. These strategies mostly rely on clasical machine learning methods  that require a lot of human labor and produce inadequate outcomes, especially when working with visually rich documents.Large deep learning language models like BERT  or RoBERTa are also ineffiecent since they mainly rely on the textual information.
+
+Emerging as a novel method, Document AI or Document
+Intelligence  aims to address the aforementioned challenges  by leveraging computer vision and natural language processing techniques to automatically analyze documents.
+
+Document AI turns images of documents into machine-readable text and structure. It is where vision meets language, and for African languages it carries a special weight, because it unlocks two things at once: the printed and handwritten material that holds much of the world's African-language text, and the historical and cultural record kept in scripts that mainstream tools ignore. Optical character recognition (OCR) for African scripts lags behind Latin-script languages, held back by script complexity and scarce data ([Fidel, 2025](../references.md#fidel-2025)).
+
+![overview of document AI](images/index-1eg28yk1y50.png)
+
+figure ...Overview of document AI
 
 :::tip[Key points]
 
