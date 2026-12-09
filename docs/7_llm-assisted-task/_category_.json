@@ -1,8 +1,10 @@
 {
   "label": "7. LLM-Assisted and Synthetic Data Generation",
   "position": 7,
+  "collapsible": true,
+  "collapsed": true,
   "link": {
-    "type": "generated-index",
-    "description": "Learn about LLM-Assisted and Synthetic Data Generation"
+    "type": "doc",
+    "id": "index"
   }
 }
