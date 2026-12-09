@@ -5,27 +5,27 @@ last_update:
   date: 2026-11-26
   author: Tadesse Destaw
 ---
-
 # Image Data
 
 Image data covers the vision tasks where the input is a still picture: deciding what an image shows, locating objects within it, and outlining their exact shapes. Computer vision is less language-dependent than the rest of this playbook, but it is no less African, because the questions that matter on the continent are specific to it. A survey of computer-vision research in Africa found forests, plants and agriculture to be the most prominent applications, with medical imaging also among the recurring topics. Researchers named limited access to African datasets as one of the main barriers, the same data scarcity that limits African NLP ([State of CV in Africa, 2024](../references.md#cv-africa-2024)).
 
 :::tip[Key points]
 
-- Image tasks differ in how finely they label, but share one pipeline: rights, capture, scheme, agreement, licence.
+- Image tasks differ in how finely they label, but share one pipeline: deployment, rights, capture, scheme, agreement, testing, licence.
 - Agriculture, health and the environment are the high-value African domains, and open labelled data there is scarce.
 - Widely used image collections under-represent Africa, so models trained on them do worse on African images.
+- Test on new sites and seasons, not only held-out images: models that do well where they were trained often fail where they were not.
 - Choose the cheapest annotation shape that still gives the measurement you need; changing it later means re-annotating.
 - Name one shape per class, and check that it survives export to your release format.
 
 :::
 
-This chapter covers three image tasks, plus keypoint annotation:
+**This chapter walks through an image dataset project from start to finish:**
 
-- **[Classification](./classification.md)**: assigning a label to a whole image.
-- **[Object detection](./object-detection.md)**: locating and labelling objects with boxes.
-- **[Segmentation](./segmentation.md)**: outlining objects or regions pixel by pixel.
-- **[Keypoints and pose](./keypoints-pose.md)**: marking named points and skeletons on people, animals and plants.
+- Defining image tasks: what classification, detection and segmentation each answer, and the questions to settle before collecting.
+- Collecting & preparing image data: sources, capture protocols, selection, cleaning and deduplication.
+- Annotation: annotators, tools, model-assisted labelling, agreement and quality control.
+- Example tasks: classification (a label for the whole image), object detection (boxes around objects), segmentation (outlines pixel by pixel) and keypoints and pose (named points and skeletons on people, animals and plants).
 
 ## What the three tasks share
 
