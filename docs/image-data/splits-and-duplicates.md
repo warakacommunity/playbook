@@ -3,7 +3,7 @@ title: Splits and near-duplicates
 sidebar_position: 10
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Seid Muhie Yimam
 ---
 
@@ -18,6 +18,7 @@ The general rule is in [Data integrity](../8_model-building/data-integrity.md#pr
 - Remove or group near-duplicates first, using file hashes, perceptual hashes and embeddings, and review pairs by hand.
 - Split by a grouping key (site, device, photographer, session, subject), not at random.
 - Split video by whole video, never by frame.
+- Keep an in-distribution and an out-of-distribution test set, and report the gap between them.
 - Release the split file, freeze the test set, and report results per group.
 
 :::
@@ -62,6 +63,27 @@ A grouping key is the thing a model should not be allowed to recognise. Ask what
 | Source document or page | Scanned documents or forms | Paper, ink, layout, handwriting |
 
 When the claim is "works in new districts", split by district even if the site key is finer. When several keys matter, link them: any two images that share a site or a device go to the same side, as in the speaker-and-prompt graph for read speech. If that leaves one giant group, split on the most important key and report results per value of the others. For satellite and aerial tiles, neighbouring tiles share the same ground, so split by region rather than by tile, as [Splits that respect geography](./large-imagery.md#splits-that-respect-geography) explains.
+
+## Test in-distribution and out-of-distribution
+
+A grouped split tells you whether the model works on new sites; it does not tell you how much it loses there. Keep two test sets and report both:
+
+- **In-distribution (ID):** held-out images from sites, devices and seasons the model was trained on.
+- **Out-of-distribution (OOD):** images from sites, devices or seasons it has never seen, grouped as in [Choose the grouping key](#choose-the-grouping-key).
+
+The gap between the two is the number your users care about. Across the WILDS benchmark, which includes shifts across camera traps, across hospitals and across time and place in satellite imagery, standard training gave substantially lower OOD than ID performance ([Koh et al., 2021](../references.md#koh-2021)).
+
+Name the kind of shift you are testing, because each needs a different test set:
+
+| Shift | What changes | Image example | How to test |
+|---|---|---|---|
+| Covariate shift | The look of the images | A new camera site with different background, light and vegetation | Hold out whole sites or devices |
+| Subpopulation shift | The mix of classes | One park has mostly zebra, another mostly impala | Report results per site, not only pooled |
+| Temporal shift | Conditions over time | Dry season to rainy season; a new phone model | Train on earlier dates, test on later ones |
+
+Pooled accuracy can hide all three. Report results per site, device and season, and state which test set every headline number comes from.
+
+When the model will serve one known deployment, such as one national park or one hospital, the best training data may be a subset matched to that deployment rather than everything available. In the DataS³ benchmark, which includes camera traps and other image domains, expert-curated deployment-specific subsets outperformed training on all the available data, and general-purpose data-selection methods failed on deployment-specific tasks ([Hulkund et al., 2025](../references.md#hulkund-2025)). Collect a small, labelled test set from the actual deployment either way.
 
 ## Split video by video, not by frame
 

@@ -144,6 +144,8 @@ const sidebars = {
 
     section('Vision', 'sections/vision', [
       chapterIndexed('Image Data', 'image-data/index', [
+        'image-data/collecting-preparing-image-data',
+        'image-data/image-annotation',
         'image-data/classification',
         'image-data/object-detection',
         'image-data/segmentation',

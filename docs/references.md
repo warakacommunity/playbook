@@ -223,6 +223,10 @@ Beck, J., Eckman, S., Kern, C., & Kreuter, F. *Bias in the Loop: How Humans Eval
 
 Beery, S., Van Horn, G., & Perona, P. *Recognition in Terra Incognita.* European Conference on Computer Vision (ECCV 2018). [arxiv.org/abs/1807.04975](https://arxiv.org/abs/1807.04975)
 
+### Beery, S., Morris, D., & Yang, S. (2019) {#beery-2019}
+
+Beery, S., Morris, D., & Yang, S. *Efficient Pipeline for Camera Trap Image Review.* Data Mining and AI for Conservation Workshop at KDD 2019; arXiv:1907.06772. Notes that about 70% of camera-trap images are empty because of false triggers, and pairs a general animal detector with project-specific classifiers to speed up review. [arxiv.org/abs/1907.06772](https://arxiv.org/abs/1907.06772)
+
 ### Belay, B. H. (2021) {#belay-2021}
 
 Belay, B. H. *Deep Learning for Amharic Text-Image Recognition: Algorithm, Dataset and Application.* Doctoral thesis, Technische Universität Kaiserslautern, 2021. Notes that the Amharic script has about 317 characters derived from 34 consonants, many with very similar shapes. [doi.org/10.26204/KLUEDO/6291](https://doi.org/10.26204/KLUEDO/6291)
@@ -314,6 +318,10 @@ Camgöz, N. C., Koller, O., Hadfield, S., & Bowden, R. *Sign Language Transforme
 ### Cao, Z., et al. (2021) {#cao-2021}
 
 Cao, Z., Hidalgo, G., Simon, T., Wei, S.-E., & Sheikh, Y. *OpenPose: Realtime Multi-Person 2D Pose Estimation Using Part Affinity Fields.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 43(1), 172–186. Body, hand, face and foot keypoint detection from images and video. [doi.org/10.1109/TPAMI.2019.2929257](https://doi.org/10.1109/TPAMI.2019.2929257) (preprint: [arxiv.org/abs/1812.08008](https://arxiv.org/abs/1812.08008))
+
+### Carion, N., et al. (2025) {#carion-2025}
+
+Carion, N., Gustafson, L., Hu, Y.-T., Debnath, S., Hu, R., Suris, D., Ryali, C., Alwala, K. V., Khedr, H., et al. *SAM 3: Segment Anything with Concepts.* arXiv:2511.16719; ICLR 2026. Detects, segments and tracks every instance of a concept given as a short noun phrase, image exemplars or both; trained with a data engine that produced 4 million unique concept labels, including hard negatives. [arxiv.org/abs/2511.16719](https://arxiv.org/abs/2511.16719); code: [github.com/facebookresearch/sam3](https://github.com/facebookresearch/sam3)
 
 ### Carnegie Endowment for International Peace (2024) {#carnegie-2024}
 
@@ -426,6 +434,10 @@ Cui, L., Xu, Y., Lv, T., & Wei, F. *Document AI: Benchmarks, models and applicat
 
 *CVAT for image* (also covers the CVAT for video format). CVAT documentation. Describes the XML annotation format; in video (interpolation) mode each track has an id and label, and each shape carries `frame`, corner coordinates `xtl, ytl, xbr, ybr`, and `keyframe`, `outside` and `occluded` flags. [docs.cvat.ai/docs/dataset_management/formats/format-cvat](https://docs.cvat.ai/docs/dataset_management/formats/format-cvat/)
 
+### CVAT.ai (n.d.-b) {#cvat-ai-tools}
+
+*OpenCV and AI Tools* and *Automated Annotation.* CVAT documentation. Describes interactors (including Segment Anything) that turn clicks into masks or polygons, detectors for automatic pre-labelling, trackers for video, and SAM 2 tracking. [docs.cvat.ai/docs/manual/advanced/ai-tools](https://docs.cvat.ai/docs/manual/advanced/ai-tools/); [docs.cvat.ai/docs/annotation/auto-annotation](https://docs.cvat.ai/docs/annotation/auto-annotation/) (accessed 8 December 2026)
+
 ### Davidson, T., et al. (2017) {#davidson-2017}
 
 Davidson, T., Warmsley, D., Macy, M., & Weber, I. *Automated Hate Speech Detection and the Problem of Offensive Language.* Proceedings of ICWSM 2017. Tweets collected with a hate speech lexicon and labelled as hate speech, offensive language only, or neither. [arxiv.org/abs/1703.04009](https://arxiv.org/abs/1703.04009)
@@ -483,6 +495,14 @@ Doumbouya, M., Einstein, L., & Piech, C. *Using Radio Archives for Low-Resource 
 ### Duarte, A., et al. (2021) {#how2sign-2021}
 
 *How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language.* CVPR 2021. Reports that gloss annotation took on average one hour per 90 seconds of video. [arxiv.org/abs/2008.08143](https://arxiv.org/abs/2008.08143)
+
+### Dufour, N., et al. (2025) {#dufour-2025}
+
+Dufour, N., Kalogeiton, V., Picard, D., & Landrieu, L. *Around the World in 80 Timesteps: A Generative Approach to Global Visual Geolocation.* CVPR 2025, 23016–23026; arXiv:2412.06781. Predicts where an image was taken from its visual content alone, as a probability distribution over the Earth's surface, with state-of-the-art results on OpenStreetView-5M, YFCC100M and iNat21; notes uses in forensics and investigative journalism to recover deliberately removed GPS data. [arxiv.org/abs/2412.06781](https://arxiv.org/abs/2412.06781)
+
+### Dutta, A., & Zisserman, A. (2019) {#dutta-2019}
+
+Dutta, A., & Zisserman, A. *The VIA Annotation Software for Images, Audio and Video.* Proceedings of the 27th ACM International Conference on Multimedia (MM '19); arXiv:1904.10699. A standalone, open-source annotation tool that runs offline in a web browser with no installation; the complete software is a single self-contained HTML page under 400 KB. [arxiv.org/abs/1904.10699](https://arxiv.org/abs/1904.10699)
 
 ### Eiselen, R., & Puttkammer, M. (2014) {#eiselen-puttkammer-2014}
 
@@ -741,6 +761,10 @@ conditions. Released under CC BY-SA 3.0, so it cannot be relicensed into a CC BY
 
 *DeepPrivacy2: Towards Realistic Full-Body Anonymization.* Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2023). Extends GAN-based anonymisation from faces to whole human figures. [arxiv.org/abs/2211.09454](https://arxiv.org/abs/2211.09454)
 
+### Hulkund, N., et al. (2025) {#hulkund-2025}
+
+Hulkund, N., Maalouf, A., Cai, L., Yang, D., Wang, T.-H., O'Neil, A., Haucke, T., et al. (18 authors, including S. Beery). *DataS³: Dataset Subset Selection for Specialization.* ICML 2025; arXiv:2504.16277. A benchmark of five image domains (including iWildCam camera traps and GeoDE) with distinct deployments; general-distribution data-selection methods failed on deployment-specific tasks, and manually curated deployment-specific subsets outperformed training on all available data. [arxiv.org/abs/2504.16277](https://arxiv.org/abs/2504.16277)
+
 ### Ignat, O., et al. (2022) {#ignat-2022}
 
 Ignat, O., Maillard, J., Chaudhary, V., & Guzmán, F. *OCR Improves Machine Translation for Low-Resource Languages.* Findings of ACL 2022, 1164–1174. Introduces OCR4MT, real and synthetic OCR data for 60 low-resource languages, and shows OCR'd monolingual text helps MT via back-translation. [aclanthology.org/2022.findings-acl.92](https://aclanthology.org/2022.findings-acl.92/)
@@ -865,6 +889,10 @@ Kita, S. *Cross-cultural variation of speech-accompanying gesture: A review.* La
 
 Kleppmann, M., Wiggins, A., van Hardenberg, P., & McGranaghan, M. *Local-first software: you own your data, in spite of the cloud.* Proceedings of Onward! 2019 (ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software), 154–178. Discusses offline editing and sync conflicts, and describes CRDTs that keep conflicting concurrent values and leave them to the application or the user to resolve. [doi.org/10.1145/3359591.3359737](https://doi.org/10.1145/3359591.3359737); [inkandswitch.com/essay/local-first](https://www.inkandswitch.com/essay/local-first/)
 
+### Koh, P. W., et al. (2021) {#koh-2021}
+
+Koh, P. W., Sagawa, S., Marklund, H., Xie, S. M., Zhang, M., Balsubramani, A., Hu, W., Yasunaga, M., Phillips, R. L., Gao, I., Lee, T., David, E., Stavness, I., Guo, W., Earnshaw, B., Haque, I., Beery, S., Leskovec, J., Kundaje, A., Pierson, E., Levine, S., Finn, C., & Liang, P. *WILDS: A Benchmark of in-the-Wild Distribution Shifts.* ICML 2021, PMLR 139, 5637–5664. Ten datasets with real distribution shifts, including across camera traps (iWildCam), across hospitals (Camelyon17) and across time and place in satellite imagery (FMoW, PovertyMap); standard training gives substantially lower out-of-distribution than in-distribution performance. [arxiv.org/abs/2012.07421](https://arxiv.org/abs/2012.07421); [wilds.stanford.edu](https://wilds.stanford.edu)
+
 ### Kolawole, et al. (2022) {#kolawole-2022}
 
 *Sign-to-Speech Model for Sign Language Understanding: A Case Study of Nigerian Sign Language.* IJCAI 2022, AI for Good track. About 5,000 images of 137 Nigerian Sign Language signs, including the alphabet. [arxiv.org/abs/2111.00995](https://arxiv.org/abs/2111.00995)
@@ -945,6 +973,10 @@ Savourel, Y. (Ed.). *TMX 1.4b Specification.* Localization Industry Standards As
 
 Liu, H., Li, C., Li, Y., & Lee, Y. J. *Improved Baselines with Visual Instruction Tuning.* Proceedings of CVPR 2024. The LLaVA-1.5 recipe. [arxiv.org/abs/2310.03744](https://arxiv.org/abs/2310.03744)
 
+### Liu, S., et al. (2024) {#liu-2024-groundingdino}
+
+Liu, S., Zeng, Z., Ren, T., Li, F., Zhang, H., Yang, J., Jiang, Q., Li, C., Yang, J., Su, H., Zhu, J., & Zhang, L. *Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection.* ECCV 2024; arXiv:2303.05499. An open-set detector that finds objects named by category names or referring expressions; reaches 52.5 AP on COCO zero-shot, without COCO training data. [arxiv.org/abs/2303.05499](https://arxiv.org/abs/2303.05499)
+
 ### Local Contexts (n.d.) {#localcontexts-labels}
 
 *About the Labels.* Local Contexts. Traditional Knowledge (TK) and Biocultural (BC) Labels let Indigenous and local communities set conditions for how their knowledge and data are shared and used, in three groups: provenance, protocol and permission. [localcontexts.org/labels/about-the-labels](https://localcontexts.org/labels/about-the-labels/)
@@ -971,6 +1003,10 @@ framework covering risk assessment, notice, and persistent identifiers. [doi.org
 ### Luiten, J., et al. (2020) {#luiten-2020}
 
 Luiten, J., Osep, A., Dendorfer, P., Torr, P., Geiger, A., Leal-Taixé, L., & Leibe, B. *HOTA: A Higher Order Metric for Evaluating Multi-Object Tracking.* International Journal of Computer Vision, 129(2), 548–578 (published online 2020, in print 2021). HOTA balances detection, association and localisation, with sub-metrics for analysing those error sources separately. [doi.org/10.1007/s11263-020-01375-2](https://doi.org/10.1007/s11263-020-01375-2) (arXiv: [2009.07736](https://arxiv.org/abs/2009.07736))
+
+### Ma, J., et al. (2024) {#ma-2024-medsam}
+
+Ma, J., He, Y., Li, F., Han, L., You, C., & Wang, B. *Segment anything in medical images.* Nature Communications, 15, 654. MedSAM: SAM fine-tuned on 1,570,263 medical image–mask pairs covering 10 imaging modalities, prompted with bounding boxes; notes that the original SAM struggled with targets that have weak boundaries or low contrast. [doi.org/10.1038/s41467-024-44824-z](https://doi.org/10.1038/s41467-024-44824-z) (preprint: [arxiv.org/abs/2304.12306](https://arxiv.org/abs/2304.12306))
 
 ### Maier-Hein, L., et al. (2024) {#maier-hein-2024}
 
@@ -1242,6 +1278,10 @@ Niyongabo, R. A., Hong, Q., Kreutzer, J., & Huang, L. *KINNEWS and KIRNEWS: Benc
 Meta AI; arXiv:2207.04672. Translation and evaluation across 200 languages, including many African ones.
 [arxiv.org/abs/2207.04672](https://arxiv.org/abs/2207.04672)
 
+### Norouzzadeh, M. S., et al. (2018) {#norouzzadeh-2018}
+
+Norouzzadeh, M. S., Nguyen, A., Kosmala, M., Swanson, A., Palmer, M. S., Packer, C., & Clune, J. *Automatically identifying, counting, and describing wild animals in camera-trap images with deep learning.* Proceedings of the National Academy of Sciences, 115(25), E5716–E5725. Trains networks on the 3.2 million-image Snapshot Serengeti dataset; deep learning could automate identification for 99.3% of the images at the same 96.6% accuracy as the crowdsourced volunteer teams. [doi.org/10.1073/pnas.1719367115](https://doi.org/10.1073/pnas.1719367115)
+
 ### Northcutt, C. G., Athalye, A., & Mueller, J. (2021) {#northcutt-2021}
 
 *Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks.* NeurIPS 2021 Datasets and Benchmarks Track. Estimates test-set label errors in ten widely used benchmarks, from 0.15% (MNIST) to 10.12% (QuickDraw), an average of at least 3.3%. [arxiv.org/abs/2103.14749](https://arxiv.org/abs/2103.14749)
@@ -1347,6 +1387,10 @@ Papadopoulos, D. P., Uijlings, J. R. R., Keller, F., & Ferrari, V. *Extreme clic
 ### Passonneau, R. J. (2004) {#passonneau-2004}
 
 *Computing Reliability for Coreference Annotation.* Proceedings of LREC 2004, Lisbon. Represents each mention's value as the coreference class it belongs to, so that Krippendorff's alpha can be applied, with a distance metric that scales partial disagreements between chains. [aclanthology.org/L04-1486](https://aclanthology.org/L04-1486/)
+
+### Pech-Pacheco, J. L., et al. (2000) {#pech-pacheco-2000}
+
+Pech-Pacheco, J. L., Cristóbal, G., Chamorro-Martínez, J., & Fernández-Valdivia, J. *Diatom autofocusing in brightfield microscopy: a comparative study.* Proceedings of the 15th International Conference on Pattern Recognition (ICPR 2000), vol. 3. Compares focus measures for microscopy, including the variance of the Laplacian, widely reused as a simple image-sharpness score. [doi.org/10.1109/ICPR.2000.903548](https://doi.org/10.1109/ICPR.2000.903548)
 
 ### Peng, K., Mathur, A., & Narayanan, A. (2021) {#peng-2021}
 
@@ -1555,6 +1599,10 @@ Schembri, A., Fenlon, J., Rentelis, R., Reynolds, S., & Cormier, K. *Building th
 
 Yazdani, S., Hamidullah, Y., España-Bonet, C., & van Genabith, J. *Seeing, Signing, and Saying: A Vision-Language Model-Assisted Pipeline for Sign Language Data Acquisition and Curation from Social Media.* RANLP 2025. Introduces the TikTok-SL-8 corpus. [aclanthology.org/2025.ranlp-1.159](https://aclanthology.org/2025.ranlp-1.159/)
 
+### Sener, O., & Savarese, S. (2018) {#sener-2018}
+
+Sener, O., & Savarese, S. *Active Learning for Convolutional Neural Networks: A Core-Set Approach.* ICLR 2018; arXiv:1708.00489. Finds many uncertainty-based active-learning heuristics ineffective for CNNs in the batch setting, and instead selects a core set of images that covers the unlabelled pool, outperforming them in image classification experiments. [arxiv.org/abs/1708.00489](https://arxiv.org/abs/1708.00489)
+
 ### Settles, B. (2009) {#settles-2009}
 
 *Active Learning Literature Survey.* Computer Sciences Technical Report 1648, University of Wisconsin–Madison (updated 26 January 2010). A general introduction to active learning, covering query scenarios and strategies, including uncertainty sampling, which it calls perhaps the simplest and most commonly used. [burrsettles.com/pub/settles.activelearning.pdf](https://burrsettles.com/pub/settles.activelearning.pdf)
@@ -1688,6 +1736,10 @@ Stolcke, A., Ries, K., Coccaro, N., Shriberg, E., Bates, R., Jurafsky, D., Taylo
 
 *History of SignWriting.* SignWriting was developed by Valerie Sutton from 1974, in Denmark, out of her DanceWriting. [signwriting.org](https://www.signwriting.org/archive/docs2/sw0161_History_of_SignWriting.pdf)
 
+### Swanson, A., et al. (2015) {#swanson-2015}
+
+Swanson, A., Kosmala, M., Lintott, C., Simpson, R., Smith, A., & Packer, C. *Snapshot Serengeti, high-frequency annotated camera trap images of 40 mammalian species in an African savanna.* Scientific Data, 2, 150026. 225 camera traps across 1,125 km² of Serengeti National Park, Tanzania; members of the public classified species, counts, behaviours and young on the Zooniverse website, and multiple answers per image were aggregated into a consensus label with a measure of agreement. [doi.org/10.1038/sdata.2015.26](https://doi.org/10.1038/sdata.2015.26)
+
 ### Tan, M., & Le, Q. V. (2021) {#tan-2021}
 
 Tan, M., & Le, Q. V. *EfficientNetV2: Smaller Models and Faster Training.* ICML 2021; arXiv:2104.00298. [arxiv.org/abs/2104.00298](https://arxiv.org/abs/2104.00298)
@@ -1783,6 +1835,14 @@ U.S. Geological Survey. *Are there any restrictions on the use or redistribution
 ### van der Westhuizen, E., & Niesler, T. (2018) {#westhuizen-2018}
 
 *A First South African Corpus of Multilingual Code-switched Soap Opera Speech.* Proceedings of LREC 2018. Code-switched speech from South African soap operas in four subcorpora: English-isiZulu, English-isiXhosa, English-Setswana and English-Sesotho. [aclanthology.org/L18-1451](https://aclanthology.org/L18-1451/)
+
+### Vendrow, E., et al. (2024) {#vendrow-2024}
+
+Vendrow, E., Pantazis, O., Shepard, A., Brostow, G., Jones, K. E., Mac Aodha, O., Beery, S., & Van Horn, G. *INQUIRE: A Natural World Text-to-Image Retrieval Benchmark.* NeurIPS 2024 Datasets and Benchmarks Track; arXiv:2411.02537. 250 expert-level queries exhaustively labelled over iNat24, five million natural-world images (33,000 matches); the best models did not reach 50% mAP@50, and re-ranking with stronger multimodal models improved retrieval. [arxiv.org/abs/2411.02537](https://arxiv.org/abs/2411.02537)
+
+### Vendrow, J., et al. (2025) {#vendrow-2025}
+
+Vendrow, J., Vendrow, E., Beery, S., & Mądry, A. *Do Large Language Model Benchmarks Test Reliability?* arXiv:2502.03461. Revises fifteen popular benchmarks and finds that pervasive label errors obscure remaining model failures; proposes platinum benchmarks, curated to minimise label errors and ambiguity so that 100% is attainable. [arxiv.org/abs/2502.03461](https://arxiv.org/abs/2502.03461)
 
 ### Vidgen, B., & Derczynski, L. (2020) {#vidgen-2020}
 

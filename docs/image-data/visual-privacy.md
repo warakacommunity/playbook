@@ -3,7 +3,7 @@ title: Visual privacy
 sidebar_position: 9
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Seid Muhie Yimam
 ---
 
@@ -17,7 +17,7 @@ This page covers privacy for image and video datasets: what in a frame can ident
 
 - Faces are only one risk: bodies, plates, screens, signs, metadata and audio can all identify people.
 - Keep people out of frame at capture; it is cheaper and safer than redaction.
-- Strip metadata at ingest, after applying orientation, and verify every batch.
+- Strip metadata at ingest, after applying orientation, and verify every batch; remember that the scene itself can still reveal the location.
 - Automatic redaction misses things and weak blur can be defeated: check by hand, and use strong masks.
 - Decide the release tier per image or subset, from consent records and redaction checks.
 
@@ -35,6 +35,7 @@ Faces are the obvious case, but they are not the only one. Plan for every row in
 | Screens, documents, ID cards, letters | Show names, phone numbers, account details, medical or school records | Mask, or drop the image |
 | House numbers, shop signs, unique landmarks | Reveal where someone lives or works, especially in a small village | Mask, crop, or coarsen the location |
 | Embedded metadata (EXIF, XMP, maker notes, video container tags) | Exact GPS position, time, device model, sometimes the device serial number | Strip at ingest |
+| The scene itself (vegetation, buildings, road markings, script on signs) | Lets a model estimate where the photo was taken even after GPS is removed; see [Stripping metadata does not hide the location](#stripping-metadata-does-not-hide-the-location) | Treat location as recoverable; coarsen or withhold images from sensitive sites |
 | Audio track in a video | Voices, names spoken aloud, background conversations | Remove the track or treat it as speech data |
 
 Under the GDPR, a facial image counts as biometric data only when it goes through specific technical processing that allows or confirms unique identification; ordinary photographs are not automatically in that category (Article 4(14) and Recital 51; [European Union, 2016](../references.md#gdpr-2016)). Do not read this as permission. A clear face is still personal data, and a dataset of faces is exactly what someone else can later run face recognition on. Check the law in every country where you collect; the [African data-protection regimes](../data-governance/index.md#the-law-that-applies-african-data-protection-regimes) and the [country reference](../legal-consent/index.md#data-protection-laws-in-africa-quick-country-reference) are the starting point.
@@ -91,6 +92,12 @@ exiftool -a -G1 -s oriented.jpg out.mp4 | grep -iE "gps|make|model|serial"
 ```
 
 ExifTool's own documentation warns that deleting all metadata is not guaranteed to remove everything from every file, so the verification step is not optional ([Harvey, 2026](../references.md#exiftool)). Run it on a sample of every batch and on every file type your collectors produce. File names can leak too: rename files to opaque IDs, because a phone's file name often contains the capture date and time.
+
+### Stripping metadata does not hide the location
+
+Removing GPS tags removes the stored coordinates, not the place. Visual geolocation models estimate where a photo was taken from its content alone: vegetation and soil, building styles, road markings, the script on signs. Current generative models predict a probability map of likely locations and reach state-of-the-art accuracy on street-view, Flickr and wildlife photos (OpenStreetView-5M, YFCC100M and iNat21); the authors note that such methods are used in forensics and investigative journalism precisely to recover GPS data that was deliberately removed ([Dufour et al., 2025](../references.md#dufour-2025)).
+
+For most datasets this is an acceptable residual risk. It is not acceptable where the location itself is the sensitive fact: the homestead of a named farmer, a shelter, a clinic serving a stigmatised condition, or the site of a protected or poached species. For those, treat the location as recoverable from the pixels: crop to the object, release only a subset with uninformative backgrounds, or keep the images under controlled access ([Release decisions](#release-decisions)).
 
 ## Redaction methods and their limits
 
