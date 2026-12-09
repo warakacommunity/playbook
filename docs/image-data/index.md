@@ -2,7 +2,7 @@
 ready: true
 title: Image Data
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Tadesse Destaw
 ---
 # Image Data
@@ -42,19 +42,19 @@ The [Vision overview](../sections/vision.md), [Annotation Design](../3_annotatio
 
 - **The high-value domains lack open data.** Agriculture, health and the environment matter most, and open labelled data there has been scarce. The LacunaLabels crop-field boundary set was built because annual maps of African crop fields did not exist ([Estes et al., 2024](../references.md#estes-2024)). The first release of the LandCoverNet land-cover set covered the African continent, in response to a lack of open training data that represents the geographic diversity of land cover ([Alemohammad and Booth, 2020](../references.md#alemohammad-2020)).
 - **Common image collections are skewed.** Widely used collections lean towards North America and Europe, and recognition systems trained on them do worse on images from poorer and African households ([Shankar et al., 2017](../references.md#shankar-2017); [DeVries et al., 2019](../references.md#devries-2019)).
-- **Images of people are personal data.** They carry the same likeness and consent obligations as voices do, so faces, locations and identifiable settings need the same governance care as any personal data. Removing GPS metadata does not remove the place: models can estimate where a photo was taken from its content alone [(Dufour et al., 2025)]((Dufour et al., 2025)) , so treat the location of sensitive sites as recoverable.
+- **Images of people are personal data.** They carry the same likeness and consent obligations as voices do, so faces, locations and identifiable settings need the same governance care as any personal data. Removing GPS metadata does not remove the place: models can estimate where a photo was taken from its content alone ([Dufour et al., 2025](../references.md#dufour-2025)), so treat the location of sensitive sites as recoverable.
 
 ## Questions to settle before collecting
 
 Answer these in writing before the first image is collected. They decide the label set, the sampling plan and the test sets, and they are much harder to change later:
 
-1. Which task, and which annotation shape? See Choosing the annotation shape below.
+1. Which task, and which annotation shape? See [Choosing the annotation shape](#choosing-the-annotation-shape) below.
 2. Where and how will the model be used? Which places, devices, seasons and capture conditions; and whether it must work on sites it has never seen ([Test in-distribution and out-of-distribution](./splits-and-duplicates.md#test-in-distribution-and-out-of-distribution)).
-3. Who will use it, and for which classes? A model for one national park does not need every species on the continent, and a clinic in one region does not need every skin condition. Deployment-specific training data can beat using everything available ([Hulkund et al., 2025](https://afriplaybook.waraka.org/references.md#hulkund-2025)), so define the label set from the deployment, not from the largest open dataset.
+3. Who will use it, and for which classes? A model for one national park does not need every species on the continent, and a clinic in one region does not need every skin condition. Deployment-specific training data can beat using everything available ([Hulkund et al., 2025](../references.md#hulkund-2025)), so define the label set from the deployment, not from the largest open dataset.
 4. How will the images be labelled, and by whom? Non-experts, experts, or both; see [Choosing annotators](./image-annotation.md#choosing-annotators).
 5. How will results be judged, and which errors matter most? A missed diseased plant and a false alarm rarely cost the same; decide which metric and which classes the release decision rests on.
 
-## [Choosing the annotation shape](#choosing-the-annotation-shape)
+## Choosing the annotation shape
 
 Before any of the three tasks starts, decide what shape annotators will draw. The shape fixes what the dataset can measure, and it is expensive to change. A polygon can always be reduced to a box later, but a box can never be turned back into the outline it skipped. Switching to a richer shape after annotation therefore means annotating again.
 
@@ -72,7 +72,7 @@ Choose the cheapest shape that still carries the measurement your downstream tas
 | Branching skeleton | Networks: roots, leaf veins, drainage | High along the branches | High |
 | Keypoints | Landmarks and pose: joints, hand shape, the tips of a leaf | Exact points | Medium |
 
-The effort column assumes shapes drawn by hand. Model assistance narrows the gap: in the Segment Anything data engine, the average time per mask fell from 34 to 14 seconds as the model was retrained on annotators' corrections ([Kirillov et al., 2023](https://afriplaybook.waraka.org/references.md#kirillov-2023)), and extreme clicking cut box drawing to about 7 seconds ([Papadopoulos et al., 2017](https://afriplaybook.waraka.org/references.md#papadopoulos-2017)). Pilot the shape with the tool you will actually use before deciding it is too expensive; see [Model-assisted annotation](./image-annotation.md#model-assisted-annotation).
+The effort column assumes shapes drawn by hand. Model assistance narrows the gap: in the Segment Anything data engine, the average time per mask fell from 34 to 14 seconds as the model was retrained on annotators' corrections ([Kirillov et al., 2023](../references.md#kirillov-2023)), and extreme clicking cut box drawing to about 7 seconds ([Papadopoulos et al., 2017](../references.md#papadopoulos-2017)). Pilot the shape with the tool you will actually use before deciding it is too expensive; see [Model-assisted annotation](./image-annotation.md#model-assisted-annotation).
 
 A few questions settle most choices:
 
@@ -104,4 +104,4 @@ The task pages above assume ordinary photos annotated one at a time. These pages
 - [State of CV in Africa (2024)](../references.md#cv-africa-2024): *The State of Computer Vision Research in Africa*, a survey of where African computer-vision work concentrates and what holds it back.
 - [Shankar et al. (2017)](../references.md#shankar-2017) and [DeVries et al. (2019)](../references.md#devries-2019): how the geographic skew of image datasets shows up as lower accuracy on images from under-represented places.
 - [Maier-Hein et al. (2024)](../references.md#maier-hein-2024): Metrics Reloaded, recommendations for choosing classification, detection and segmentation metrics to fit the problem, with the pitfalls of each.
-- [Koh et al. (2021)](Koh et al. (2021) and [Beery et al. (2018)](Beery et al. (2018) : WILDS and Recognition in Terra Incognita, on how image models lose accuracy at new camera sites, hospitals and regions.
+- [Koh et al. (2021)](../references.md#koh-2021) and [Beery et al. (2018)](../references.md#beery-2018): WILDS and Recognition in Terra Incognita, on how image models lose accuracy at new camera sites, hospitals and regions.

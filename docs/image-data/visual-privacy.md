@@ -3,9 +3,10 @@ title: Visual privacy
 sidebar_position: 9
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Seid Muhie Yimam
 ---
+
 # Visual privacy
 
 A photo of a diseased cassava leaf can still identify a person. The farmer's face may be at the edge of the frame, a child may be standing behind the plant, a motorbike's number plate may be readable, and the file itself may record the exact spot where the phone stood and which phone it was. Images and video capture far more than the thing you meant to photograph, and most of that extra content is personal data.
@@ -77,7 +78,7 @@ Do it in this order:
 2. **Apply the orientation.** Rotate the pixels according to the EXIF orientation tag before you strip it, or boxes drawn on the displayed image will point to the wrong place (see [Coordinates and image orientation](./object-detection.md#coordinates-and-image-orientation)).
 3. **Strip everything else**, then verify on a sample.
 
-```
+```bash
 # pip install pillow; ExifTool from exiftool.org
 # 1. Bake orientation into the pixels (in Python, before stripping):
 #    from PIL import Image, ImageOps
@@ -94,11 +95,11 @@ ExifTool's own documentation warns that deleting all metadata is not guaranteed 
 
 ### Stripping metadata does not hide the location
 
-Removing GPS tags removes the stored coordinates, not the place. Visual geolocation models estimate where a photo was taken from its content alone: vegetation and soil, building styles, road markings, the script on signs. Current generative models predict a probability map of likely locations and reach state-of-the-art accuracy on street-view, Flickr and wildlife photos (OpenStreetView-5M, YFCC100M and iNat21); the authors note that such methods are used in forensics and investigative journalism precisely to recover GPS data that was deliberately removed ([Dufour et al., 2025](https://afriplaybook.waraka.org/references.md#dufour-2025)).
+Removing GPS tags removes the stored coordinates, not the place. Visual geolocation models estimate where a photo was taken from its content alone: vegetation and soil, building styles, road markings, the script on signs. Current generative models predict a probability map of likely locations and reach state-of-the-art accuracy on street-view, Flickr and wildlife photos (OpenStreetView-5M, YFCC100M and iNat21); the authors note that such methods are used in forensics and investigative journalism precisely to recover GPS data that was deliberately removed ([Dufour et al., 2025](../references.md#dufour-2025)).
 
-For most datasets this is an acceptable residual risk. It is not acceptable where the location itself is the sensitive fact: the homestead of a named farmer, a shelter, a clinic serving a stigmatised condition, or the site of a protected or poached species. For those, treat the location as recoverable from the pixels: crop to the object, release only a subset with uninformative backgrounds, or keep the images under controlled access **[(Release decisions)](#release-decisions)**.
+For most datasets this is an acceptable residual risk. It is not acceptable where the location itself is the sensitive fact: the homestead of a named farmer, a shelter, a clinic serving a stigmatised condition, or the site of a protected or poached species. For those, treat the location as recoverable from the pixels: crop to the object, release only a subset with uninformative backgrounds, or keep the images under controlled access ([Release decisions](#release-decisions)).
 
-<span style="color:rgb(15, 23, 42)">Redaction methods and their limits</span>
+## Redaction methods and their limits
 
 Once metadata is gone, the remaining risk is in the pixels. The usual pipeline is: detect faces, plates and other targets automatically, redact them, then have a person check a sample, and every image the detector flagged as containing people.
 
@@ -118,7 +119,7 @@ Three findings set the limits of what redaction can promise:
 
 Screens and documents need their own pass, because face and plate detectors do not look for them. A text detector can flag readable text in the frame for a person to review, and collectors can be asked to tick a box when a screen or document is in shot.
 
-<span style="color:rgb(15, 23, 42)">Redact for training, or only for release?</span>
+## Redact for training, or only for release?
 
 Redaction need not hurt every task. On ImageNet, where most people appear incidentally, obfuscating faces reduced overall recognition accuracy by no more than 1.0% across the models tested, and features learned from the obfuscated images transferred about as well to other tasks ([Yang et al., 2022](../references.md#yang-2022)). For object, crop, road or scene tasks, redact once at ingest and let annotators and models work only on the redacted copy.
 

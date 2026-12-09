@@ -3,6 +3,9 @@ sidebar_position: 12
 title: Image Annotation
 sidebar_label: "Image Annotation"
 ready: false
+last_update:
+  date: 2026-12-09
+  author: Melat Desta Ilmeya
 ---
 # Image Annotation
 
@@ -52,7 +55,7 @@ Annotators also see the people in your images. Show them only what the task need
 
 ## Annotation tools
 
-There is no single best tool. Judge candidates against your task, team and conditions with [A checklist for choosing a tool](../6_documentation/tooling.md#a-checklist-for-choosing-a-tool). The image-specific checks on shapes, editing and export are on the example task pages ([segmentation tool and export checks](./segmentation.md#tool-and-export-checks)) and in [Two practical cautions](./index.md#choosing-the-annotation-shape) on the overview. Add two more:
+There is no single best tool. Judge candidates against your task, team and conditions with [A checklist for choosing a tool](../6_documentation/tooling.md#a-checklist-for-choosing-a-tool). The image-specific checks on shapes, editing and export are on the example task pages ([segmentation tool and export checks](./segmentation.md#tool-and-export-checks)) and in the *Two practical cautions* box under [Choosing the annotation shape](./index.md#choosing-the-annotation-shape) on the overview. Add two more:
 
 1. **Model assistance.** Can the tool run a segmentation or detection model to draft annotations, and can that model run on your own server?
 2. **Connectivity.** Can annotators work on slow or intermittent connections, and on the devices they have?
@@ -91,11 +94,11 @@ These models are trained mostly on everyday photographs, and their quality drops
 
 ## Specifying the labelling task
 
-Write down exactly what the annotator sees and what they may enter, then configure the tool to match. Each example task page has its own specification table: [classification](./classification.md#annotation-and-evaluation), [object detection](./object-detection.md#annotation-and-evaluation) and [segmentation](./segmentation.md#annotation-and-evaluation). Two rules apply to all of them: give annotators an explicit *unusable* or *unsure* option instead of forcing a class, and make "no objects in this image" an explicit answer, so an empty image is not confused with an unfinished one.Keep these states separate in the export, as Image-level flags explains.
+Write down exactly what the annotator sees and what they may enter, then configure the tool to match. Each example task page has its own specification table: [classification](./classification.md#annotation-and-evaluation), [object detection](./object-detection.md#annotation-and-evaluation) and [segmentation](./segmentation.md#annotation-and-evaluation). Two rules apply to all of them: give annotators an explicit *unusable* or *unsure* option instead of forcing a class, and make "no objects in this image" an explicit answer, so an empty image is not confused with an unfinished one. Keep these states separate in the export, as [Image-level flags](./region-guidelines.md#image-level-flags) explains.
 
 Keep the imported data simple: one record per image with a stable identifier, the file name, and the capture metadata the annotator may need. Make sure the export keeps each annotator's work separately. COCO JSON is the most widely supported exchange format; it stores boxes as `[x, y, width, height]` from the top-left corner, and masks as polygons or run-length encoding ([COCO Consortium, n.d.-a](../references.md#coco-format)). One annotator's box on one image could look like this:
 
-```
+```json
 {
   "images": [{"id": 17, "file_name": "tz-site04-000123.jpg", "width": 1920, "height": 1080}],
   "categories": [{"id": 1, "name": "cattle"}, {"id": 2, "name": "goat"}],
@@ -111,7 +114,7 @@ COCO has no standard field for the annotator, so put it in the annotation's attr
 
 ## Inter-annotator agreement
 
-Agreement shows whether the guidelines can be applied consistently. For choosing a metric, reading scores and what to report, see [Measure inter-annotator agreement](../4<em>data-quality/index.md#measure-inter-annotator-agreement). For images, the metric depends on the annotation shape ([Match the metric to the annotation shape](../4</em>data-quality/index.md#match-the-metric-to-the-annotation-shape)):
+Agreement shows whether the guidelines can be applied consistently. For choosing a metric, reading scores and what to report, see [Measure inter-annotator agreement](../4_data-quality/index.md#measure-inter-annotator-agreement). For images, the metric depends on the annotation shape ([Match the metric to the annotation shape](../4_data-quality/index.md#match-the-metric-to-the-annotation-shape)):
 
 | Shape | Agreement measure | Details |
 |---|---|---|
@@ -131,7 +134,7 @@ Run a pilot on a small, representative set, including the hard images: night sho
 
 ### Control (gold-standard) images
 
-Mix images with trusted labels into the stream without flagging them, and score each annotator per class. For boxes and masks, score against gold with the same matching rules you use for agreement, so a slightly loose box is not counted as a miss ([Use gold data and control checks](../4<em>data-quality/index.md#use-gold-data-and-control-checks)). Decide in advance how you will act on low scores, and act fairly ([Act on annotator signals fairly](../4</em>data-quality/index.md#act-on-annotator-signals-fairly)).
+Mix images with trusted labels into the stream without flagging them, and score each annotator per class. For boxes and masks, score against gold with the same matching rules you use for agreement, so a slightly loose box is not counted as a miss ([Use gold data and control checks](../4_data-quality/index.md#use-gold-data-and-control-checks)). Decide in advance how you will act on low scores, and act fairly ([Act on annotator signals fairly](../4_data-quality/index.md#act-on-annotator-signals-fairly)).
 
 ### Number of annotators and final labels
 

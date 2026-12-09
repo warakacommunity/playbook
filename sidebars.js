@@ -144,6 +144,8 @@ const sidebars = {
 
     section('Vision', 'sections/vision', [
       chapterIndexed('Image Data', 'image-data/index', [
+        'image-data/collecting-preparing-image-data',
+        'image-data/image-annotation',
         'image-data/classification',
         'image-data/object-detection',
         'image-data/segmentation',
@@ -154,9 +156,6 @@ const sidebars = {
         'image-data/visual-privacy',
         'image-data/splits-and-duplicates',
         'image-data/representativeness',
-        'image-data/image-annotation',
-        'image-data/collecting-preparing-image-data',
-        'image-data/defining-image-tasks',
       ]),
       chapterIndexed('Document AI', 'ocr-document-ai/index', [
         'ocr-document-ai/ocr',

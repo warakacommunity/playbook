@@ -3,6 +3,9 @@ sidebar_position: 13
 title: Collecting & Preparing Image Data
 sidebar_label: "Collecting & Preparing Image Data"
 ready: false
+last_update:
+  date: 2026-12-09
+  author: Melat Desta Ilmeya
 ---
 # Collecting & Preparing Image Data
 
@@ -60,7 +63,7 @@ Collected images usually outnumber what you can afford to annotate, and they are
 
 **Stratified sampling.** Divide the pool into strata, such as site, region, device model, season or camera, and sample from each. This guarantees that rare conditions appear in the annotation set. Stratify on capture metadata, not on labels you do not yet have.
 
-```
+```python
 import pandas as pd
 
 meta = pd.read_csv("capture_metadata.csv")   # one row per image: image_id, site, device, month, ...
@@ -73,7 +76,7 @@ print(strat.groupby(["site", "device"]).size())
 
 **Active learning.** Train a model on a small seed set, then let it choose which unlabelled images to annotate next. Uncertainty sampling picks the images the model is least sure about ([Settles, 2009](../references.md#settles-2009)). For deep image models trained in batches, choosing images that cover the image embedding space (a core-set) worked better than uncertainty heuristics in image classification experiments ([Sener and Savarese, 2018](../references.md#sener-2018)). For when active learning helps and what to record about it, see [Choose what to label next: active learning](../3_annotation-design/model-assisted-annotation.md#choose-what-to-label-next-active-learning).
 
-```
+```python
 import numpy as np
 
 def core_set(emb_labelled, emb_pool, k):
@@ -121,7 +124,7 @@ After collection, prepare the images before annotation:
 
 Steps 2, 3 and 5 already have tested code on the pages they link to. The one check not covered elsewhere is blur. The variance of the Laplacian is a classic sharpness measure from microscope autofocusing ([Pech-Pacheco et al., 2000](../references.md#pech-pacheco-2000)): a blurred image has few sharp edges, so the variance is low.
 
-```
+```python
 from pathlib import Path  # needs: pip install opencv-python-headless
 import cv2
 
@@ -132,7 +135,7 @@ for p in sorted(Path("clean").glob("*.jpg")):
     flags[p.name] = {"sharpness": sharpness, "blurry": sharpness < 100}  # tune the threshold on your pilot
 ```
 
-The threshold is not universal: the score depends on image size and content, and a plain sky scores low even when sharp. Set it on a pilot sample you have looked at, and send flagged images to a person rather than deleting them automatically.The person decides whether the image is hard but usable, or should get the **Unusable** flag described in Image-level flags.
+The threshold is not universal: the score depends on image size and content, and a plain sky scores low even when sharp. Set it on a pilot sample you have looked at, and send flagged images to a person rather than deleting them automatically. The person decides whether the image is hard but usable, or should get the **Unusable** flag described in [Image-level flags](./region-guidelines.md#image-level-flags).
 
 ## Quality control
 

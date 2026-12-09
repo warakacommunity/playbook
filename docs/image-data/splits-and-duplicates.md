@@ -3,14 +3,15 @@ title: Splits and near-duplicates
 sidebar_position: 10
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Seid Muhie Yimam
 ---
+
 # Splits and near-duplicates
 
 An image test set only measures generalisation if the model has not, in effect, already seen it. In vision this fails in two ways. The same picture can sit on both sides of the split as a resized, recompressed or slightly cropped copy. Or the test images can be new pictures of something the model already knows: the same field, the same camera, the same person, the same afternoon. Both inflate scores, and both are invisible in a random split.
 
-The general rule is in [Data integrity](../8<em>model-building/data-integrity.md#prevent-train-test-leakage): deduplicate first, then split by group, and check that no group crosses the boundary. Speech applies it with speakers and prompts ([Read speech: keep speakers and prompts apart](../8</em>model-building/data-integrity.md#read-speech-keep-speakers-and-prompts-apart)). This page is the image and video version: how to find near-duplicate pictures, which grouping key to split on, and why video must be split by video and not by frame.
+The general rule is in [Data integrity](../8_model-building/data-integrity.md#prevent-train-test-leakage): deduplicate first, then split by group, and check that no group crosses the boundary. Speech applies it with speakers and prompts ([Read speech: keep speakers and prompts apart](../8_model-building/data-integrity.md#read-speech-keep-speakers-and-prompts-apart)). This page is the image and video version: how to find near-duplicate pictures, which grouping key to split on, and why video must be split by video and not by frame.
 
 :::tip[Key points]
 
@@ -26,7 +27,7 @@ The general rule is in [Data integrity](../8<em>model-building/data-integrity.md
 
 **Copies of the same picture.** Datasets pick up copies when one photo is uploaded twice, shared through a messaging app (which resizes and recompresses it), exported again after editing, or taken several times in burst mode. Even benchmark datasets carry them: a search of CIFAR found near-duplicates in the training set for 3.3% of CIFAR-10 test images and 10% of CIFAR-100 test images ([Barz and Denzler, 2020](../references.md#barz-2020)).
 
-**Shared context.** Two different photos taken at the same site, on the same phone, by the same photographer or in the same session share background, lighting, colour cast and framing. A model can learn those cues instead of the object. Camera-trap detectors work well at the locations they were trained on and generalise poorly to new locations [(Beery et al., 2018]((Beery et al., 2018)). In the PlantVillage leaf-disease images, a classifier given only eight background pixels per image reached 49.0% test accuracy against 2.6% for chance, because the background correlated with the label ([Noyan, 2022](../references.md#noyan-2022)). A random split keeps these cues in both train and test, so the score rewards them.
+**Shared context.** Two different photos taken at the same site, on the same phone, by the same photographer or in the same session share background, lighting, colour cast and framing. A model can learn those cues instead of the object. Camera-trap detectors work well at the locations they were trained on and generalise poorly to new locations ([Beery et al., 2018](../references.md#beery-2018)). In the PlantVillage leaf-disease images, a classifier given only eight background pixels per image reached 49.0% test accuracy against 2.6% for chance, because the background correlated with the label ([Noyan, 2022](../references.md#noyan-2022)). A random split keeps these cues in both train and test, so the score rewards them.
 
 **Shared subjects.** The same person, animal, plant or house photographed many times is one subject, not many independent samples. If the subject appears in both train and test, the test measures recognition of that subject.
 
@@ -63,14 +64,14 @@ A grouping key is the thing a model should not be allowed to recognise. Ask what
 
 When the claim is "works in new districts", split by district even if the site key is finer. When several keys matter, link them: any two images that share a site or a device go to the same side, as in the speaker-and-prompt graph for read speech. If that leaves one giant group, split on the most important key and report results per value of the others. For satellite and aerial tiles, neighbouring tiles share the same ground, so split by region rather than by tile, as [Splits that respect geography](./large-imagery.md#splits-that-respect-geography) explains.
 
-<span style="color:rgb(15, 23, 42)">Test in-distribution and out-of-distribution</span>
+## Test in-distribution and out-of-distribution
 
 A grouped split tells you whether the model works on new sites; it does not tell you how much it loses there. Keep two test sets and report both:
 
-- In-distribution (ID): held-out images from sites, devices and seasons the model was trained on.
-- Out-of-distribution (OOD): images from sites, devices or seasons it has never seen, grouped as in Choose the grouping key.
+- **In-distribution (ID):** held-out images from sites, devices and seasons the model was trained on.
+- **Out-of-distribution (OOD):** images from sites, devices or seasons it has never seen, grouped as in [Choose the grouping key](#choose-the-grouping-key).
 
-The gap between the two is the number your users care about.  Across the WILDS benchmark, which includes shifts across camera traps, across hospitals and across time and place in satellite imagery, standard training gave substantially lower OOD than ID performance [(Koh et al., 2021)]((Koh et al., 2021)).
+The gap between the two is the number your users care about. Across the WILDS benchmark, which includes shifts across camera traps, across hospitals and across time and place in satellite imagery, standard training gave substantially lower OOD than ID performance ([Koh et al., 2021](../references.md#koh-2021)).
 
 Name the kind of shift you are testing, because each needs a different test set:
 
@@ -82,11 +83,11 @@ Name the kind of shift you are testing, because each needs a different test set:
 
 Pooled accuracy can hide all three. Report results per site, device and season, and state which test set every headline number comes from.
 
-When the model will serve one known deployment, such as one national park or one hospital, the best training data may be a subset matched to that deployment rather than everything available. In the DataS³ benchmark, which includes camera traps and other image domains, expert-curated deployment-specific subsets outperformed training on all the available data, and general-purpose data-selection methods failed on deployment-specific tasks (Hulkund et al., 2025). Collect a small, labelled test set from the actual deployment either way.
+When the model will serve one known deployment, such as one national park or one hospital, the best training data may be a subset matched to that deployment rather than everything available. In the DataS³ benchmark, which includes camera traps and other image domains, expert-curated deployment-specific subsets outperformed training on all the available data, and general-purpose data-selection methods failed on deployment-specific tasks ([Hulkund et al., 2025](../references.md#hulkund-2025)). Collect a small, labelled test set from the actual deployment either way.
 
 ## Split video by video, not by frame
 
-## <span style="color:rgb(28, 30, 33)">Frames from the same video are near-duplicates of each other. Splitting frames at random puts frame 100 in train and frame 101 in test, and the test score then says almost nothing. Assign whole videos to one split, and any clips or frames extracted from them follow the video.</span>
+Frames from the same video are near-duplicates of each other. Splitting frames at random puts frame 100 in train and frame 101 in test, and the test score then says almost nothing. Assign whole videos to one split, and any clips or frames extracted from them follow the video.
 
 The same rule goes one level up. Clips cut from one long recording, or several recordings of the same scene or performers, share background and people. UCF101 makes this explicit: each action class is divided into 25 groups whose clips share features such as background or actors, and the dataset's baseline uses leave-one-group-out cross-validation so that a group is never in train and test at once ([Soomro et al., 2012](../references.md#soomro-2012)). For sign language the grouping key is the signer, as [Releasing the data](../sign-language-video/sign-language.md#releasing-the-data) requires. [Long-video handling](../sign-language-video/long-video.md) covers chunking long recordings, which creates exactly this kind of related clip.
 
@@ -94,7 +95,7 @@ The same rule goes one level up. Clips cut from one long recording, or several r
 
 The function below hashes each image, links near-duplicates and images that share a group, and splits whole clusters. It returns the near-duplicate pairs so a person can review them. The pairwise loop is fine for a few thousand images; for larger collections use a nearest-neighbour index instead.
 
-```
+```python
 # pip install imagehash pillow scikit-learn
 from itertools import combinations
 from PIL import Image, ImageOps
