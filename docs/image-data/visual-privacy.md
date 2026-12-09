@@ -6,7 +6,6 @@ last_update:
   date: 2026-11-26
   author: Seid Muhie Yimam
 ---
-
 # Visual privacy
 
 A photo of a diseased cassava leaf can still identify a person. The farmer's face may be at the edge of the frame, a child may be standing behind the plant, a motorbike's number plate may be readable, and the file itself may record the exact spot where the phone stood and which phone it was. Images and video capture far more than the thing you meant to photograph, and most of that extra content is personal data.
@@ -17,7 +16,7 @@ This page covers privacy for image and video datasets: what in a frame can ident
 
 - Faces are only one risk: bodies, plates, screens, signs, metadata and audio can all identify people.
 - Keep people out of frame at capture; it is cheaper and safer than redaction.
-- Strip metadata at ingest, after applying orientation, and verify every batch.
+- Strip metadata at ingest, after applying orientation, and verify every batch; remember that the scene itself can still reveal the location.
 - Automatic redaction misses things and weak blur can be defeated: check by hand, and use strong masks.
 - Decide the release tier per image or subset, from consent records and redaction checks.
 
@@ -35,6 +34,7 @@ Faces are the obvious case, but they are not the only one. Plan for every row in
 | Screens, documents, ID cards, letters | Show names, phone numbers, account details, medical or school records | Mask, or drop the image |
 | House numbers, shop signs, unique landmarks | Reveal where someone lives or works, especially in a small village | Mask, crop, or coarsen the location |
 | Embedded metadata (EXIF, XMP, maker notes, video container tags) | Exact GPS position, time, device model, sometimes the device serial number | Strip at ingest |
+| The scene itself (vegetation, buildings, road markings, script on signs) | Lets a model estimate where the photo was taken even after GPS is removed; see [Stripping metadata does not hide the location](#stripping-metadata-does-not-hide-the-location) | Treat location as recoverable; coarsen or withhold images from sensitive sites |
 | Audio track in a video | Voices, names spoken aloud, background conversations | Remove the track or treat it as speech data |
 
 Under the GDPR, a facial image counts as biometric data only when it goes through specific technical processing that allows or confirms unique identification; ordinary photographs are not automatically in that category (Article 4(14) and Recital 51; [European Union, 2016](../references.md#gdpr-2016)). Do not read this as permission. A clear face is still personal data, and a dataset of faces is exactly what someone else can later run face recognition on. Check the law in every country where you collect; the [African data-protection regimes](../data-governance/index.md#the-law-that-applies-african-data-protection-regimes) and the [country reference](../legal-consent/index.md#data-protection-laws-in-africa-quick-country-reference) are the starting point.
@@ -77,7 +77,7 @@ Do it in this order:
 2. **Apply the orientation.** Rotate the pixels according to the EXIF orientation tag before you strip it, or boxes drawn on the displayed image will point to the wrong place (see [Coordinates and image orientation](./object-detection.md#coordinates-and-image-orientation)).
 3. **Strip everything else**, then verify on a sample.
 
-```bash
+```
 # pip install pillow; ExifTool from exiftool.org
 # 1. Bake orientation into the pixels (in Python, before stripping):
 #    from PIL import Image, ImageOps
@@ -92,7 +92,13 @@ exiftool -a -G1 -s oriented.jpg out.mp4 | grep -iE "gps|make|model|serial"
 
 ExifTool's own documentation warns that deleting all metadata is not guaranteed to remove everything from every file, so the verification step is not optional ([Harvey, 2026](../references.md#exiftool)). Run it on a sample of every batch and on every file type your collectors produce. File names can leak too: rename files to opaque IDs, because a phone's file name often contains the capture date and time.
 
-## Redaction methods and their limits
+### Stripping metadata does not hide the location
+
+Removing GPS tags removes the stored coordinates, not the place. Visual geolocation models estimate where a photo was taken from its content alone: vegetation and soil, building styles, road markings, the script on signs. Current generative models predict a probability map of likely locations and reach state-of-the-art accuracy on street-view, Flickr and wildlife photos (OpenStreetView-5M, YFCC100M and iNat21); the authors note that such methods are used in forensics and investigative journalism precisely to recover GPS data that was deliberately removed ([Dufour et al., 2025](https://afriplaybook.waraka.org/references.md#dufour-2025)).
+
+For most datasets this is an acceptable residual risk. It is not acceptable where the location itself is the sensitive fact: the homestead of a named farmer, a shelter, a clinic serving a stigmatised condition, or the site of a protected or poached species. For those, treat the location as recoverable from the pixels: crop to the object, release only a subset with uninformative backgrounds, or keep the images under controlled access **[(Release decisions)](#release-decisions)**.
+
+<span style="color:rgb(15, 23, 42)">Redaction methods and their limits</span>
 
 Once metadata is gone, the remaining risk is in the pixels. The usual pipeline is: detect faces, plates and other targets automatically, redact them, then have a person check a sample, and every image the detector flagged as containing people.
 
@@ -112,7 +118,7 @@ Three findings set the limits of what redaction can promise:
 
 Screens and documents need their own pass, because face and plate detectors do not look for them. A text detector can flag readable text in the frame for a person to review, and collectors can be asked to tick a box when a screen or document is in shot.
 
-## Redact for training, or only for release?
+<span style="color:rgb(15, 23, 42)">Redact for training, or only for release?</span>
 
 Redaction need not hurt every task. On ImageNet, where most people appear incidentally, obfuscating faces reduced overall recognition accuracy by no more than 1.0% across the models tested, and features learned from the obfuscated images transferred about as well to other tasks ([Yang et al., 2022](../references.md#yang-2022)). For object, crop, road or scene tasks, redact once at ingest and let annotators and models work only on the redacted copy.
 
