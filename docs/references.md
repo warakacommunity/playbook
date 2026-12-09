@@ -3,7 +3,7 @@ sidebar_position: 99
 sidebar_label: References
 ready: true
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -417,6 +417,10 @@ Crasborn, O., Zwitserlood, I., van der Kooij, E., Bank, R., & Ormel, E. *Annotat
 ### Crosby, S. A., & Wallach, D. S. (2009) {#crosby-2009}
 
 *Efficient Data Structures for Tamper-Evident Logging.* Proceedings of the 18th USENIX Security Symposium, Montreal, 2009. Tamper-evident logs based on hash chains and Merkle history trees, in which an auditor holding an earlier commitment can detect later changes to past entries. [usenix.org](https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident)
+
+### Cui, L., et al. (2021) {#cui-2021}
+
+Cui, L., Xu, Y., Lv, T., & Wei, F. *Document AI: Benchmarks, models and applications.* arXiv:2111.08609. [arxiv.org/abs/2111.08609](https://arxiv.org/abs/2111.08609)
 
 ### CVAT.ai (n.d.) {#cvat-xml-format}
 

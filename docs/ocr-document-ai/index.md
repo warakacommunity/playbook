@@ -2,23 +2,19 @@
 ready: true
 title: Document AI
 last_update:
-  date: 2026-11-26
+  date: 2026-12-09
   author: Tadesse Destaw
 ---
+
 # Document AI
 
-Understanding documents is a difficult task for both industry and research. Documents are available in a variety of formats, from digitally generated files to scanned copies. Invoices, receipts, resumes, scientific publications, and other documents fall under this category. The complexity of understanding documents  is increased by the variety of formats, layouts, document quality, and intricate template structures, even though the essential information included in these documents is usually communicated through Natural language.
+Document AI turns images of documents into machine-readable text and structure. It is where vision meets language, and for African languages it carries a special weight, because it unlocks two things at once: the printed and handwritten material that holds much of the world's African-language text, and the historical and cultural record kept in scripts that mainstream tools ignore. Optical character recognition (OCR) for African scripts lags behind Latin-script languages, held back by script complexity and scarce data ([Fidel, 2025](../references.md#fidel-2025)).
 
-Companies currently use time-consuming, labor-intensive methods to extract information from documents, which results in high expenses. These strategies mostly rely on clasical machine learning methods  that require a lot of human labor and produce inadequate outcomes, especially when working with visually rich documents.Large deep learning language models like BERT  or RoBERTa are also ineffiecent since they mainly rely on the textual information.
+Documents arrive in many forms, from webpages and office files to digital PDFs and scanned pages, and they vary widely in layout, quality and template structure. Text-only language models miss much of this, because meaning also lives in where things sit on the page. Document AI combines computer vision and natural language processing: it extracts the text, represents it together with layout and style, and builds tasks such as layout analysis, information extraction, document question answering and classification on top ([Cui et al., 2021](../references.md#cui-2021)).
 
-Emerging as a novel method, Document AI or Document
-Intelligence  aims to address the aforementioned challenges  by leveraging computer vision and natural language processing techniques to automatically analyze documents.
+![Overview of Document AI: webpages, office files, digital PDFs and scanned images pass through text extraction into a unified representation of text, image, layout and style, which supports downstream Document AI tasks](images/index-1eg28yk1y50.png)
 
-Document AI turns images of documents into machine-readable text and structure. It is where vision meets language, and for African languages it carries a special weight, because it unlocks two things at once: the printed and handwritten material that holds much of the world's African-language text, and the historical and cultural record kept in scripts that mainstream tools ignore. Optical character recognition (OCR) for African scripts lags behind Latin-script languages, held back by script complexity and scarce data ([Fidel, 2025](../references.md#fidel-2025)).
-
-![overview of document AI](images/index-1eg28yk1y50.png)
-
-figure ...Overview of document AI
+*Overview of Document AI, adapted from [Cui et al. (2021)](../references.md#cui-2021).*
 
 :::tip[Key points]
 
