@@ -154,6 +154,9 @@ const sidebars = {
         'image-data/visual-privacy',
         'image-data/splits-and-duplicates',
         'image-data/representativeness',
+        'image-data/image-annotation',
+        'image-data/collecting-preparing-image-data',
+        'image-data/defining-image-tasks',
       ]),
       chapterIndexed('Document AI', 'ocr-document-ai/index', [
         'ocr-document-ai/ocr',
