@@ -5,7 +5,6 @@ last_update:
   date: 2026-11-26
   author: Tadesse Destaw
 ---
-
 # Image Data
 
 Image data covers the vision tasks where the input is a still picture: deciding what an image shows, locating objects within it, and outlining their exact shapes. Computer vision is less language-dependent than the rest of this playbook, but it is no less African, because the questions that matter on the continent are specific to it. A survey of computer-vision research in Africa found forests, plants and agriculture to be the most prominent applications, with medical imaging also among the recurring topics. Researchers named limited access to African datasets as one of the main barriers, the same data scarcity that limits African NLP ([State of CV in Africa, 2024](../references.md#cv-africa-2024)).
@@ -31,11 +30,13 @@ This chapter covers three image tasks, plus keypoint annotation:
 
 The tasks differ in how finely they label an image, but the pipeline around them is the same:
 
-1. Source images you have the right to use, with attention to consent where people are identifiable.
-2. Capture or scan to a consistent standard.
-3. Annotate with a clear scheme and locally knowledgeable annotators.
-4. Measure agreement.
-5. Release under a clear licence.
+1. Define where and by whom the model will be used: places, devices, seasons and the classes that matter there.
+2. Source images you have the right to use, with attention to consent where people are identifiable.
+3. Capture or scan to a consistent standard.
+4. Annotate with a clear scheme and locally knowledgeable annotators.
+5. Measure agreement.
+6. Test on sites, devices or seasons the model has not seen, not only on held-out images.
+7. Release under a clear licence.
 
 The [Vision overview](../sections/vision.md), [Annotation Design](../3_annotation-design/annotation-task-design.md) and [Data Governance](../data-governance/index.md) chapters cover these steps. Three African realities run through all three tasks:
 
