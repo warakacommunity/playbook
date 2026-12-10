@@ -4,7 +4,7 @@ sidebar_label: References
 ready: true
 last_update:
   date: 2026-12-10
-  author: Seid Muhie Yimam
+  author: Shamsuddeen Hassan Muhammad
 ---
 
 # References

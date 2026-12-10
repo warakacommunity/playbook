@@ -4,7 +4,7 @@ title: Where it fits in the pipeline
 sidebar_label: Where it fits
 last_update:
   date: 2026-12-10
-  author: AfriPlaybook contributors
+  author: Kedir Yassin Hussen
 ---
 
 # Where it fits in the pipeline

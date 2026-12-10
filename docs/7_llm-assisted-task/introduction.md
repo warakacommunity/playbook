@@ -4,7 +4,7 @@ title: Introduction
 sidebar_label: Introduction
 last_update:
   date: 2026-12-10
-  author: AfriPlaybook contributors
+  author: Kedir Yassin Hussen
 ---
 
 # Introduction

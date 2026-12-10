@@ -3,7 +3,7 @@ ready: true
 title: LLM-Assisted Data
 last_update:
   date: 2026-12-10
-  author: Seid Muhie Yimam
+  author: Shamsuddeen Hassan Muhammad
 ---
 
 # LLM-Assisted Data
