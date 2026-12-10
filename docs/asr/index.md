@@ -3,7 +3,7 @@ title: Automatic Speech Recognition (ASR)
 ready: true
 last_update:
   date: 2026-12-10
-  author: Sukairaj Hafiz Imam
+  author: Shamsuddeen Hassan Muhammad
 ---
 
 # Automatic Speech Recognition (ASR)
