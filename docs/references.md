@@ -362,6 +362,10 @@ Castro, S., Chiruzzo, L., Góngora, S., et al. *SemEval-2026 Task 1: MWAHAHA, Mo
 
 Caswell, I., Breiner, T., van Esch, D., & Bapna, A. *Language ID in the Wild: Unexpected Challenges on the Path to a Thousand-Language Web Text Corpus.* Proceedings of COLING 2020, 6588–6608. Language-ID models that scored well on held-out test sets produced web-crawl corpora that human judges found only about 5% accurate for many lower-resource languages, because of domain mismatch, class imbalance and language similarity. [arxiv.org/abs/2010.14571](https://arxiv.org/abs/2010.14571); [aclanthology.org/2020.coling-main.579](https://aclanthology.org/2020.coling-main.579/)
 
+### Chen, L., Zaharia, M., & Zou, J. (2024) {#chen-2024}
+
+*How Is ChatGPT's Behavior Changing over Time?* Harvard Data Science Review, 6(2); arXiv:2307.09009. Compares March and June 2023 versions of GPT-3.5 and GPT-4 and finds that the behaviour of the same service can change substantially in a short time, which makes continuous monitoring necessary. [doi.org/10.1162/99608f92.5317da47](https://doi.org/10.1162/99608f92.5317da47)
+
 ### Chen, M., et al. (2023) {#blaser-2023}
 
 *BLASER: A Text-Free Speech-to-Speech Translation Evaluation Metric.* Proceedings of ACL 2023. A metric that scores speech-to-speech translation directly from audio embeddings, without an ASR step. [aclanthology.org/2023.acl-long.504](https://aclanthology.org/2023.acl-long.504)
@@ -369,10 +373,6 @@ Caswell, I., Breiner, T., van Esch, D., & Bapna, A. *Language ID in the Wild: Un
 ### Chen, Z., et al. (2024) {#chen-2024-internvl25}
 
 Chen, Z., Wang, W., Cao, Y., et al. *Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling.* arXiv:2412.05271, 2024. The InternVL 2.5 report (1B to 78B models). [arxiv.org/abs/2412.05271](https://arxiv.org/abs/2412.05271)
-
-### Chen, L., Zaharia, M., & Zou, J. (2024) {#chen-2024}
-
-*How Is ChatGPT's Behavior Changing over Time?* Harvard Data Science Review, 6(2); arXiv:2307.09009. Compares March and June 2023 versions of GPT-3.5 and GPT-4 and finds that the behaviour of the same service can change substantially in a short time, which makes continuous monitoring necessary. [doi.org/10.1162/99608f92.5317da47](https://doi.org/10.1162/99608f92.5317da47)
 
 ### Cheng, B., et al. (2022) {#cheng-2022}
 
@@ -865,10 +865,6 @@ International Telecommunication Union. *Facts and Figures 2025: Internet use.* I
 
 Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference.* arXiv:1712.05877. An 8-bit integer quantisation scheme for on-device inference, with a training procedure that simulates quantisation so that accuracy survives it; evaluated on MobileNets running on mobile CPUs. [arxiv.org/abs/1712.05877](https://arxiv.org/abs/1712.05877)
 
-### Ji, Z., et al. (2023) {#ji-2023}
-
-Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., & Fung, P. *Survey of Hallucination in Natural Language Generation.* ACM Computing Surveys, 55(12). Reviews how generated text can contain content that is unfaithful to the source or unverifiable, and how it is measured and reduced. [doi.org/10.1145/3571730](https://doi.org/10.1145/3571730)
-
 ### Jain, J., et al. (2022) {#jain-2022}
 
 Jain, J., Li, J., Chiu, M., Hassani, A., Orlov, N., & Shi, H. *OneFormer: One Transformer to Rule Universal Image Segmentation.* arXiv:2211.06220. [arxiv.org/abs/2211.06220](https://arxiv.org/abs/2211.06220)
@@ -887,6 +883,10 @@ Jaume, G., Ekenel, H. K., & Thiran, J.-P. *FUNSD: A Dataset for Form Understandi
 Conference on Fairness, Accountability, and Transparency (FAccT '22). Proposes a distributed governance
 structure for language data, developed for the BigScience project, that assigns rights and duties to data
 custodians, hosts, and users across the whole life of a dataset. [doi.org/10.1145/3531146.3534637](https://dl.acm.org/doi/10.1145/3531146.3534637)
+
+### Ji, Z., et al. (2023) {#ji-2023}
+
+Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., & Fung, P. *Survey of Hallucination in Natural Language Generation.* ACM Computing Surveys, 55(12). Reviews how generated text can contain content that is unfaithful to the source or unverifiable, and how it is measured and reduced. [doi.org/10.1145/3571730](https://doi.org/10.1145/3571730)
 
 ### Jia, Y., et al. (2022) {#cvss-2022}
 
