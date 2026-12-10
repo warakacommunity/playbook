@@ -2,15 +2,22 @@
 ready: true
 title: LLM-Assisted Data
 last_update:
-  date: 2026-11-26
-  author: Shamsuddeen Hassan Muhammad
+  date: 2026-12-10
+  author: Seid Muhie Yimam
 ---
 
 # LLM-Assisted Data
 
 Large language models (LLMs) can help build datasets by drafting labels, translations or examples for humans to check. Used well, this lowers the cost of annotation. Used carelessly, it quietly fills a dataset with confident errors. For African languages the line between the two is sharper than elsewhere, because current models are weakest precisely on these languages, so the help they offer needs more scrutiny, not less.
 
-This chapter has two parts: using LLMs to assist human annotation, below, and [creating synthetic data](./synthetic-data.md) with them.
+This chapter covers using LLMs to assist human annotation, below, and [creating synthetic data](./synthetic-data.md) with them, along with the principles and checks that keep both honest. Short on time? Read [Core principles](./core-principles.md), especially the [decision rule](./core-principles.md#when-to-use-and-when-not-to-use), before you use an LLM on any dataset.
+
+Pages in this chapter:
+
+- [Introduction](./introduction.md): what the chapter covers and who it is for.
+- [Core principles](./core-principles.md): the rules, and when not to use an LLM at all.
+- [Where it fits in the pipeline](./where-it-fits-in-the-pipeline.md): where generation and annotation plug in.
+- [Synthetic data creation](./synthetic-data.md): generating new examples with an LLM.
 
 :::tip[Key points]
 

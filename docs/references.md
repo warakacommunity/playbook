@@ -3,8 +3,8 @@ sidebar_position: 99
 sidebar_label: References
 ready: true
 last_update:
-  date: 2026-12-09
-  author: Shamsuddeen Hassan Muhammad
+  date: 2026-12-10
+  author: Seid Muhie Yimam
 ---
 
 # References
@@ -569,6 +569,10 @@ European Commission, DG Internal Market, Industry, Entrepreneurship and SMEs. *L
 
 European Parliament and Council of the European Union. *Regulation (EU) 2016/679 (General Data Protection Regulation).* Official Journal of the European Union, L 119, 4 May 2016. Article 7 sets the conditions for consent: a controller relying on consent must be able to demonstrate it, and withdrawal must be as easy as giving consent. [eur-lex.europa.eu/eli/reg/2016/679/oj](https://eur-lex.europa.eu/eli/reg/2016/679/oj); Article 7 text at [gdpr-info.eu/art-7-gdpr](https://gdpr-info.eu/art-7-gdpr/)
 
+### European Union (2024) {#eu-ai-act-2024}
+
+European Parliament and Council of the European Union. *Regulation (EU) 2024/1689 (Artificial Intelligence Act).* Official Journal of the European Union, 12 July 2024. Article 50(2) requires providers of AI systems that generate synthetic text, audio, image or video to mark the output in a machine-readable format. [eur-lex.europa.eu/eli/reg/2024/1689/oj](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+
 ### European Union of the Deaf (2025) {#eud-2025}
 
 *Sign Language in the Era of Artificial Intelligence.* July 2025. The European Deaf community's position on AI and sign languages. [eud.eu](https://eud.eu/wp-content/uploads/2025/07/Sign-Language-in-the-Era-of-Artificial-Intelligence.pdf)
@@ -608,6 +612,10 @@ Feichtenhofer, C., Fan, H., Malik, J., & He, K. *SlowFast Networks for Video Rec
 ### FFmpeg Developers (n.d.-c) {#ffmpeg-formats}
 
 *FFmpeg Formats Documentation: mov, mp4, ismv muxer options.* The `movflags` option `faststart` runs "a second pass moving the index (moov atom) to the beginning of the file"; it is off by default and does not work with fragmented output. [ffmpeg.org/ffmpeg-formats.html](https://ffmpeg.org/ffmpeg-formats.html)
+
+### Feng, S. Y., et al. (2021) {#feng-2021}
+
+Feng, S. Y., Gangal, V., Wei, J., Chandar, S., Vosoughi, S., Mitamura, T., & Hovy, E. *A Survey of Data Augmentation Approaches for NLP.* Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021, pp. 968-988. Reviews text augmentation methods, including paraphrasing and back-translation, and their use in low-resource settings. [doi.org/10.18653/v1/2021.findings-acl.84](https://doi.org/10.18653/v1/2021.findings-acl.84)
 
 ### Fidel (2025) {#fidel-2025}
 
@@ -956,6 +964,10 @@ Li, F., Zhang, H., Xu, H., Liu, S., Zhang, L., Ni, L. M., & Shum, H.-Y. *Mask DI
 ### Li, J., et al. (2022) {#li-2022-dit}
 
 Li, J., Xu, Y., Lv, T., Cui, L., Zhang, C., & Wei, F. *DiT: Self-supervised Pre-training for Document Image Transformer.* Proceedings of ACM Multimedia 2022. A self-supervised document-image backbone pre-trained on IIT-CDIP; MIT-licensed. [arxiv.org/abs/2203.02378](https://arxiv.org/abs/2203.02378)
+
+### Li, Z., et al. (2023) {#li-2023-synthetic}
+
+Li, Z., Zhu, H., Lu, Z., & Yin, M. *Synthetic Data Generation with Large Language Models for Text Classification: Potential and Limitations.* Proceedings of EMNLP 2023, pp. 10443-10461. Finds that the more subjective a classification task is, the worse a model trained on LLM-generated data performs. [doi.org/10.18653/v1/2023.emnlp-main.647](https://doi.org/10.18653/v1/2023.emnlp-main.647)
 
 ### Lin, T.-Y., et al. (2014) {#lin-2014}
 
@@ -1983,6 +1995,10 @@ Yu, H., Xu, Y., Zhang, J., Zhao, W., Guan, Z., & Tao, D. *AP-10K: A Benchmark fo
 ### Zech, J. R., et al. (2018) {#zech-2018}
 
 Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., & Oermann, E. K. *Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study.* PLOS Medicine, 15(11), e1002683. CNNs identified which hospital system a chest X-ray came from with near-perfect accuracy, letting models exploit site-specific confounds rather than pathology. [doi.org/10.1371/journal.pmed.1002683](https://doi.org/10.1371/journal.pmed.1002683)
+
+### Zha, D., et al. (2023) {#zha-2023}
+
+Zha, D., Bhat, Z. P., Lai, K.-H., Yang, F., & Hu, X. *Data-centric AI: Perspectives and Challenges.* Proceedings of the 2023 SIAM International Conference on Data Mining (SDM), Blue Sky Track; arXiv:2301.04819. Describes data-centric AI as a shift in focus from model design to data quality and reliability. [arxiv.org/abs/2301.04819](https://arxiv.org/abs/2301.04819)
 
 ### Zhang, T., et al. (2020) {#zhang-2020-bertscore}
 
