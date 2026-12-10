@@ -184,6 +184,7 @@ const sidebars = {
         'agri-advisory/quality-consent-release',
         templateDoc('advisory-annotation-guidelines', 'Advisory annotation guidelines', 'agri-advisory'),
       ]),
+      'computational-humour/index',
       chapterIndexed('LLM-Assisted Data', 'llm-assisted-task/index', [
         'llm-assisted-task/synthetic-data',
       ]),
