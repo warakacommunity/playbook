@@ -1,0 +1,74 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[none]{hyphenat}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  box/.style={draw, rounded corners=2pt, line width=0.6pt, align=center, inner sep=4pt, font=\small},
+  sec/.style={font=\scriptsize\bfseries},
+  chip/.style={draw, line width=0.4pt, rounded corners=6pt, font=\scriptsize, inner sep=2.5pt, align=center},
+  band/.style={draw, line width=0.6pt, dashed, rounded corners=3pt},
+  lab/.style={font=\scriptsize\itshape, align=center},
+}
+\tikzset{
+  bandlab/.style={font=\footnotesize\bfseries\scshape, anchor=south west, inner sep=1pt},
+  sbox/.style={box, minimum height=1.15cm, text width=#1, align=center},
+  sbox/.default=3.0cm,
+  arr/.style={->, line width=0.6pt},
+}
+\begin{document}
+\begin{tikzpicture}
+% ===== BAND 1: understand the problem =====
+\node[bandlab] at (0,0.1) {1\quad Understand the problem};
+\node[box, anchor=north west, minimum width=12.6cm, minimum height=1.45cm] (why) at (0,0) {};
+\node[anchor=north west, font=\small\bfseries] at ($(why.north west)+(0.12,-0.06)$) {\S1\ Why humour data is hard to build};
+\foreach \i/\t in {1/{People disagree\\on what is funny}, 2/{Shared cultural\\knowledge}, 3/{Context and who\\speaks to whom}, 4/{Wordplay does not\\survive translation}, 5/{Thin line between\\funny and hurtful}} {
+  \node[chip, minimum width=2.25cm, minimum height=0.72cm] (c\i) at ({1.26+(\i-1)*2.52}, -0.95) {\t};
+}
+\node[anchor=north west, font=\small\bfseries] at (0,-1.62) {\S2\ Four tasks, four kinds of data};
+\foreach \i/\t in {1/{Detection /\\Recognition}, 2/{Understanding /\\Explanation}, 3/{Generation}, 4/{Evaluation}} {
+  \node[box, minimum width=2.9cm, minimum height=0.95cm] (t\i) at ({1.5+(\i-1)*3.2}, -2.72) {\t};
+}
+
+% ===== BAND 2: design the labels =====
+\node[bandlab] at (0,-3.85) {2\quad Design the labels};
+\node[box, anchor=north west, text width=4.4cm, minimum height=1.55cm] (th) at (0,-4.05)
+  {\textbf{\S3\ Theories that shape the labels}\\[2pt]{\scriptsize\begin{tabular}{@{}c@{}}Incongruity and SSTH\\GTVH: six knowledge resources\\Benign Violation Theory\end{tabular}}};
+\node[box, anchor=north west, text width=4.4cm, minimum height=1.3cm] (pv) at (0,-6.3)
+  {\textbf{\S4\ Proverbs and figurative language}\\[2pt]\scriptsize a proverb is not always a joke};
+\node[box, line width=1.1pt, anchor=north west, text width=5.6cm, minimum height=3.55cm] (ann) at (6.55,-4.05)
+  {\textbf{\S6\ Annotation scheme}\\[3pt]
+   \scriptsize
+   \begin{tabular}{@{}l@{\ \ }l@{}}
+   A & Item and context\\
+   B & Humour judgement\\
+   C & Mechanism (GTVH)\\
+   D & Benign violation and safety\\
+   E & Proverb and figurative use\\
+   F & Explanation
+   \end{tabular}\\[3pt]
+   \scriptsize\itshape facts resolved, opinions kept};
+\draw[arr] (th.east) -- (th.east -| ann.west);
+\draw[arr] (pv.east) -- (pv.east -| ann.west);
+\draw[arr] (t3.south) -- (t3.south |- ann.north);
+\node[lab, anchor=west] at ($(t3.south)+(0.08,-0.32)$) {labels per task};
+
+% ===== BAND 3: build, check and share =====
+\node[bandlab] at (1.85,-8.45) {3\quad Build, check and share};
+\node[box, minimum width=2.9cm, minimum height=1.35cm] (b1) at (1.5,-9.45) {\textbf{\S5\ Collection}\\\textbf{pipeline}\\[1pt]\scriptsize\itshape Figure 2};
+\node[box, minimum width=2.9cm, minimum height=1.35cm] (b2) at (4.7,-9.45) {\textbf{\S7\ Quality and}\\\textbf{agreement}\\[1pt]\scriptsize\itshape agreement per field};
+\node[box, minimum width=2.9cm, minimum height=1.35cm] (b3) at (7.9,-9.45) {\textbf{\S9\ Evaluation}\\[1pt]\scriptsize\itshape native-speaker panels};
+\node[box, minimum width=2.9cm, minimum height=1.35cm] (b4) at (11.1,-9.45) {\textbf{\S10\ Documentation}\\\textbf{and release}\\[1pt]\scriptsize\itshape dataset card, DOI, licence};
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3); \draw[arr] (b3) -- (b4);
+\draw[arr] (ann.south) -- ++(0,-0.35) node[lab, above left, pos=1] {applied at the annotation step} -| (b1.north);
+\node[box, dashed, anchor=north west, minimum width=12.6cm, minimum height=0.85cm] (wb) at (0,-10.5)
+  {\textbf{\S11\ What breaks}\quad\scriptsize common failures at every stage, and how to fix them};
+
+% ===== Ethics, spanning all bands =====
+\node[box, dashed, line width=0.9pt, anchor=north west, text width=2.9cm, minimum height=11.35cm] (eth) at (13.05,0)
+  {\textbf{\S8\ Ethics and cultural respect}\\[8pt]\scriptsize community review\\[2pt]consent and rights\\[2pt]topics the community\\rules out\\[2pt]benign for whom?\\[2pt]annotator wellbeing\\[10pt]\itshape applies to every\\section};
+\end{tikzpicture}
+\end{document}
