@@ -185,6 +185,9 @@ const sidebars = {
         templateDoc('advisory-annotation-guidelines', 'Advisory annotation guidelines', 'agri-advisory'),
       ]),
       chapterIndexed('LLM-Assisted Data', 'llm-assisted-task/index', [
+        'llm-assisted-task/introduction',
+        'llm-assisted-task/core-principles',
+        'llm-assisted-task/where-it-fits-in-the-pipeline',
         'llm-assisted-task/synthetic-data',
       ]),
     ]),
