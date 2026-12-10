@@ -10,9 +10,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Dataset Lifecycle expanded into a full chapter on sustainability, discoverability, and reuse: a landing page, Hosting and Preservation, Identifiers, Versions, and Catalogues, and Maintenance and Stewardship, with five new references.
 
+- ASR chapter: a new section, Read vs spontaneous speech: choosing and partitioning, covering a five-point speech-type scale, choosing the mix from the deployment target, transcription budgeting, `speech_type`, `elicitation_style` and `source` fields, split and evaluation rules per speech type, and the extra work spontaneous speech brings. Two new failure modes (read-only test set, speech type lost), an interview/conversation elicitation style, a Speech type column and two rows (AfriVoices-KE, AfriSpeech-Dialog) in the corpus table, and nine new references.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
+- ASR chapter: rewrote the read and spontaneous speech definitions, trimmed the Recording pipeline introduction that repeated them, clarified "phonetically rich" and "phonetically balanced", removed a repeated sample-rate passage, and added speech type to the key points and the per-subgroup evaluation.
+
+### Fixed
+
+- ASR chapter: the African Next Voices figure (18,000 hours, 24 languages, 7 countries) now cites its source, and WAXAL now cites its paper and its transcribed-hour count rather than a news article.
 
 ## [1.0.0] - 2026-09-28
 
