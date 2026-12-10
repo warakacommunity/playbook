@@ -480,6 +480,10 @@ Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. *QLoRA: Efficient Fin
 
 *Does Object Recognition Work for Everyone?* arXiv:1906.02659. Using the Dollar Street images of household items from 264 homes in 54 countries, finds that six object-recognition systems were roughly 10% less accurate for households earning under US\$50 a month than for those earning over US\$3,500, and about 15% (absolute) more accurate on items photographed in the United States than in Somalia or Burkina Faso; attributes the gap to unrepresentative geographic sampling and English-first data collection. [arxiv.org/abs/1906.02659](https://arxiv.org/abs/1906.02659)
 
+### Diack, A., et al. (2026) {#waxal-diack-2026}
+
+Diack, A., Nelson, P., Agbesi, K., Nakalembe, A., MohamedKhair, M., Dube, V., Siyavora, T., Venugopalan, S., et al. *WAXAL: A Large-Scale Multilingual African Language Speech Corpus.* arXiv:2602.02734 (2026). Speech data for 24 Sub-Saharan African languages collected with four African partners: an ASR corpus of image-prompted natural speech (about 2,340 transcribed hours in 19 languages, from more than 14,100 hours collected) and a single-speaker studio TTS corpus read from phonetically balanced scripts, released under CC BY 4.0. [arxiv.org/abs/2602.02734](https://arxiv.org/abs/2602.02734) · [research.google](https://research.google/pubs/waxal-a-large-scale-multilingual-african-language-speech-corpus/) · [huggingface.co/datasets/google/WaxalNLP](https://huggingface.co/datasets/google/WaxalNLP)
+
 ### Dione, C. M. B., et al. (2023) {#masakhapos-2023}
 
 *MasakhaPOS: Part-of-Speech Tagging for Typologically Diverse African languages.* Proceedings of ACL 2023 (Volume 1: Long Papers), pp. 10883–10900. A UPOS-annotated news dataset of about 1,500 sentences in each of 20 African languages, built by Masakhane, with an analysis of tokenisation challenges and cross-lingual transfer. [aclanthology.org/2023.acl-long.609](https://aclanthology.org/2023.acl-long.609/)
@@ -577,6 +581,10 @@ European Parliament and Council of the European Union. *Regulation (EU) 2024/168
 
 *Sign Language in the Era of Artificial Intelligence.* July 2025. The European Deaf community's position on AI and sign languages. [eud.eu](https://eud.eu/wp-content/uploads/2025/07/Sign-Language-in-the-Era-of-Artificial-Intelligence.pdf)
 
+### Evain, S., et al. (2024) {#evain-2024}
+
+Evain, S. V., Rossato, S., & Portet, F. *Unraveling Spontaneous Speech Dimensions for Cross-Corpus ASR System Evaluation for French.* Proceedings of LREC-COLING 2024, pp. 17165–17175. Describes spontaneity along four dimensions (situation of communication, intimacy between speakers, channel, and type of communication) and finds that ASR does better on interviews than on friends talking at home. [aclanthology.org/2024.lrec-main.1491](https://aclanthology.org/2024.lrec-main.1491/)
+
 ### Everingham, M., et al. (2010) {#everingham-2010}
 
 Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J., & Zisserman, A. *The PASCAL Visual Object Classes (VOC) Challenge.* International Journal of Computer Vision, 88(2), 303–338. Describes the VOC dataset, its annotation procedure (axis-aligned bounding boxes around the visible extent of each object), and its evaluation. [doi.org/10.1007/s11263-009-0275-4](https://doi.org/10.1007/s11263-009-0275-4)
@@ -643,6 +651,10 @@ Finlayson, M. A., & Erjavec, T. *Overview of Annotation Creation: Processes and 
 
 *Large-scale Privacy Protection in Google Street View.* Proceedings of the IEEE International Conference on Computer Vision (ICCV 2009), pp. 2373–2380. Describes an automatic system that detects and blurs faces and licence plates in street-level imagery; finds off-the-shelf face detectors lack the recall needed and reports blurring more than 89% of faces and 94–96% of plates in its evaluation sets. [doi.org/10.1109/ICCV.2009.5459413](https://doi.org/10.1109/ICCV.2009.5459413); [research.google](https://research.google/pubs/large-scale-privacy-protection-in-google-street-view/)
 
+### Gabler, P., et al. (2023) {#gabler-2023}
+
+Gabler, P., Geiger, B. C., Schuppler, B., & Kern, R. *Reconsidering Read and Spontaneous Speech: Causal Perspectives on the Generation of Training Data for Automatic Speech Recognition.* Information, 14(2), 137 (2023). Argues that read and spontaneous speech differ in how the data is generated: for read speech the audio is produced from a given text, while for spontaneous speech the text is transcribed from a given audio signal. [doi.org/10.3390/info14020137](https://doi.org/10.3390/info14020137)
+
 ### Gambäck, B., & Sikdar, U. K. (2017) {#gamback-2017}
 
 *Named Entity Recognition for Amharic Using Deep Learning.* 2017 IST-Africa Week Conference, pp. 1–8. A bidirectional LSTM tagger trained on an Amharic corpus labelled with six classes: Person, Location, Organization, Time, Title and Other. [doi.org/10.23919/ISTAFRICA.2017.8102402](https://doi.org/10.23919/ISTAFRICA.2017.8102402)
@@ -661,6 +673,10 @@ dataset's motivation, composition, collection, recommended uses, and limitations
 ### Geva, M., Goldberg, Y., & Berant, J. (2019) {#geva-2019}
 
 *Are We Modeling the Task or the Annotator? An Investigation of Annotator Bias in Natural Language Understanding Datasets.* Proceedings of EMNLP-IJCNLP 2019, 1161–1166. Shows that crowdsourced datasets written by a few productive workers let models learn annotator-specific patterns and generalise poorly to unseen annotators; recommends monitoring annotator bias and keeping test-set annotators disjoint from training-set annotators. [aclanthology.org/D19-1107](https://aclanthology.org/D19-1107/) (DOI: [10.18653/v1/D19-1107](https://doi.org/10.18653/v1/D19-1107))
+
+### Glenn, M. L., et al. (2010) {#glenn-2010}
+
+Glenn, M. L., Strassel, S. M., Lee, H., Maeda, K., Zakhary, R., & Li, X. *Transcription Methods for Consistency, Volume and Efficiency.* Proceedings of LREC 2010, Valletta, Malta. Describes the Linguistic Data Consortium's transcription methods, from quick transcription at about 5 times real time to careful, multi-pass transcription at about 50 times real time, and compares transcriber agreement across languages and genres. [aclanthology.org/L10-1587](https://aclanthology.org/L10-1587/)
 
 ### Google (2022) {#monk-scale-2022}
 
@@ -949,6 +965,10 @@ PDFs, and dead project pages, and also creates bespoke datasets through "data fa
 datasets carry missing or unclear licences, which leaves them legally unusable for reusers.
 [lanfrica.com/blog](https://lanfrica.com/blog/licensing-as-a-barrier-to-the-usability-of-african-language-datasets/)
 
+### Lanfrica Labs (2026) {#lanfrica-anv-2026}
+
+Lanfrica Labs. *Understanding the African Next Voices Datasets.* Lanfrica Insights, 6 March 2026. An analysis of the African Next Voices releases (7 countries, 24 languages, more than 18,000 hours): spontaneous speech is at least 71% of the data in every language, and the published splits are made by speaker or by domain. [lanfrica.com/en/blog](https://lanfrica.com/en/blog/understanding-the-african-next-voices-datasets)
+
 ### Larson, S., et al. (2019) {#clinc150-2019}
 
 *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction.* Proceedings of EMNLP-IJCNLP 2019, pp. 1311–1316. The CLINC150 dataset of 150 intents plus out-of-scope queries, showing that classifiers struggle to reject out-of-scope input. [aclanthology.org/D19-1131](https://aclanthology.org/D19-1131/)
@@ -968,6 +988,10 @@ Li, J., Xu, Y., Lv, T., Cui, L., Zhang, C., & Wei, F. *DiT: Self-supervised Pre-
 ### Li, Z., et al. (2023) {#li-2023-synthetic}
 
 Li, Z., Zhu, H., Lu, Z., & Yin, M. *Synthetic Data Generation with Large Language Models for Text Classification: Potential and Limitations.* Proceedings of EMNLP 2023, pp. 10443-10461. Finds that the more subjective a classification task is, the worse a model trained on LLM-generated data performs. [doi.org/10.18653/v1/2023.emnlp-main.647](https://doi.org/10.18653/v1/2023.emnlp-main.647)
+
+### Likhomanenko, T., et al. (2021) {#likhomanenko-2021}
+
+Likhomanenko, T., Xu, Q., Pratap, V., Tomasello, P., Kahn, J., Avidov, G., Collobert, R., & Synnaeve, G. *Rethinking Evaluation in ASR: Are Our Models Robust Enough?* Interspeech 2021, pp. 311–315. Shows that acoustic models trained on one dataset often transfer poorly to others, and that one model trained on several widely used datasets combined performs competitively on research and real-world benchmarks. [doi.org/10.21437/Interspeech.2021-1758](https://doi.org/10.21437/Interspeech.2021-1758) · [arxiv.org/abs/2010.11745](https://arxiv.org/abs/2010.11745)
 
 ### Lin, T.-Y., et al. (2014) {#lin-2014}
 
@@ -1210,6 +1234,10 @@ Mohanty, S. P., Hughes, D. P., & Salathé, M. *Using Deep Learning for Image-Bas
 
 *Text (Community Playbook).* Common Voice Community Playbook. Explains that Common Voice datasets are released under CC0, so copyrighted text cannot be added as prompt sentences unless the copyright owner makes a CC0 waiver. [common-voice.github.io/community-playbook/sub_pages/text.html](https://common-voice.github.io/community-playbook/sub_pages/text.html)
 
+### Mozilla Foundation (2024) {#mozilla-cv-spontaneous-2024}
+
+Rose, J. *Common Voice navbar changes and Spontaneous Speech.* Mozilla Foundation blog, 7 November 2024. Announces Common Voice Spontaneous Speech, in which contributors answer prompts in their own words, released as a standalone CC0 dataset alongside the read-speech datasets, because models trained on prepared speech perform poorly in some speech recognition uses. [mozillafoundation.org](https://www.mozillafoundation.org/en/blog/common-voice-navbar-changes-and-spontaneous-speech/)
+
 ### Muhammad, S. H., et al. (2022) {#naijasenti-2022}
 
 Muhammad, S. H., Adelani, D. I., Ruder, S., Ahmad, I. S., Abdulmumin, I., Bello, B. S., Choudhury, M., Emezue, C. C., Abdullahi, S. S., Aremu, A., Jorge, A., & Brazdil, P. *NaijaSenti: A Nigerian Twitter Sentiment Corpus for Multilingual Sentiment Analysis.* Proceedings of LREC 2022, 590–602. About 30,000 annotated tweets in each of Hausa, Igbo, Nigerian Pidgin and Yorùbá, including a significant fraction of code-mixed tweets. [aclanthology.org/2022.lrec-1.63](https://aclanthology.org/2022.lrec-1.63/)
@@ -1255,6 +1283,10 @@ by the Makerere AI Lab for a Kaggle competition. The competition data is limited
 ### Naicu, O. (2026) {#naicu-2026}
 
 *Duration in WebM Videos Produced by Chrome.* Pipe (addpipe.com) blog, 29 May 2026. WebM files from Chrome's MediaStream Recording API lack the Cues seek index in all cases; since Chrome 140, unchunked recordings carry a duration, but recordings made with a timeslice or `requestData()` calls (chunking is recommended for longer videos) still lack it. [blog.addpipe.com/duration-in-webm-videos-produced-by-chrome](https://blog.addpipe.com/duration-in-webm-videos-produced-by-chrome/)
+
+### Nakamura, M., et al. (2008) {#nakamura-2008}
+
+Nakamura, M., Iwano, K., & Furui, S. *Differences between acoustic characteristics of spontaneous and read speech and their effects on speech recognition performance.* Computer Speech & Language, 22(2), 171–184 (2008). Using the Corpus of Spontaneous Japanese and a read-speech corpus, finds that spontaneous speech occupies a reduced spectral space and that smaller distances between phonemes go with lower recognition accuracy. [doi.org/10.1016/j.csl.2007.07.003](https://doi.org/10.1016/j.csl.2007.07.003)
 
 ### Nakov, P., et al. (2016) {#nakov-2016}
 
@@ -1903,6 +1935,10 @@ Wang, Z., Xu, Y., Cui, L., Shang, J., & Wei, F. *LayoutReader: Pre-training of T
 ### Wanzare, et al. (2024) {#ksl-dataset-2024}
 
 Wanzare, Okutoyi, Kang'ahi & Ayere. *KSL Dataset.* About 14,000 English sentences with Kenyan Sign Language glosses, about 20,000 KSL videos, and 4,000 words transcribed in HamNoSys. [arxiv.org/abs/2410.18295](https://arxiv.org/abs/2410.18295)
+
+### Wanzare, L., et al. (2026) {#afrivoices-ke-2026}
+
+Wanzare, L., Amol, C., Maina, E., Odhiambo, N., et al. *AfriVoices-KE: A Multilingual Speech Dataset for Kenyan Languages.* arXiv:2604.08448 (2026). About 3,000 hours of scripted and unscripted speech from nearly 4,800 speakers of Dholuo, Kikuyu, Kalenjin, Maasai and Somali, recorded on a smartphone app; unscripted speech (about 78%) was elicited with open-ended text and image prompts, and each file's recording type is kept in the metadata. [arxiv.org/abs/2604.08448](https://arxiv.org/abs/2604.08448)
 
 ### Warfield, S. K., Zou, K. H., & Wells, W. M. (2004) {#warfield-2004}
 

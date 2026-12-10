@@ -2,8 +2,8 @@
 title: Automatic Speech Recognition (ASR)
 ready: true
 last_update:
-  date: 2026-12-09
-  author: Shamsuddeen Hassan Muhammad
+  date: 2026-12-10
+  author: Sukairaj Hafiz Imam
 ---
 
 # Automatic Speech Recognition (ASR)
@@ -13,6 +13,7 @@ Automatic speech recognition (ASR) converts spoken audio into equivalent text. I
 This page provides information on: 
 
 - what ASR data looks like;
+- choosing and partitioning read and spontaneous speech;
 - the recording and transcription pipeline;
 - the language features that shape recording decisions;
 - quality assurance, evaluation and deployment.
@@ -24,7 +25,8 @@ Before building an ASR corpus, check what already exists with [Before You Start]
 - Write the transcription conventions (script, tone marks, code-switching, disfluencies) down before anyone transcribes.
 - Keep the original recording at a high sample rate and derive 16 kHz training copies from it.
 - Split train, dev and test by speaker.
-- Report character error rate (CER) next to word error rate (WER), and break both down by speaker group, dialect and condition.
+- Decide the mix of read and spontaneous speech from where the model will be used, tag every clip with its speech type, and test each type separately.
+- Report character error rate (CER) next to word error rate (WER), and break both down by speaker group, dialect, speech type and condition.
 - Match the recording conditions to where the model will be used.
 
 :::
@@ -35,23 +37,27 @@ Before building an ASR corpus, check what already exists with [Before You Start]
 
 ASR learns from audio paired with accurate transcripts. The kind of audio matters:
 
-- **Read speech**: people read prepared sentences. It is clean, compared with spontaneous speech especially if it is recorded in a sound proof lab, and easy to collect, but it does not match how people actually talk.
-- **Spontaneous speech**: natural talk, interviews or radio. It is realistic but harder to record and transcribe.
+- **Read speech**: people read prepared sentences aloud. It is quick to collect and cheap to transcribe, because the prompt is already the transcript, and it is cleanest when recorded in a quiet room. But people read differently from how they talk, so it does not match everyday speech.
+- **Spontaneous speech**: people speak in their own words, for example answering a question, describing a picture, being interviewed or talking with each other. It is realistic but harder to record and to transcribe.
+
+The choice between them, and how to keep them apart in the data, is covered in [Read vs spontaneous speech](#read-vs-spontaneous).
 
 African ASR now has both. A recent surge in purpose-built corpora is the main reason the task has moved fastest:
 
-| Corpus | What it covers |
-|---|---|
-| African Next Voices | Roughly 18,000 hours of everyday speech in 24 languages across 7 countries: Kenya, Tanzania, Ethiopia, Rwanda, Nigeria, Mali and South Africa ([African Next Voices, 2025](../references.md#african-next-voices)) |
-| NaijaVoices | 1,800 hours of Igbo, Hausa and Yorùbá ([Emezue et al., 2025](../references.md#emezue-2025)) |
-| WAXAL | A large multilingual African speech dataset for ASR and TTS, released by Google ([WAXAL, 2026](../references.md#waxal-2026)) |
-| AfriSpeech-200 | 200 hours of African-accented English, clinical and general, from thirteen countries ([Olatunji et al., 2023](../references.md#afrispeech-2023)) |
-| Kallaama | Agricultural speech in three Senegalese languages ([Gauthier et al., 2024](../references.md#kallaama-2024)) |
-| Zambezi Voice | Labelled read speech in four Zambian languages (Bemba, Nyanja, Tonga and Lozi), plus unlabelled radio audio ([Sikasote et al., 2023b](../references.md#zambezi-2023)) |
-| Mozilla Common Voice | Crowdsourced read speech, including several African languages ([Ardila et al., 2020](../references.md#ardila-2020)) |
-| EthioSpeech | Read speech in six Ethiopian languages: Amharic, Oromo, Tigrinya, Somali, Sidama and Afar (ELRA) |
-| Ethiopian Speech | Read speech in four Ethiopian languages: Amharic, Tigrinya, Oromo and Wolaytta (Abate et al., 2020) |
-| ALFFA | Read speech in Amharic, Swahili and Wolof (OpenSLR) |
+| Corpus | What it covers | Speech type |
+|---|---|---|
+| African Next Voices | Roughly 18,000 hours of everyday speech in 24 languages across 7 countries: Kenya, Tanzania, Ethiopia, Rwanda, Nigeria, Mali and South Africa ([Lanfrica Labs, 2026](../references.md#lanfrica-anv-2026)). The first release covered about 9,000 hours in 18 languages ([African Next Voices, 2025](../references.md#african-next-voices)) | Read and spontaneous; spontaneous is at least 71% of every language |
+| AfriVoices-KE | About 3,000 hours in five Kenyan languages (Dholuo, Kikuyu, Kalenjin, Maasai and Somali) from nearly 4,800 speakers ([Wanzare et al., 2026](../references.md#afrivoices-ke-2026)) | About 22% read, 78% spontaneous (text- and image-prompted monologues) |
+| NaijaVoices | 1,800 hours of Igbo, Hausa and Yorùbá ([Emezue et al., 2025](../references.md#emezue-2025)) | Read (expert-written sentences) |
+| WAXAL | About 2,340 transcribed hours for ASR in 19 languages, and a separate studio corpus for TTS, released by Google with African partners ([Diack et al., 2026](../references.md#waxal-diack-2026)) | ASR: image-prompted spontaneous. TTS: read |
+| AfriSpeech-200 | 200 hours of African-accented English, clinical and general, from thirteen countries ([Olatunji et al., 2023](../references.md#afrispeech-2023)) | Read |
+| AfriSpeech-Dialog | 7 hours of simulated medical and non-medical conversations in African-accented English, for evaluation ([Sanni et al., 2025](../references.md#afrispeech-dialog-2025)) | Conversational |
+| Kallaama | Agricultural speech in three Senegalese languages ([Gauthier et al., 2024](../references.md#kallaama-2024)) | Mostly spontaneous: radio programmes, focus groups, interviews and voice messages |
+| Zambezi Voice | Labelled read speech in four Zambian languages (Bemba, Nyanja, Tonga and Lozi), plus unlabelled radio audio ([Sikasote et al., 2023b](../references.md#zambezi-2023)) | Read (labelled); radio (unlabelled) |
+| Mozilla Common Voice | Crowdsourced speech, including several African languages ([Ardila et al., 2020](../references.md#ardila-2020)) | Read; spontaneous answers to prompts are released as a separate dataset ([Mozilla Foundation, 2024](../references.md#mozilla-cv-spontaneous-2024)) |
+| EthioSpeech | Six Ethiopian languages: Amharic, Oromo, Tigrinya, Somali, Sidama and Afar (ELRA) | Read |
+| Ethiopian Speech | Four Ethiopian languages: Amharic, Tigrinya, Oromo and Wolaytta (Abate et al., 2020) | Read |
+| ALFFA | Amharic, Swahili and Wolof (OpenSLR) | Read |
 
 Self-supervised models such as AfriHuBERT let a little labelled data go further, because they are first pretrained on raw, untranscribed audio ([Alabi et al., 2025](../references.md#afrihubert-2025)).
 
@@ -72,7 +78,9 @@ ASR datasets are usually distributed as a manifest: one record per utterance poi
     "language_varieties": ["hau_kano", "hau_standard"]
   },
   "speaker_profile_release_consent": "speaker-profile-v1",
-  "speech_type": "spontaneous",
+  "speech_type": "conversation",
+  "elicitation_style": "interview",
+  "source": "elicited",
   "original_file": "originals/hau_0001.wav",
   "original_sample_rate": 48000,
   "original_codec": "pcm_s16le",
@@ -87,6 +95,8 @@ ASR datasets are usually distributed as a manifest: one record per utterance poi
   "timing": "utterance"
 }
 ```
+
+`speech_type`, `elicitation_style` and `source` say what kind of speech the clip holds and how it was obtained. Use a controlled list for each, not free text; the values are defined in [Tag every clip with its speech type](#tag-every-clip-with-its-speech-type).
 
 The last group of fields records where the clip came from and how it was checked. `original_file` and `original_sample_rate` point at the archived recording the training copy was derived from, and `original_codec` says how it was stored ([Capture high, derive down](#capture-high-derive-down)). `source_recording_id`, `segment_index`, `segment_start` and `segment_end` place a clip cut from a longer recording within that recording, in seconds ([Segmenting long recordings](#segmenting-long-recordings)). `prompt_id` links a read clip to the sentence it was read from, and stays empty for spontaneous speech. The vote counts and `validation` record the outcome of [peer validation](#peer-validation-of-crowd-recordings). `timing` says whether the clip has word-level or only utterance-level timestamps ([Time alignment](#time-alignment-word-and-phoneme-timestamps)).
 
@@ -103,15 +113,77 @@ Every corpus decision carries through to the model. African-language speech vari
 - **Dialect and variety matter more than the language name suggests.** Kiswahili differs between Tanzania, Uganda and the Kenyan coast; Nigerian English is not South African English. A model built on one variety and used on another degrades in ways that a single per-language error rate hides.
 - **The recording environment sets the ceiling.** Models trained only on studio audio tend to fail on phone-microphone input. Community recordings made on contributors' own devices are noisier but closer to real-world audio. Match the training recording conditions to the deployment conditions.
 
+## Read vs spontaneous speech: choosing and partitioning {#read-vs-spontaneous}
+
+Read and spontaneous speech look alike on disk: both are audio files with transcripts. They are not interchangeable. Recognisers do much worse on spontaneous speech, partly because people articulate less carefully when they speak freely: in a large Japanese study, phonemes in spontaneous speech were acoustically closer together than in read speech, and the closer they were, the lower the recognition accuracy ([Nakamura et al., 2008](../references.md#nakamura-2008)). There is also a deeper difference. In read speech the text comes first and the audio is produced from it. In spontaneous speech the audio comes first and the text is a transcriber's interpretation of it, so the transcript itself can be wrong or ambiguous ([Gabler et al., 2023](../references.md#gabler-2023)). That difference changes how you collect, transcribe, check, split and evaluate each kind of speech, so decide the mix at the start and keep the two apart in the data.
+
+### Spontaneity is a scale, not a switch
+
+"Spontaneous" covers very different speech: a short answer to a question, a picture description, a story, a radio phone-in, two friends talking at home. These differ in how hard they are to recognise. A French study described spontaneity along four dimensions (the situation, how well the speakers know each other, the channel, and the type of communication), and found that recognisers did better on interviews than on friends talking at home ([Evain et al., 2024](../references.md#evain-2024)). Treat the speech types below as points on a scale, roughly from most to least controlled:
+
+| Speech type | What the speaker does | Typical elicitation styles | Transcript starts from |
+|---|---|---|---|
+| Read | Reads a written prompt aloud | Read aloud | The prompt; check it against the audio |
+| Repeated | Repeats a prompt they heard | Listen-and-repeat | The heard prompt; check for changes and accent carry-over |
+| Prompted | Answers a question or describes a picture in their own words | Prompted question, image-prompted description | Nothing: a verbatim pass is needed |
+| Monologue | Speaks at length on a topic | Long-form monologue, storytelling | Nothing: segment, then a verbatim pass |
+| Conversation | Talks with one or more other people | Interview, conversation, phone call | Nothing: diarize, segment, then a verbatim pass with turns and overlaps |
+
+Several recent large African projects use the prompted type as their main source of spontaneous speech, since a single contributor with a phone can produce it. WAXAL's ASR data comes from people describing images in their own language ([Diack et al., 2026](../references.md#waxal-diack-2026)), and AfriVoices-KE used both open-ended text questions and image prompts ([Wanzare et al., 2026](../references.md#afrivoices-ke-2026)). Conversation is the hardest type to record, transcribe and recognise, and the closest to many real uses.
+
+### Decide the mix from the deployment target
+
+There is no universal ratio. Start from where the model will be used, then budget for the transcription that mix needs.
+
+| If the model will mainly transcribe… | Collect mostly… | Also collect… |
+|---|---|---|
+| Text read aloud, dictation, announcements, prepared speeches | Read speech, with phonetically balanced prompts | A small spontaneous dev and test set, to see how the model fails off-script |
+| Voice notes, voice search, assistants, call-centre queries | Prompted speech on the target domains | Read speech for phonetic and vocabulary coverage |
+| Interviews, meetings, radio talk shows, conversations | Monologue and conversation, including found audio where rights allow | Speaker diarization labels (see [Speaker Diarization](../speaker-diarization/index.md)) |
+| Anything, but the language has no usable model yet | Read speech first, because it is quickest to turn into a first model | Spontaneous speech as early as the budget allows; never evaluate only on read speech |
+
+Recent African projects lean towards spontaneous speech. AfriVoices-KE aimed for 75% unscripted and 25% scripted speech, and ended at about 78% and 22%, choosing the balance to combine the scale of read speech with the realism of unscripted speech ([Wanzare et al., 2026](../references.md#afrivoices-ke-2026)). An analysis of the African Next Voices releases found that spontaneous speech made up at least 71% of the data in every language ([Lanfrica Labs, 2026](../references.md#lanfrica-anv-2026)). NaijaVoices, by contrast, is entirely read speech from expert-written sentences ([Emezue et al., 2025](../references.md#emezue-2025)). Mozilla Common Voice, long a read-speech project, now collects spontaneous answers to prompts as well, because models trained on read speech do poorly in some uses ([Mozilla Foundation, 2024](../references.md#mozilla-cv-spontaneous-2024)).
+
+**Budget for transcription, not for recording.** The big cost difference between the two is in transcription, not recording. At the Linguistic Data Consortium, a quick transcript took about 5 hours of work per hour of audio, and the most careful method, with several verification passes, up to about 50 hours ([Glenn et al., 2010](../references.md#glenn-2010)). Read speech needs only a check that the speaker said the prompt. Plan transcriber hours from the spontaneous share of the corpus, and expect to transcribe less than you record. AfriVoices-KE transcribed between 60% and 100% of its unscripted audio, depending on the language ([Wanzare et al., 2026](../references.md#afrivoices-ke-2026)). WAXAL transcribed about 2,340 of more than 14,100 hours it collected ([Diack et al., 2026](../references.md#waxal-diack-2026)). Untranscribed audio is still useful: self-supervised models such as AfriHuBERT are pretrained on untranscribed audio ([Alabi et al., 2025](../references.md#afrihubert-2025)), so release it with its speech type marked, rather than throwing it away.
+
+### Tag every clip with its speech type
+
+Record the speech type when the clip is collected, from the task that produced it. Do not try to infer it afterwards. Every manifest record should carry three controlled fields:
+
+- **`speech_type`**: one of `read`, `repeated`, `prompted`, `monologue` or `conversation`, as in the table above.
+- **`elicitation_style`**: the collection task, from the project's own list (for example `read_aloud`, `prompted_question`, `image_description`, `interview`), so that two kinds of prompted speech can still be told apart.
+- **`source`**: `elicited` for speech recorded for the project, or `found` for existing audio such as radio, television or podcasts, which needs its own rights check (see below).
+
+Keep the `prompt_id` for read, repeated and prompted clips too: for prompted speech it is the question or image the speaker answered. With these fields in place, report the share of each speech type in the dataset card, overall and per language.
+
+### Keep the types apart in splits and evaluation
+
+- **Keep speakers disjoint across all types.** A speaker who read sentences in train must not appear in test with spontaneous speech. The voice is the same, so the model has still heard them.
+- **Keep prompts disjoint for every prompted type, not only read speech.** Answers to the same question or the same picture share vocabulary and phrasing. Put each question or image in only one split, as you would a read sentence (see [Evaluation](#evaluation)).
+- **Give each speech type its own test set, or at least its own score.** Report CER for read and spontaneous speech separately. A model can do well on one and badly on the other: models trained on a single benchmark often transfer poorly to other kinds of speech ([Likhomanenko et al., 2021](../references.md#likhomanenko-2021)). A test set of read speech alone says little about voice notes.
+- **Keep the shares stable across splits.** If 70% of train is spontaneous, dev and test should be close to 70% too, or the dev score will not predict the test score. Check the shares after splitting and record them in the dataset card.
+- **Train on the mix, but keep the tags.** Combining varied datasets for training tends to give a model that holds up across conditions ([Likhomanenko et al., 2021](../references.md#likhomanenko-2021)), so there is usually no reason to train on one type alone. Keep the `speech_type` field in the release, so that users can filter, weight or evaluate by type. You can also publish the types as separate subsets, as Common Voice does with its spontaneous speech ([Mozilla Foundation, 2024](../references.md#mozilla-cv-spontaneous-2024)).
+
+A 2026 review of the African Next Voices releases found splits made by speaker or by domain, but none of the splits it described was made by speech type ([Lanfrica Labs, 2026](../references.md#lanfrica-anv-2026)). If you release both types, state in the dataset card how each split was built and what share of each type it holds.
+
+### What spontaneous speech adds to the work
+
+- **Verbatim transcription conventions.** Fillers, false starts, code-switching and overlaps all appear, so the conventions in [Distinctive annotation](#distinctive-annotation-transcription-is-the-hard-part) must be written down before transcription starts.
+- **Personal information spoken aloud.** People say names, phone numbers, addresses and other details that no prompt contained. Add a "personal information" condition to the transcription task, and decide in advance whether to mask the words in the transcript and the audio, or to drop the clip. See [Legal and consent](../legal-consent/index.md#purpose-limitation-and-downstream-use).
+- **Rights for found audio.** Radio and television recordings belong to the broadcaster, and the people heard in them did not consent to a dataset. Clear the rights before collection and record the licence per source; see [Licence selection](../legal-consent/index.md#licence-selection).
+- **Segmentation and diarization.** Monologues and conversations arrive as long files. Cut them as in [Segmenting long recordings](#segmenting-long-recordings), and take speaker turns from diarization.
+- **Different validation rules.** Validators cannot check spontaneous speech against a prompt; use the spontaneous-speech rules on the [criteria card](#peer-validation-of-crowd-recordings).
+- **Prompts that invite real answers.** For prompted speech, write open questions and choose varied, culturally familiar pictures, so that answers are not one word long. AfriVoices-KE capped each unscripted answer at 90 seconds and told contributors not to begin by repeating the question or saying "In this photo…" ([Wanzare et al., 2026](../references.md#afrivoices-ke-2026)).
+
 ## Recording pipeline
 
-Two broad recording modes serve ASR: read speech (speakers reading prepared prompts) and spontaneous speech (interviews, radio, natural conversation). Both are valid, but the choice cascades into everything downstream.
+Read and spontaneous speech need different recording set-ups; how to choose between them is in [Read vs spontaneous speech](#read-vs-spontaneous).
 
-**Read speech** is the fastest path to a corpus where the transcript is the prompt/sentence the speakers read. It is the right choice when the deployment target is broadcast-adjacent (announcements, prepared speeches, formal contexts) or when the project is early and needs any usable model quickly. Prompts must be curated for phonetic coverage: every phoneme in every position, including tone contrasts. See [TTS · Phonetic coverage](../text-to-speech/index.md#phonetic-coverage-what-enough-means-per-language-family) for the per-family constraints. In general, the prompts must be phonetically rich and balanced. Phonetically rich means that each phone needs to be present, in the selected sentences, as many times as possible while phonetically balanced means the frequency of each phone needs to reflect the actual frequency of the phones in the language.
+**Read speech.** The transcript is the prompt the speaker read, so the work is in the prompts. Curate them for phonetic coverage: every phoneme in every position, including tone contrasts. See [TTS · Phonetic coverage](../text-to-speech/index.md#phonetic-coverage-what-enough-means-per-language-family) for the per-family constraints. The prompt set should be phonetically rich, meaning every phone of the language appears, enough times to learn from, and phonetically balanced, meaning phones appear in roughly the proportions they have in everyday use of the language.
 
-**Spontaneous speech** matches how people actually talk and gives models that generalise to real use (voice notes, phone calls, market conversations). It costs several times more to transcribe per hour of audio than read speech, because there is no prompt to start from, and it needs a transcription convention that handles code-switching and dis-fluencies. Use it when the deployment target is anything other than prepared speech.
+**Spontaneous speech.** There is no prompt text to start from, so the work moves to transcription: plan for a verbatim pass, the conventions it needs, and the extra review described in [What spontaneous speech adds to the work](#what-spontaneous-speech-adds-to-the-work).
 
-**Session structure.** For read-speech recording, sessions of 60 to 90 minutes with breaks work better than four-hour marathons; vocal fatigue produces silent quality drift. For spontaneous speech, capture in natural chunks (interview turns, broadcast segments) and cut them into utterance-level clips afterwards (see [Segmenting long recordings](#segmenting-long-recordings)). Capture and archive the originals at a higher sampling rate, though, and derive the 16 kHz copies from them (see [Capture high, derive down](#capture-high-derive-down)) since ASR models are trained on 16 kHz mono copies: higher sample rates buy nothing for speech recognition except inflating storage. 
+**Session structure.** For read-speech recording, sessions of 60 to 90 minutes with breaks work better than four-hour marathons; vocal fatigue produces silent quality drift. For spontaneous speech, capture in natural chunks (interview turns, broadcast segments) and cut them into utterance-level clips afterwards (see [Segmenting long recordings](#segmenting-long-recordings)). In both cases, archive the originals at a higher sample rate and derive the 16 kHz training copies from them (see [Capture high, derive down](#capture-high-derive-down)).
 
 **Community-recording models.** For at-scale African-language corpora, the Common Voice pattern (a web/mobile client that presents prompts and captures contributions from any speaker with a microphone) is the reference. NaijaVoices, African Next Voices, and Common Voice itself all use variants of this pattern. The Common Voice technical description ([Ardila et al., 2020](../references.md#ardila-2020)) is the design reference; adapt but do not skip its contribution-model discipline (per-clip validation by other speakers before a clip enters the released set).
 
@@ -133,8 +205,9 @@ Use one collection task per style and attach its prompt ID to every recording. T
 | Listen-and-repeat | A repeated sentence or phrase | Low to medium: check against the heard prompt | Speakers who can hear a prompt but cannot read it; check for accent carryover |
 | Translation-to-speech | A spoken rendering of a source sentence | High: both sides need checking | Interpreting and speech-translation pairs |
 | Image-prompted description | A description of a picture or scene | Medium to high: unconstrained wording | Literacy-sensitive collection and grounded descriptions |
+| Interview or conversation | A dialogue between two or more people | Highest: diarization, segmentation, and verbatim transcription with turns and overlaps | Conversational uses such as calls, meetings and radio talk |
 
-For spontaneous recordings, validators check audibility, the intended language or languages, one main speaker, and that the start and end are not cut off. The transcript comes from a separate verbatim pass, not from the validator's summary. Offer listen-and-repeat or picture prompts where literacy varies, and record the elicitation style so that read, repeated, and spontaneous speech are not silently mixed. Listen-and-repeat can carry the prompt reader's accent into the recording, so monitor it as a separate condition. The [agri-advisory speech layer](../agri-advisory/speech-layer.md) combines two styles on one item: a cued question, where a speaker sees a photo and a field question and asks it in their own words, and a read-aloud answer.
+For spontaneous recordings, validators check audibility, the intended language or languages, one main speaker, and that the start and end are not cut off. The transcript comes from a separate verbatim pass, not from the validator's summary. Offer listen-and-repeat or picture prompts where literacy varies, and record the elicitation style and speech type of every clip so that read, repeated, and spontaneous speech are not silently mixed (see [Tag every clip with its speech type](#tag-every-clip-with-its-speech-type)). Listen-and-repeat can carry the prompt reader's accent into the recording, so monitor it as a separate condition. The [agri-advisory speech layer](../agri-advisory/speech-layer.md) combines two styles on one item: a cued question, where a speaker sees a photo and a field question and asks it in their own words, and a read-aloud answer.
 
 ### Sourcing prompt sentences from the community
 
@@ -307,7 +380,7 @@ print(f"CER: {jiwer.cer(references, hypotheses):.3f}")  # 0.053: one extra chara
 
 One spelling slip turns into a quarter of the words being "wrong" under WER but only about a twentieth of the characters under CER, which is exactly why CER is the fairer headline number for morphologically rich and tonal languages. Normalize the reference and hypothesis the same way before scoring, and make that normalization match your transcription conventions: if the guidelines keep diacritics, the scorer must keep them too, or it will reward the model for dropping the tone marks the dataset worked to capture.
 
-**Beyond aggregate error rate.** Aggregate CER hides where a model fails. Report per-speaker, per-domain (read vs. spontaneous), per-code-switching-condition, and per-dialect CER separately, and flag any subgroup with a materially higher error rate. A model whose overall CER is 12% but whose women-speakers CER is 22% is a model that will silently under-serve half its users.
+**Beyond aggregate error rate.** Aggregate CER hides where a model fails. Report per-speaker, per-speech-type (read vs. spontaneous; see [Keep the types apart](#keep-the-types-apart-in-splits-and-evaluation)), per-domain, per-code-switching-condition, and per-dialect CER separately, and flag any subgroup with a materially higher error rate. A model whose overall CER is 12% but whose women-speakers CER is 22% is a model that will silently under-serve half its users.
 
 **Diacritic-preservation check.** For tone languages, run a separate evaluation with tone marks stripped from both reference and hypothesis, and compare to the diacritic-preserving CER. A large gap means the model is systematically dropping tone marks and the aggregate CER is optimistic.
 
@@ -329,6 +402,8 @@ For a language covered by [Meta MMS](https://huggingface.co/facebook/mms-1b-all)
 - **Speaker or prompt leakage across splits.** Same speaker, or for read speech the same prompt sentence, in train and test; error rate flatters. Fix: split by `speaker_id` and `prompt_id`, not by clip, and assert that neither crosses a split (see [Evaluation](#evaluation)).
 - **Corpus-domain vs. deployment-domain gap.** Model trained on read speech, deployed on spontaneous WhatsApp voice notes; the error rate rises sharply. Fix: match training recording condition to deployment condition, or budget a domain-adaptation fine-tune.
 - **Systematic dialect blindness.** Aggregate CER looks acceptable; a per-dialect breakdown shows one variety far above the average error. Fix: per-dialect evaluation is not optional; if your target deployment covers multiple varieties, the corpus needs to too.
+- **Read-only test set.** The corpus mixes read and spontaneous speech, but the test set is mostly read sentences; the reported CER looks good and voice-note users get far worse. Fix: give each speech type its own test score (see [Read vs spontaneous speech](#read-vs-spontaneous)).
+- **Speech type lost.** Read and spontaneous clips were merged without a `speech_type` field, so nobody can later tell which is which, balance the splits, or report per-type error. Fix: record the speech type from the collection task, at collection time.
 - **Code-switching collapse.** Monolingual corpus, model fails immediately on real user code-switched input. Fix: include a proportion of code-switched examples in training, marked consistently.
 - **Post-quantisation degradation on-device.** Fine-tuned in float16, deployed at INT8: accuracy drops sharply. Fix: measure at deployment precision from the start; see [compute-poor training](../compute-poor/index.md) for the quantisation discipline.
 - **Gender or age imbalance in speaker mix.** Corpus skews to one demographic; model under-serves the others in deployment. Fix: recruit for balance at collection time, and track coarse speaker demographics where speakers chose to provide them.
