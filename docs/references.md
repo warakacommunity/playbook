@@ -31,6 +31,10 @@ than a day apart fell to κ = 0.65, revealing annotator drift over time. [arxiv.
 
 Access Now. *Resilience and resistance: internet shutdowns in Africa in 2025.* #KeepItOn press release, 31 March 2026. Reports that the internet was shut down 30 times in 15 African countries in 2025, with protests the leading trigger in the region. [accessnow.org](https://www.accessnow.org/press-release/resilience-and-resistance-internet-shutdowns-in-africa-in-2025/)
 
+### Adamu, A. U. (2023) {#adamu-2023}
+
+Adamu, A. U. *"Komai Nisan Dare, Akwai Wani Online": Social Media and the Emergence of Hausa Neoproverbs.* Humanities, 12(3), 44 (2023). Documents new Hausa proverbs created by altering traditional ones on social media. [doi.org/10.3390/h12030044](https://doi.org/10.3390/h12030044)
+
 ### Adebara, I., et al. (2022) {#afrolid-2022}
 
 Adebara, I., Elmadany, A., Abdul-Mageed, M., & Inciarte, A. *AfroLID: A Neural Language Identification Tool for African Languages.* Proceedings of EMNLP 2022, 1958–1981. Covers 517 African languages and varieties across 14 language families and five scripts. [aclanthology.org/2022.emnlp-main.128](https://aclanthology.org/2022.emnlp-main.128/) (DOI: [10.18653/v1/2022.emnlp-main.128](https://doi.org/10.18653/v1/2022.emnlp-main.128))
@@ -182,6 +186,10 @@ Antol, S., Agrawal, A., Lu, J., Mitchell, M., Batra, D., Zitnick, C. L., & Parik
 ### Artstein, R., & Poesio, M. (2008) {#artstein-2008}
 
 *Survey Article: Inter-Coder Agreement for Computational Linguistics.* Computational Linguistics, 34(4), 555–596. Surveys kappa, pi and Krippendorff's alpha for NLP annotation, including weighted coefficients and distance functions for non-nominal data. [aclanthology.org/J08-4004](https://aclanthology.org/J08-4004/) (DOI: [10.1162/coli.07-034-R2](https://doi.org/10.1162/coli.07-034-R2))
+
+### Attardo, S., & Raskin, V. (1991) {#attardo-raskin-1991}
+
+Attardo, S., & Raskin, V. *Script theory revis(it)ed: Joke similarity and joke representation model.* HUMOR: International Journal of Humor Research, 4(3–4), 293–347 (1991). Introduces the General Theory of Verbal Humour and its six knowledge resources: script opposition, logical mechanism, situation, target, narrative strategy and language. [doi.org/10.1515/humr.1991.4.3-4.293](https://doi.org/10.1515/humr.1991.4.3-4.293)
 
 ### Ayele, A. A., et al. (2022) {#ayele-2022}
 
@@ -346,6 +354,10 @@ A word-level Central African Sign Language dataset: 60 words, 5,889 videos from 
 
 *PySceneDetect documentation* (v0.7.3). Open-source (BSD 3-Clause) shot and scene detection: content, adaptive, threshold, histogram and hash detectors; CSV scene lists, per-scene images, and splitting with FFmpeg or mkvmerge, where stream copy is "faster but less precise". [scenedetect.com](https://www.scenedetect.com/docs/latest/)
 
+### Castro, S., et al. (2026) {#castro-2026}
+
+Castro, S., Chiruzzo, L., Góngora, S., et al. *SemEval-2026 Task 1: MWAHAHA, Models Write Automatic Humor And Humans Annotate.* Proceedings of the 20th International Workshop on Semantic Evaluation (2026), pp. 3797–3822. Constrained humour generation in English, Spanish and Chinese, evaluated with human pairwise votes. [doi.org/10.18653/v1/2026.semeval-1.454](https://doi.org/10.18653/v1/2026.semeval-1.454)
+
 ### Caswell, I., et al. (2020) {#caswell-2020}
 
 Caswell, I., Breiner, T., van Esch, D., & Bapna, A. *Language ID in the Wild: Unexpected Challenges on the Path to a Thousand-Language Web Text Corpus.* Proceedings of COLING 2020, 6588–6608. Language-ID models that scored well on held-out test sets produced web-crawl corpora that human judges found only about 5% accurate for many lower-resource languages, because of domain mismatch, class imbalance and language similarity. [arxiv.org/abs/2010.14571](https://arxiv.org/abs/2010.14571); [aclanthology.org/2020.coling-main.579](https://aclanthology.org/2020.coling-main.579/)
@@ -361,6 +373,10 @@ Chen, Z., Wang, W., Cao, Y., et al. *Expanding Performance Boundaries of Open-So
 ### Cheng, B., et al. (2022) {#cheng-2022}
 
 Cheng, B., Misra, I., Schwing, A. G., Kirillov, A., & Girdhar, R. *Masked-attention Mask Transformer for Universal Image Segmentation (Mask2Former).* CVPR 2022; arXiv:2112.01527. One architecture for semantic, instance and panoptic segmentation. [arxiv.org/abs/2112.01527](https://arxiv.org/abs/2112.01527)
+
+### Christ, L., et al. (2025) {#christ-2025}
+
+Christ, L., Amiriparian, S., Kathan, A., Müller, N., König, A., & Schuller, B. W. *Towards Multimodal Prediction of Spontaneous Humor: A Novel Dataset and First Results.* IEEE Transactions on Affective Computing, 16(2), 844–860 (2025). About 11 hours of German football press conferences rated for spontaneous humour, with low annotator agreement on humour presence. [doi.org/10.1109/TAFFC.2024.3475736](https://doi.org/10.1109/TAFFC.2024.3475736)
 
 ### Chung, J. S., & Zisserman, A. (2016) {#chung-2016}
 
@@ -483,6 +499,10 @@ Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. *QLoRA: Efficient Fin
 ### Dione, C. M. B., et al. (2023) {#masakhapos-2023}
 
 *MasakhaPOS: Part-of-Speech Tagging for Typologically Diverse African languages.* Proceedings of ACL 2023 (Volume 1: Long Papers), pp. 10883–10900. A UPOS-annotated news dataset of about 1,500 sentences in each of 20 African languages, built by Masakhane, with an analysis of tokenisation challenges and cross-lingual transfer. [aclanthology.org/2023.acl-long.609](https://aclanthology.org/2023.acl-long.609/)
+
+### Dogra, A., et al. (2026) {#dogra-2026}
+
+Dogra, A., Ghosal, S. S., Deshpande, A., Kalyan, A., & Manocha, D. *Engagement Undermines Safety: How Stereotypes and Toxicity Shape Humor in Language Models.* Proceedings of EACL 2026 (Volume 1: Long Papers), pp. 7971–7990. Shows that humour scores can reward stereotypes and toxicity. [doi.org/10.18653/v1/2026.eacl-long.373](https://doi.org/10.18653/v1/2026.eacl-long.373)
 
 ### Doğruöz, A. S., et al. (2021) {#dogruoz-2021}
 
@@ -694,6 +714,10 @@ GSMA. *The Mobile Economy Africa 2025.* GSMA Intelligence, October 2025. In 2024
 
 Gueuwou, S., Siake, S., Leong, C., & Müller, M. *JWSign: A Highly Multilingual Corpus of Bible Translations for more Diversity in Sign Language Processing.* Findings of EMNLP 2023. 98 sign languages, about 2,530 hours, more than 1,500 signers. [arxiv.org/abs/2311.10174](https://arxiv.org/abs/2311.10174)
 
+### Gummi, M. F., & Bello, M. (2023) {#gummi-bello-2023}
+
+Gummi, M. F., & Bello, M. *Joking Relationship (Wasan Barkwanci) in Hausa: A Tool for National Integration in Nigeria.* South Asian Research Journal of Arts, Language and Literature, 5(4), 91–96 (2023). Describes which Hausa kin and groups may tease one another and which relationships require respect. [doi.org/10.36346/sarjall.2023.v05i04.001](https://doi.org/10.36346/sarjall.2023.v05i04.001)
+
 ### Gupta, A., Dollár, P., & Girshick, R. (2019) {#lvis-2019}
 
 *LVIS: A Dataset for Large Vocabulary Instance Segmentation.* CVPR 2019; arXiv:1908.03195. A 1,000+ category dataset with a long tail of rare categories, grouped by training-image frequency into rare (1–10 images), common (11–100) and frequent; introduces repeat factor sampling, which oversamples images containing categories present in less than a threshold fraction of training images. [arxiv.org/abs/1908.03195](https://arxiv.org/abs/1908.03195)
@@ -730,9 +754,17 @@ ACL 2023. 6,022 English question-answer pairs over 1,555 Visual Genome images, h
 
 Hessel, J., Holtzman, A., Forbes, M., Le Bras, R., & Choi, Y. *CLIPScore: A Reference-free Evaluation Metric for Image Captioning.* Proceedings of EMNLP 2021. [arxiv.org/abs/2104.08718](https://arxiv.org/abs/2104.08718)
 
+### Hessel, J., et al. (2023) {#hessel-2023}
+
+Hessel, J., Marasović, A., Hwang, J. D., Lee, L., Da, J., Zellers, R., Mankoff, R., & Choi, Y. *Do Androids Laugh at Electric Sheep? Humor "Understanding" Benchmarks from The New Yorker Caption Contest.* Proceedings of ACL 2023 (Volume 1: Long Papers), pp. 688–714. Matching, ranking and explanation tasks built on cartoon captions. [doi.org/10.18653/v1/2023.acl-long.41](https://doi.org/10.18653/v1/2023.acl-long.41)
+
 ### Hinton, G., Vinyals, O., & Dean, J. (2015) {#hinton-2015}
 
 Hinton, G., Vinyals, O., & Dean, J. *Distilling the Knowledge in a Neural Network.* NIPS 2014 Deep Learning Workshop; arXiv:1503.02531. Introduces knowledge distillation: training a smaller model to reproduce the outputs of a larger model or ensemble. [arxiv.org/abs/1503.02531](https://arxiv.org/abs/1503.02531)
+
+### Hossain, N., et al. (2020) {#hossain-2020}
+
+Hossain, N., Krumm, J., Gamon, M., & Kautz, H. *SemEval-2020 Task 7: Assessing Humor in Edited News Headlines.* Proceedings of the Fourteenth Workshop on Semantic Evaluation, pp. 746–758 (2020). Edited headlines with graded funniness ratings from human judges. [doi.org/10.18653/v1/2020.semeval-1.98](https://doi.org/10.18653/v1/2020.semeval-1.98)
 
 ### Hovy, D., et al. (2013) {#hovy-2013}
 
@@ -768,6 +800,14 @@ Hulkund, N., Maalouf, A., Cai, L., Yang, D., Wang, T.-H., O'Neil, A., Haucke, T.
 ### Ignat, O., et al. (2022) {#ignat-2022}
 
 Ignat, O., Maillard, J., Chaudhary, V., & Guzmán, F. *OCR Improves Machine Translation for Low-Resource Languages.* Findings of ACL 2022, 1164–1174. Introduces OCR4MT, real and synthetic OCR data for 60 low-resource languages, and shows OCR'd monolingual text helps MT via back-translation. [aclanthology.org/2022.findings-acl.92](https://aclanthology.org/2022.findings-acl.92/)
+
+### Imam, A. (1940) {#imam-1940}
+
+Imam, A. *Magana Jari Ce.* Northern Nigerian Publishing Company (1940). A classic Hausa prose work rich in proverbs, used as a source of traditional proverb forms and meanings.
+
+### Imam, S. H., et al. (2026) {#imam-2026}
+
+Imam, S. H., Muansuwan, N., & Sirinaovakul, B. *Resources and Evaluation in Computational Humour Generation: A Systematic Survey across Languages and Cultures.* Preprint, Research Square (2026). Analyses 74 humour-generation studies from 2020 to 2026 and assesses their released resources against the FAIR principles. [doi.org/10.21203/rs.3.rs-11258261/v1](https://doi.org/10.21203/rs.3.rs-11258261/v1)
 
 ### Isensee, F., et al. (2021) {#isensee-2021}
 
@@ -1061,6 +1101,10 @@ Mazurowski, M. A., Dong, H., Gu, H., Yang, J., Konz, N., & Zhang, Y. *Segment An
 
 McAuliffe, M., Socolof, M., Mihuc, S., Wagner, M., & Sonderegger, M. *Montreal Forced Aligner: Trainable Text-Speech Alignment Using Kaldi.* Proceedings of Interspeech 2017, 498–502. A trainable, lexicon-based forced aligner producing word and phone boundaries. [doi.org/10.21437/Interspeech.2017-1386](https://doi.org/10.21437/Interspeech.2017-1386)
 
+### McGraw, A. P., & Warren, C. (2010) {#mcgraw-warren-2010}
+
+McGraw, A. P., & Warren, C. *Benign Violations: Making Immoral Behavior Funny.* Psychological Science, 21(8), 1141–1149 (2010). Proposes that humour arises when a situation is a violation, is benign, and both are perceived at once. [doi.org/10.1177/0956797610376073](https://doi.org/10.1177/0956797610376073)
+
 ### McPherson, R., Shokri, R., & Shmatikov, V. (2016) {#mcpherson-2016}
 
 *Defeating Image Obfuscation with Deep Learning.* arXiv preprint 1609.00408. Shows that neural networks can recognise faces, objects and handwritten digits in images protected by mosaicing, blurring and P3. [arxiv.org/abs/1609.00408](https://arxiv.org/abs/1609.00408)
@@ -1084,6 +1128,10 @@ McAuliffe, M., Socolof, M., Mihuc, S., Wagner, M., & Sonderegger, M. *Montreal F
 ### MDN Web Docs (2026e) {#mdn-media-track-constraints}
 
 *MediaTrackConstraints* (last modified 8 October 2026) and *MediaStreamTrack: getSettings() method* (last modified 12 October 2026). Mozilla. Lists the boolean audio constraints `autoGainControl`, `echoCancellation` and `noiseSuppression`, notes that a browser may not support a given property and uses the closest match it can, and documents `getSettings()` as returning the current values actually applied, including platform defaults and constraints that could not be matched. [developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints); [developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/getSettings)
+
+### Meaney, J. A., et al. (2021) {#meaney-2021}
+
+Meaney, J. A., Wilson, S., Chiruzzo, L., Lopez, A., & Magdy, W. *SemEval 2021 Task 7: HaHackathon, Detecting and Rating Humor and Offense.* Proceedings of SemEval-2021, pp. 105–119. 10,000 texts, each annotated for humour and offence by 20 annotators aged 18 to 70, with a subtask on controversial humour ratings. [doi.org/10.18653/v1/2021.semeval-1.9](https://doi.org/10.18653/v1/2021.semeval-1.9)
 
 ### MediaWiki (n.d.) {#mediawiki-api-etiquette}
 
@@ -1492,6 +1540,10 @@ Raithatha, R., & Storchi, G. *The State of the Industry Report on Mobile Money 2
 *Some Languages are More Equal than Others: Probing Deeper into the Linguistic Disparity in the NLP
 World.* arXiv:2210.08523. [arxiv.org/abs/2210.08523](https://arxiv.org/abs/2210.08523)
 
+### Raskin, V. (1984) {#raskin-1984}
+
+Raskin, V. *Semantic Mechanisms of Humor.* Springer Netherlands (1984). Presents the Script-based Semantic Theory of Humour, in which a joke is compatible with two opposed scripts. [doi.org/10.1007/978-94-009-6472-3](https://doi.org/10.1007/978-94-009-6472-3)
+
 ### Ravi, N., et al. (2024) {#ravi-2024}
 
 Ravi, N., Gabeur, V., Hu, Y.-T., Hu, R., Ryali, C., Ma, T., Khedr, H., Rädle, R., Rolland, C., Gustafson, L., Mintun, E., Pan, J., Alwala, K. V., Carion, N., Wu, C.-Y., Girshick, R., Dollár, P., & Feichtenhofer, C. *SAM 2: Segment Anything in Images and Videos.* arXiv:2408.00714 (2024); ICLR 2025. Its video data engine reports 37.8 s per frame with SAM on every frame, 7.4 s with mask propagation and 4.5 s with SAM 2, about 19% of frames still edited per masklet, and a separate verification pass that sent unsatisfactory masklets back for refinement. [arxiv.org/abs/2408.00714](https://arxiv.org/abs/2408.00714)
@@ -1560,6 +1612,10 @@ Romero, D., Lyu, C., Wibowo, H. A., Lynn, T., Hamed, I., et al. *CVQA: Culturall
 
 *NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark.* Findings of the Association for Computational Linguistics: EMNLP 2023, 10776–10787. Argues that benchmark results are unreliable when large language models have seen the test data, and calls for contamination to be measured per benchmark. [aclanthology.org/2023.findings-emnlp.722](https://aclanthology.org/2023.findings-emnlp.722/)
 
+### Sakabe, R., et al. (2026) {#sakabe-2026}
+
+Sakabe, R., Kim, H., Hirasawa, T., & Komachi, M. *Assessing the Capabilities of LLMs in Humor: A Multi-Dimensional Analysis of Oogiri Generation and Evaluation.* Proceedings of the AAAI Conference on Artificial Intelligence, 40, 32867–32874 (2026). Finds that LLM judges and Japanese human raters value different qualities in humorous responses.
+
 ### Sambasivan, N., Kapania, S., Highfill, H., Akrong, D., Paritosh, P., & Aroyo, L. (2021) {#sambasivan-2021}
 
 *"Everyone wants to do the model work, not the data work": Data Cascades in High-Stakes AI.*
@@ -1570,6 +1626,10 @@ practitioners across India, East and West Africa, and the US; 92% reported at le
 ### Sanh, V., et al. (2019) {#sanh-2019}
 
 Sanh, V., Debut, L., Chaumond, J., & Wolf, T. *DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter.* 5th Workshop on Energy Efficient Machine Learning and Cognitive Computing, NeurIPS 2019; arXiv:1910.01108. Knowledge distillation shrinks BERT by 40% and makes it 60% faster while keeping about 97% of its language-understanding performance. [arxiv.org/abs/1910.01108](https://arxiv.org/abs/1910.01108)
+
+### Sani, H. M. (2024) {#sani-2024}
+
+Sani, H. M. *Stylo-Semantic Analyses of Humorous Political Postproverbials in Hausa Speech Communities in Northern Nigeria.* In A. Raji-Oyelade (Ed.), Postproverbials at Work: The Context of Radical Proverb-Making in Nigerian Languages (Proverbium Online Supplement 4), pp. 203–227. Faculty of Humanities and Social Sciences, University of Osijek (2024). [naklada.ffos.hr](https://naklada.ffos.hr/knjige/index.php/ff/catalog/download/26/32/60?inline=1)
 
 ### Sanni, M., et al. (2025) {#afrispeech-dialog-2025}
 
@@ -1731,6 +1791,10 @@ Stenetorp, P., Pyysalo, S., Topić, G., Ohta, T., Ananiadou, S., & Tsujii, J. *b
 ### Stolcke, A., et al. (2000) {#stolcke-2000}
 
 Stolcke, A., Ries, K., Coccaro, N., Shriberg, E., Bates, R., Jurafsky, D., Taylor, P., Martin, R., Van Ess-Dykema, C., & Meteer, M. *Dialogue Act Modeling for Automatic Tagging and Recognition of Conversational Speech.* Computational Linguistics, 26(3), 339–374. Models the discourse structure of a conversation as a hidden Markov model with an n-gram over dialogue acts, trained on 1,155 hand-labelled Switchboard conversations. [aclanthology.org/J00-3003](https://aclanthology.org/J00-3003/)
+
+### Suls, J. M. (1972) {#suls-1972}
+
+Suls, J. M. *A Two-Stage Model for the Appreciation of Jokes and Cartoons: An Information-Processing Analysis.* In J. H. Goldstein & P. E. McGhee (Eds.), The Psychology of Humor, pp. 81–100. Academic Press (1972). The incongruity-resolution model: a joke breaks an expectation and the listener resolves the break.
 
 ### Sutton, V. (n.d.) {#signwriting}
 
