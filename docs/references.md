@@ -370,6 +370,10 @@ Caswell, I., Breiner, T., van Esch, D., & Bapna, A. *Language ID in the Wild: Un
 
 Chen, Z., Wang, W., Cao, Y., et al. *Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling.* arXiv:2412.05271, 2024. The InternVL 2.5 report (1B to 78B models). [arxiv.org/abs/2412.05271](https://arxiv.org/abs/2412.05271)
 
+### Chen, L., Zaharia, M., & Zou, J. (2024) {#chen-2024}
+
+*How Is ChatGPT's Behavior Changing over Time?* Harvard Data Science Review, 6(2); arXiv:2307.09009. Compares March and June 2023 versions of GPT-3.5 and GPT-4 and finds that the behaviour of the same service can change substantially in a short time, which makes continuous monitoring necessary. [doi.org/10.1162/99608f92.5317da47](https://doi.org/10.1162/99608f92.5317da47)
+
 ### Cheng, B., et al. (2022) {#cheng-2022}
 
 Cheng, B., Misra, I., Schwing, A. G., Kirillov, A., & Girdhar, R. *Masked-attention Mask Transformer for Universal Image Segmentation (Mask2Former).* CVPR 2022; arXiv:2112.01527. One architecture for semantic, instance and panoptic segmentation. [arxiv.org/abs/2112.01527](https://arxiv.org/abs/2112.01527)
@@ -860,6 +864,10 @@ International Telecommunication Union. *Facts and Figures 2025: Internet use.* I
 ### Jacob, B., et al. (2017) {#jacob-2017}
 
 Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference.* arXiv:1712.05877. An 8-bit integer quantisation scheme for on-device inference, with a training procedure that simulates quantisation so that accuracy survives it; evaluated on MobileNets running on mobile CPUs. [arxiv.org/abs/1712.05877](https://arxiv.org/abs/1712.05877)
+
+### Ji, Z., et al. (2023) {#ji-2023}
+
+Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., & Fung, P. *Survey of Hallucination in Natural Language Generation.* ACM Computing Surveys, 55(12). Reviews how generated text can contain content that is unfaithful to the source or unverifiable, and how it is measured and reduced. [doi.org/10.1145/3571730](https://doi.org/10.1145/3571730)
 
 ### Jain, J., et al. (2022) {#jain-2022}
 

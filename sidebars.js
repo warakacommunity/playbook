@@ -189,6 +189,8 @@ const sidebars = {
         'llm-assisted-task/introduction',
         'llm-assisted-task/core-principles',
         'llm-assisted-task/where-it-fits-in-the-pipeline',
+        'llm-assisted-task/selecting-an-llm',
+        'llm-assisted-task/llm-assisted-annotation',
         'llm-assisted-task/synthetic-data',
       ]),
     ]),

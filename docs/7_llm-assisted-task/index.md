@@ -17,6 +17,8 @@ Pages in this chapter:
 - [Introduction](./introduction.md): what the chapter covers and who it is for.
 - [Core principles](./core-principles.md): the rules, and when not to use an LLM at all.
 - [Where it fits in the pipeline](./where-it-fits-in-the-pipeline.md): where generation and annotation plug in.
+- [Selecting an LLM](./selecting-an-llm.md): choosing and configuring a model for your language.
+- [LLM-assisted annotation](./llm-assisted-annotation.md): checking an LLM against humans before it drafts labels.
 - [Synthetic data creation](./synthetic-data.md): generating new examples with an LLM.
 
 :::tip[Key points]
@@ -33,7 +35,7 @@ Pages in this chapter:
 
 The safe pattern is that the LLM proposes and a human disposes. An LLM pre-labels or drafts, and a qualified native speaker reviews, corrects and approves every item, or at least enough of them to trust the rest. The model is a way to make a human faster, not a way to replace the human. Treating its output as final is where LLM-assisted annotation goes wrong.
 
-Measure the LLM against your human annotators the same way you measure two annotators against each other, with agreement, so you know how far to trust it on this task and this language. The same rules hold for drafts from any model, not only an LLM. [Model-Assisted Annotation](../3_annotation-design/model-assisted-annotation.md) covers them in general, including active learning and what to record about the model.
+Measure the LLM against your human annotators the same way you measure two annotators against each other, with agreement, so you know how far to trust it on this task and this language. [LLM-assisted annotation](./llm-assisted-annotation.md) shows how. The same rules hold for drafts from any model, not only an LLM. [Model-Assisted Annotation](../3_annotation-design/model-assisted-annotation.md) covers them in general, including active learning and what to record about the model.
 
 In practice, have the model draft a label, constrain that draft to the allowed label set, and import it into your annotation tool as a pre-annotation that a human then reviews. The function below keeps the model provider abstract, so it works with any API, and rejects anything the model invents outside the label set:
 
