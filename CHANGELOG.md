@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - ASR chapter: a new section, Read vs spontaneous speech: choosing and partitioning, covering a five-point speech-type scale, choosing the mix from the deployment target, transcription budgeting, `speech_type`, `elicitation_style` and `source` fields, split and evaluation rules per speech type, and the extra work spontaneous speech brings. Two new failure modes (read-only test set, speech type lost), an interview/conversation elicitation style, a Speech type column and two rows (AfriVoices-KE, AfriSpeech-Dialog) in the corpus table, and nine new references.
 
+- Speech-to-Speech Translation chapter: NaijaS2ST and BENYO-S2ST-Corpus-1 in the resources table, a short section on audio language models as a third option, translation direction as a third axis, a `source_accent` field, quality checks for augmented copies and accent coverage, a new key point, two new failure modes, and two new references.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
