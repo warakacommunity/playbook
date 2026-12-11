@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - ASR chapter: a new section, Read vs spontaneous speech: choosing and partitioning, covering a five-point speech-type scale, choosing the mix from the deployment target, transcription budgeting, `speech_type`, `elicitation_style` and `source` fields, split and evaluation rules per speech type, and the extra work spontaneous speech brings. Two new failure modes (read-only test set, speech type lost), an interview/conversation elicitation style, a Speech type column and two rows (AfriVoices-KE, AfriSpeech-Dialog) in the corpus table, and nine new references.
 
+- Speech Emotion Recognition chapter: the Akan AkaCE conversation corpus as a second African resource, speaker-profile and speech-type fields in the example record, a rule to keep acted and natural speech apart in splits and evaluation, a convention for when the words and the voice disagree, a new key point, two new failure modes, and one new reference.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
