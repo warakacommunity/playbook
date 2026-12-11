@@ -65,6 +65,10 @@ from the Masakhane community. [aclanthology.org/2022.naacl-main.223](https://acl
 arXiv:2406.03368. Human-translated benchmark for 17 African languages: AfriXNLI (NLI), AfriMGSM (math
 reasoning), and AfriMMLU (knowledge QA). [arxiv.org/abs/2406.03368](https://arxiv.org/abs/2406.03368)
 
+### Adetiba, E., et al. (2025) {#benyo-2025}
+
+*BENYO-S2ST-Corpus-1: A Bilingual English-to-Yoruba Direct Speech-to-Speech Translation Corpus.* arXiv:2507.09342. Builds English-to-Yorùbá pairs from 1,504 human-recorded Yorùbá sentences of the YORÙLECT corpus, synthesises the English side with MMS-TTS, and augments each pair into eight versions, for 12,032 samples per language. [doi.org/10.48550/arXiv.2507.09342](https://doi.org/10.48550/arXiv.2507.09342)
+
 ### African Next Voices (2025) {#african-next-voices}
 
 *African Next Voices.* A Gates Foundation–funded initiative (about US\$2.2 million) that recorded roughly
@@ -1106,6 +1110,10 @@ A word-level Kenyan Sign Language dataset: about 30,000 word videos from 685 sig
 by the African Union in 2014; entered into force June 2023 as the continent's first comprehensive treaty
 on personal-data protection and cybersecurity.
 [au.int/en/treaties](https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection)
+
+### Maltais, M., et al. (2026) {#naijas2st-2026}
+
+*NaijaS2ST: A Multi-Accent Benchmark for Speech-to-Speech Translation in Low-Resource Nigerian Languages.* arXiv:2604.16287. Parallel read speech for Hausa, Igbo, Yorùbá and Nigerian Pidgin, each paired with Nigerian-accented English and recorded by people on both sides, released under CC-BY, with a benchmark of cascaded, end-to-end and AudioLLM systems in both directions. [doi.org/10.48550/arXiv.2604.16287](https://doi.org/10.48550/arXiv.2604.16287)
 
 ### Marchisio, K., et al. (2024) {#marchisio-2024}
 

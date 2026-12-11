@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Speech Emotion Recognition chapter: the Akan AkaCE conversation corpus as a second African resource, speaker-profile and speech-type fields in the example record, a rule to keep acted and natural speech apart in splits and evaluation, a convention for when the words and the voice disagree, a new key point, two new failure modes, and one new reference.
 
+- Speech-to-Speech Translation chapter: NaijaS2ST and BENYO-S2ST-Corpus-1 in the resources table, a short section on audio language models as a third option, translation direction as a third axis, a `source_accent` field, quality checks for augmented copies and accent coverage, a new key point, two new failure modes, and two new references.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
