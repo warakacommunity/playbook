@@ -18,6 +18,7 @@ This page is the practical guide to building SER data and models where the commu
 - Build the emotion taxonomy with the community; Western category sets can miss emotions that matter locally.
 - Keep every annotator's label: disagreement is signal, not noise.
 - Use speaker-independent splits and report balanced accuracy or macro F1, per emotion and per subgroup.
+- Tag every clip as acted or natural, and record the speaker profile with consent, so each can be scored separately.
 - Protect annotators from distress, and never deploy SER as automatic escalation without human review.
 
 :::
@@ -42,6 +43,8 @@ The deeper difficulty is that emotional expression is cultural. The vocal cues t
 
 Dedicated African speech-emotion corpora do exist, but they are few and small. The Amharic Speech Emotion Dataset (ASED), for example, has 2,474 short clips from 65 native speakers across four dialects, labelled with five classes (neutral, fear, happy, sad, angry). Eight judges, two per dialect, confirmed the labels with high agreement ([Retta et al., 2022](../references.md#retta-2022)). A corpus like ASED is a useful starting point and benchmark for a related language, but it reflects one language, one taxonomy and one collection set-up, so check that its classes and recording conditions match your deployment before reusing it.
 
+Conversation is a second design. The Akan Cinematic Emotions corpus (AkaCE) labels 6,162 utterances from 385 dialogues in 21 Akan films with seven emotions (sadness, fear, anger, surprise, disgust, happy and neutral). Each utterance keeps its audio, video and transcript, and the corpus adds word-level prosodic prominence labels, which matter in a tone language ([Sasu et al., 2025](../references.md#sasu-2025)). Two lessons carry over to new corpora. A label can depend on the earlier turns and on who is speaking to whom, so keep the dialogue ID, the turn order and the speaker ID with every clip. Film dialogue is performed, so treat it as acted speech when you split and evaluate (see [Data collection](#data-collection)).
+
 Because disagreement is meaningful here, the data format should keep every annotator's label rather than collapsing to one. Storing the full set, with a majority only as a convenience field, lets later work train against the distribution:
 
 ```json
@@ -49,6 +52,15 @@ Because disagreement is meaningful here, the data format should keep every annot
   "audio_filepath": "clips/yor_emo_014.wav",
   "language": "yor",
   "duration": 2.7,
+  "speaker_id": "spk_031",
+  "speaker_profile": {
+    "age_band": "35-44",
+    "gender": "female",
+    "language_varieties": ["yor_oyo"]
+  },
+  "speech_type": "conversation",
+  "elicitation_style": "naturalistic",
+  "source": "found",
   "labels": [
     {"annotator": "ann_01", "emotion": "Anger"},
     {"annotator": "ann_02", "emotion": "Disgust"},
@@ -60,6 +72,8 @@ Because disagreement is meaningful here, the data format should keep every annot
 
 The two-out-of-three split here is not noise to be cleaned away: it records that the clip genuinely sounds angry to most listeners and disgusted to one, which is exactly the kind of variation the next section treats as signal.
 
+The speaker fields are what make the per-gender, per-age and per-dialect results in [Evaluation](#evaluation) possible. Collect them only with consent, and allow `prefer_not_to_say`. `speech_type`, `elicitation_style` and `source` use the same controlled lists as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type). For SER, `elicitation_style` must also say whether the emotion was acted or natural (for example `acted_prompt` or `naturalistic`), because the two behave differently.
+
 **Continuous-dimension SER** is the main alternative to categorical labels. Instead of picking one of five emotions, listeners rate each clip on a numeric scale (for example 1–5) for valence (negative to positive) and arousal (calm to activated), sometimes adding dominance (submissive to in control). The dimensional approach avoids the taxonomy-fitting problem, at the cost of being harder to explain to non-expert users and harder to act on downstream. Where the deployment target needs a discrete category (a customer-service triage tool), stick with categorical; where the target is finer-grained analysis (health monitoring, research on emotional response), dimensional is often more honest.
 
 ## Data collection
@@ -70,6 +84,8 @@ Recording SER data has to satisfy two conflicting demands. The audio must be aut
 - **Naturalistic emotion sampling.** Extract emotional segments from existing recordings (radio talk shows, community meetings, focus groups, health-worker debriefs) and annotate. More expensive per hour of usable data (much of a source recording is emotionally neutral or ambiguous), but produces audio that reflects real user input.
 
 The pragmatic hybrid is to build an initial corpus from acted recordings for coverage of rare emotions, then expand with naturalistic sampling from real deployment-adjacent audio. Match the naturalistic collection to the deployment surface: SER for call-centre customer-service triage needs call-centre-audio training, not radio-talk-show training.
+
+**Keep acted and natural speech apart in the data.** Acted emotion is usually stronger and clearer than natural emotion, so a model scored on acted clips looks better than it will be on real users. Tag every clip as acted or natural at collection time (see the record above). Report results for each separately, and do not let the test set be mostly acted when the deployment hears natural speech. The same logic is set out for read and spontaneous speech in [ASR · Read vs spontaneous speech](../asr/index.md#read-vs-spontaneous).
 
 **Consent for emotional audio needs extra care.** A speaker who consented to have their voice recorded may not have consented to having their emotional state characterised and labelled by strangers. Extend the consent conversation to cover the specific emotion-labelling use case, including that annotators from outside the speaker's community may be labelling their voice.
 
@@ -93,11 +109,12 @@ The `Other, not listed` choice is a safety valve while the taxonomy is still bei
 
 **Annotator wellbeing during SER labelling.** Repeated listening to emotionally intense audio (distress, grief, fear, anger) is distress-adjacent labour, a harm well documented for content moderation ([Roberts, 2019](https://search.worldcat.org/oclc/1103320164)). Do not skip safeguards because SER looks less harmful than hate-speech labelling: apply those in [Protect annotators from harmful content](../3_annotation-design/annotation-task-design.md#protect-annotators-from-harmful-content).
 
-**Four annotation conventions to fix in writing:**
+**Five annotation conventions to fix in writing:**
 
 - **What counts as "neutral"?** The default background category. Fix a working definition so annotators don't drift: is "neutral" the absence of strong emotion, or a specific calm register? Both are defensible; document which.
 - **How to handle mixed emotions?** A clip that reads as both sad and angry: one label, both labels, "Other, not listed"? Decide the policy.
 - **Speaker-vs-content emotion.** A clip where a calm speaker relates a distressing event: is the emotion the speaker's calm delivery, or the content's distress? Almost always the speaker's delivery, but document explicitly.
+- **When the words and the voice disagree.** A cheerful tone on a complaint, or a calm voice telling a sad story. Label the emotion in the voice, and add a separate yes/no field for whether the words point to a different emotion. Do not let the transcript decide the label. These mismatches are where irony, teasing and humour sit, so they are worth keeping visible (see [Computational Humour](../computational-humour/index.md#why-hard)).
 - **Cultural markers of respect and deference.** Many African-language cultures have distinct vocal markers for respect toward elders or authority that Western taxonomies fold into "neutral" or "fear." Include these as separate categories where the community recognises them.
 
 ## Quality assurance
@@ -154,4 +171,6 @@ Here plain accuracy is 0.667, while balanced accuracy drops to 0.500 and macro F
 - **Gender and age imbalance in training data.** A model trained mostly on male speakers can score noticeably lower F1 on female voices, and the aggregate hides it. Fix: track and enforce demographic balance in the training set; report per-demographic F1.
 - **Cultural marker collapsed into a Western category.** A distinct respectful-address register the community recognises gets labelled as "neutral" by out-of-community annotators. Fix: distinct category in the taxonomy from the start.
 - **Annotator distress accumulating silently.** Repeated exposure to emotionally intense audio produces stress in annotators nobody is tracking. Fix: the same safeguards as any harmful-content annotation; see [Protect annotators from harmful content](../3_annotation-design/annotation-task-design.md#protect-annotators-from-harmful-content).
+- **Acted test set, natural users.** The model scores well on acted clips and poorly on real calls. Cause: acted and natural clips were mixed without a tag, and the test set was mostly acted. Fix: tag every clip at collection time and report each type separately.
+- **No speaker fields, no subgroup results.** The team wants per-gender or per-dialect F1 but the records never stored them. Fix: collect the speaker profile with consent at recording time, as in the record above.
 - **Deployed as automated escalation without human review.** SER flags "angry" call, system auto-escalates; user experiences the flag as accusatory. Fix: SER-based automated action needs human-in-the-loop review, appeal process, and disaggregated false-positive tracking.
