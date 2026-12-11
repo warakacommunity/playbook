@@ -17,6 +17,7 @@ S2ST combines three tasks: automatic speech recognition (ASR), machine translati
 - For most African language pairs, a cascade (ASR, then MT, then TTS) is the realistic starting point.
 - Tone and code-switching must be handled at every stage, not only in the final output.
 - Record whether target speech is human or synthesised, and get voice consent for both sides of the pair.
+- Treat each translation direction as its own task, and count unique sentences, not augmented copies.
 - Report per-stage scores, ASR-chrF, BLASER and human evaluation together; no single metric is enough.
 - Design for latency, cost and consent at deployment scale before choosing cascade or direct.
 
@@ -37,15 +38,23 @@ The landscape has shifted since 2023. Two resources matter most:
 | Resource | What it is | What it means for African languages |
 |---|---|---|
 | **SeamlessM4T** ([Seamless Communication et al., 2023](../references.md#seamless-2023)) | A foundation model for speech-to-speech, speech-to-text and text-to-text translation in up to about 100 languages. | Coverage is lopsided. Many African languages (among them Amharic, Igbo, Luganda, Shona, Somali, Yorùbá and Zulu) are supported as *speech input*. Among sub-Saharan languages, only Swahili is supported as *speech output*. Some major languages, such as Hausa, are absent altogether. |
+| **NaijaS2ST** ([Maltais et al., 2026](../references.md#naijas2st-2026)) | Parallel read speech for Hausa, Igbo, Yorùbá and Nigerian Pidgin (Naijá), each paired with English and used in both directions. People recorded both sides, and the English is read by Nigerian speakers from Kano and Lagos. After quality control it holds about 55 to 61 hours each for Hausa, Igbo and Yorùbá, 31 for Naijá and 25 for English, under CC-BY, with speakers kept apart across splits. | The first open, human-recorded S2ST benchmark for Nigerian languages. Its 1,000 evaluation sentences make it a ready test set for these pairs. |
+| **BENYO-S2ST-Corpus-1** ([Adetiba et al., 2025](../references.md#benyo-2025)) | English-to-Yorùbá pairs built from 1,504 human-recorded Yorùbá sentences from the YORÙLECT corpus. The English side is synthesised with MMS-TTS, and each pair is expanded into eight versions (speed, pitch and volume changes), giving 12,032 samples per language. | A worked example of synthesising one side, and a reminder to count unique sentences, not augmented copies (see [Quality assurance](#quality-assurance)). |
 | **CVSS** ([Jia et al., 2022](../references.md#cvss-2022)) | A large parallel speech-to-speech corpus from 21 languages into English, built on Common Voice and the CoVoST 2 speech-translation corpus. The English target side is synthesised by TTS: CVSS-C uses one canonical voice, CVSS-T transfers each source speaker's voice. | It contains no sub-Saharan African source language, so its value here is as a recipe, not as data. |
 
 Check the model card for your exact language pair before planning around any model.
 
 Direct S2ST is no longer only a research topic: the models exist and can be fine-tuned for language pairs they do not cover natively. Cascaded remains the default for most African pairs. Direct is worth measuring where a model's coverage is close to your pair and your team can afford human evaluation to compare the two.
 
+### A third option: audio language models
+
+Large audio language models (AudioLLMs) take speech in and give text or speech out, and can be steered with a few examples in the prompt instead of fine-tuning. On NaijaS2ST, a few-shot AudioLLM gave the best speech-to-text translation. For speech output it performed about as well as the cascade, and which of the two did better varied by language and direction (the cascade did better for English into Yorùbá). In human ratings the AudioLLM output scored highest, the cascade second, and the end-to-end model far lower ([Maltais et al., 2026](../references.md#naijas2st-2026)).
+
+Treat an AudioLLM as a baseline to beat, not a default. The strongest ones are often closed, priced per call, and send your users' speech to a third party, so check the data terms before using them with real users. Test the exact model on your pair and direction, with human evaluation, before relying on it.
+
 ## What African-language S2ST actually varies on
 
-Two axes matter more than the specific model choice.
+Three axes matter more than the specific model choice.
 
 - **Tone preservation across the language boundary.**
   - *Tonal target, non-tonal source* (for example English, French or Standard Arabic into Yorùbá, Igbo or most Bantu languages): the target's tone is not in the source audio at all. It must come from the translation and TTS stages. A pipeline that treats target-side tone as "just another diacritic to preserve" will produce tone-flat synthesised speech.
@@ -54,6 +63,10 @@ Two axes matter more than the specific model choice.
   - A monolingual source ASR fails on code-switched input.
   - An ASR that does handle code-switching passes on text in more than one language, and MT models trained only on monolingual text often fail on it.
   - Design the cascade to handle code-switching end to end, or budget for an explicit code-switching step at each stage.
+- **Direction.** English (or French) into an African language and the reverse are different tasks, even with the same sentences.
+  - *Into an African language:* the weak link is usually the target side, where tone, orthography and the TTS voice decide whether listeners understand the output.
+  - *Out of an African language:* the weak link is usually source ASR on accented, code-switched speech.
+  - Build, test and report each direction separately. On NaijaS2ST the best approach changed with the language and the direction ([Maltais et al., 2026](../references.md#naijas2st-2026)).
 
 ## Building the data
 
@@ -89,7 +102,8 @@ Whichever route you take, keep each utterance as one record that links both side
  "target_lang": "hau", "target_audio": "audio/tgt/en-ha_000123.wav",
  "target_text": "Asibitin yana buɗewa da ƙarfe takwas na safe.",
  "target_audio_origin": "tts",
- "source_speaker": "spk_017", "target_speaker": "voice_ha_01",
+ "source_speaker": "spk_017", "source_accent": "en_ng_kano",
+ "target_speaker": "voice_ha_01",
  "consent_ids": ["c_017", "c_ha_01"], "domain": "health"}
 ```
 
@@ -101,6 +115,8 @@ Keep the target text in its full standard orthography (Hausa hooked letters, ton
 - **Listen to synthesised targets.** Native listeners should check a sample of TTS-generated target audio for mispronunciations, wrong tone, and number or name errors before the set is used for training.
 - **Track provenance.** Keep the `target_audio_origin` field honest, and never evaluate a system on synthesised target speech from the same TTS voice it was trained on.
 - **Split by speaker.** Make sure no source speaker or target voice appears in both training and test sets, as in [ASR](../asr/index.md).
+- **Count unique sentences.** Speed, pitch and volume changes can multiply a corpus several times over. BENYO, for example, turns 1,504 sentences into 12,032 samples per language ([Adetiba et al., 2025](../references.md#benyo-2025)). Report the number of unique sentences next to the number of samples, and keep every augmented copy in the same split as its original, or the test score will be inflated.
+- **Cover the accents of real users.** Recruit source speakers from the regions and accents the system will hear, and record the accent or region per speaker (the `source_accent` field above). NaijaS2ST recorded Nigerian-accented English rather than only British or American English ([Maltais et al., 2026](../references.md#naijas2st-2026)).
 
 ## Evaluation
 
@@ -156,4 +172,6 @@ For human evaluation, use at least two evaluators per clip and adjudicate disagr
 - **Voice mismatch.** Direct S2ST or voice-cloned cascade target changes the perceived speaker identity in ways that confuse listeners (e.g., a male source speaker's translation is produced in a female voice). Fix: match target voice deliberately or normalise to a single canonical target voice per language.
 - **Speaker consent gap on the target side.** A voice used to record target-language TTS training data (or to clone in a direct S2ST) has not consented to the specific S2ST use case. Fix: the consent conversation must cover S2ST use cases explicitly; retroactive extension is not consent.
 - **Aggregate metrics hiding per-domain collapse.** Overall ASR-chrF looks acceptable; per-domain breakdown reveals catastrophic failure on informal-register speech or on domain-specific vocabulary. Fix: per-domain evaluation is not optional; if the deployment target is customer service, evaluate on customer-service audio, not on news.
+- **Augmented copies on both sides of the split.** A sentence is in training at normal speed and in test at 1.1x speed. The test score looks strong and drops on new speech. Fix: split by unique sentence first, then augment training data only.
+- **One direction tested, both deployed.** The team benchmarks Yorùbá into English and ships English into Yorùbá as well. Fix: build and score each direction as its own task.
 - **Cost surprise at scale.** A cascade that works in a demo blows up the cloud-compute bill when deployed to thousands of concurrent users. Fix: cost model the cascade at deployment scale during scoping; if the numbers don't work, consider a direct-model path or a lighter cascade.
