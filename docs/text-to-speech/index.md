@@ -19,6 +19,7 @@ TTS is data-hungry in a particular way. It needs not just a lot of speech, but v
 - Normalise every prompt so it is written exactly as it is spoken, with correct tone marks.
 - Make voice-cloning risk an explicit part of the speaker's consent.
 - Judge the voice with native-speaker listening tests; automatic scores are only proxies.
+- Tag every clip with its speaking style, and watermark the synthetic speech you release.
 
 :::
 
@@ -34,6 +35,10 @@ A TTS corpus is text paired with high-quality recordings of that text being read
 - **A script chosen for phonetic coverage.** Every sound and sound combination in the language must appear often enough for the model to learn it.
 
 BibleTTS is the model African resource here. It offers up to 86 hours of clean single-speaker audio per language under an open CC-BY-SA licence, across several language families ([Meyer et al., 2022](../references.md#bibletts-2022)). Broader corpora such as NaijaVoices and WAXAL support TTS as well as ASR ([Emezue et al., 2025](../references.md#emezue-2025); [WAXAL, 2026](../references.md#waxal-2026)).
+
+WAXAL's TTS part is a worked example of a studio corpus at scale. It holds about 247 hours across 15 language configurations (Akan, for example, is split into Twi and Fante), recorded in a studio from phonetically balanced scripts by 4 to 8 voice actors per language, 103 in all, 51 men and 52 women ([Diack et al., 2026](../references.md#waxal-diack-2026)). Several voices per language give a project a choice of voice and a check on whether one voice is preferred, at the cost of fewer hours per voice.
+
+For African-accented English, AfroTTS trained one multi-speaker model on 136 hours of speech from 747 speakers, covering 86 accents from 9 countries, so that the same system can speak with many African accents instead of one imported default ([Ogun et al., 2024](../references.md#afrotts-2024)).
 
 The common layout, popularised by the LJSpeech dataset, is a folder of single-speaker WAV files and one metadata file linking each clip to its text. A pipe-separated file holds the original text and a normalised, spoken-form version side by side. Numbers, dates and abbreviations must be written as they are actually said before the model ever sees them:
 
@@ -85,6 +90,23 @@ Practical criteria for a first-voice speaker:
 - **Availability for a long project**: retaining the same speaker for the full corpus is cheaper than switching mid-way and re-recording.
 
 If the community's preference is to build a multi-voice corpus (multiple speakers rather than one), the same criteria apply per speaker, plus a design decision about whether the released model produces per-speaker voices or a single averaged voice. Multi-voice TTS is a more research-grade path and needs a proportional data budget.
+
+## Speaking style and expressive data
+
+A voice trained only on read news sounds like a newsreader, whatever it says. Decide which speaking styles the deployment needs before writing prompts: reading information aloud, answering a question in a conversation, telling a story, giving a warning. Record each style as its own set of prompts, and tag every clip with it.
+
+Keep the tags in the metadata, next to the text:
+
+```text
+# metadata.csv:  clip_id | original text | normalized (spoken) text | speech_type | style | emotion
+yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|read|conversational|neutral
+```
+
+- **`speech_type`** uses the same controlled list as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type). Most TTS prompts are `read`, but a few prompted, unscripted answers help a conversational voice.
+- **`style`** comes from the project's own short list (for example `neutral`, `conversational`, `storytelling`, `announcement`). Fix the list in writing before recording.
+- **`emotion`** applies only to prompts that ask for one. It is acted, so reuse the taxonomy and the acted/natural distinction from [Speech Emotion Recognition](../speech-emotion-recognition/index.md), and say in the dataset card that it is acted.
+
+Keep every style in both the training and the test set, and run the listening test per style. A voice can score well on neutral reading and badly on conversation, and an average hides it.
 
 ## Recording pipeline
 
@@ -155,6 +177,8 @@ Because MOS is collected from listeners, the listening test is an annotation tas
 | Choice | Rating: exactly one value on a 1 to 5 scale, required. Typed sentence: free text, required |
 | Notes | Give each clip to several listeners so that the mean opinion score averages real opinions |
 
+**Choose listeners who match the users.** A voice for people who cannot read a screen should be judged by them too, not only by linguists. Include listeners who read little or not at all, older listeners, and people with visual impairments who use screen readers, where these are the intended users. Record each listener's group with consent, and report MOS and the typed-back error rate per group.
+
 Check listener agreement with the [Data Quality](../4_data-quality/index.md) script. The naturalness rating is ordinal (ordered), so Krippendorff's alpha with ordinal weighting is the right agreement measure.
 
 The typed-back sentence gives a second, objective signal. Compare it to the intended text with the same Character Error Rate (CER) used on the [ASR](../asr/index.md) page. A low error rate confirms the voice is not just pleasant but actually intelligible.
@@ -177,6 +201,8 @@ Pretrained weights carry their own licences. The MMS-TTS checkpoints are release
 
 For deployment on constrained hardware (phones, low-power edge servers), quantisation matters as much as it does for other modalities. The [edge devices](../deployment/edge-devices.md) chapter covers the phone-tier map, runtime choices, and the model-size budgets you have to design against. Voice-note replies over WhatsApp, an increasingly common African deployment surface, are covered in the [SMS, USSD, and WhatsApp](../deployment/sms-ussd-whatsapp.md) chapter.
 
+**Watermark what you release.** If you release a voice, or a service that produces synthetic speech, add an inaudible watermark to its output, so that audio from your model can later be shown to be synthetic. AudioSeal is an open example: it hides a signal that listeners cannot hear and a detector can find, and it can locate the synthetic part inside a longer recording ([San Roman et al., 2024](../references.md#audioseal-2024)). A watermark only marks audio made by a model that applies it. It cannot detect clones made with other tools, and people who download open model weights can run them without it. It adds to the consent and licence limits above, and does not replace them.
+
 ## What breaks: common failure modes
 
 - **Tone-flattened voice.** The model reads the segmental phonemes correctly but drops the tone contrasts. Cause: training data has inconsistent tone marking. Fix: audit tone marks before recording, not after.
@@ -184,4 +210,7 @@ For deployment on constrained hardware (phones, low-power edge servers), quantis
 - **Robotic prosody on real user input.** The voice sounds natural on prompts similar to the training script but stilted on real user text. Cause: training script did not reflect real user register (news read-aloud vs. conversational). Fix: include a proportion of naturalistic prompts in the training set.
 - **Fine on training language, breaks on code-mixed input.** Cause: monolingual corpus. Fix: include realistic code-mixed prompts in training, with switch points marked in normalisation.
 - **Right voice, wrong pronunciation.** The model reads words differently from how a native speaker would, especially for named entities. Cause: no pronunciation lexicon; the model has to guess. Fix: build a lexicon of high-frequency proper nouns and enforce their pronunciation via the normalisation step.
+- **Newsreader voice in a conversation.** The voice was recorded only as read news, and users hear it as stiff in a chat or voice assistant. Cause: one speaking style in the corpus. Fix: record and tag the styles the deployment needs, and test each.
+- **Experts like it, users do not.** MOS from linguists is high, but the intended users find the voice hard to follow. Cause: the listening panel did not include them. Fix: recruit listeners from the user groups and report results per group.
+- **A cloned voice nobody can trace.** Audio in the speaker's voice circulates, and there is no way to show it came from the released model. Cause: output was not watermarked. Fix: watermark model output before release, and keep the consent and licence limits in place.
 - **Post-quantisation collapse.** The model sounds fine at full precision but degrades sharply after quantisation for on-device deployment. Cause: quantisation was an afterthought rather than a design constraint. Fix: measure at the deployment precision from the start; see the [compute-poor training](../compute-poor/index.md) chapter's discussion of quantisation as a deployment lever.

@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Speech-to-Speech Translation chapter: NaijaS2ST and BENYO-S2ST-Corpus-1 in the resources table, a short section on audio language models as a third option, translation direction as a third axis, a `source_accent` field, quality checks for augmented copies and accent coverage, a new key point, two new failure modes, and two new references.
 
+- Text-to-Speech chapter: WAXAL's TTS corpus and AfroTTS as resources, a new section on speaking style and expressive data with `speech_type`, `style` and `emotion` tags, a rule to choose listeners who match the users, watermarking of released synthetic speech, a new key point, three new failure modes, and two new references.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
@@ -23,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- References: the WAXAL (Diack et al., 2026) entry now matches version 4 of the paper (27 languages, a TTS corpus of about 247 hours with several voice actors per language).
 - ASR chapter: the African Next Voices figure (18,000 hours, 24 languages, 7 countries) now cites its source, and WAXAL now cites its paper and its transcribed-hour count rather than a news article.
 
 ## [1.0.0] - 2026-09-28

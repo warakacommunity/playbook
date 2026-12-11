@@ -506,7 +506,7 @@ Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. *QLoRA: Efficient Fin
 
 ### Diack, A., et al. (2026) {#waxal-diack-2026}
 
-Diack, A., Nelson, P., Agbesi, K., Nakalembe, A., MohamedKhair, M., Dube, V., Siyavora, T., Venugopalan, S., et al. *WAXAL: A Large-Scale Multilingual African Language Speech Corpus.* arXiv:2602.02734 (2026). Speech data for 24 Sub-Saharan African languages collected with four African partners: an ASR corpus of image-prompted natural speech (about 2,340 transcribed hours in 19 languages, from more than 14,100 hours collected) and a single-speaker studio TTS corpus read from phonetically balanced scripts, released under CC BY 4.0. [arxiv.org/abs/2602.02734](https://arxiv.org/abs/2602.02734) · [research.google](https://research.google/pubs/waxal-a-large-scale-multilingual-african-language-speech-corpus/) · [huggingface.co/datasets/google/WaxalNLP](https://huggingface.co/datasets/google/WaxalNLP)
+Diack, A., Nelson, P., Agbesi, K., Nakalembe, A., MohamedKhair, M., Dube, V., Siyavora, T., Venugopalan, S., et al. *WAXAL: A Large-Scale Multilingual African Language Speech Corpus.* arXiv:2602.02734 (2026). Speech data for 27 African languages collected with African partners: an ASR corpus of image-prompted natural speech (about 2,340 transcribed hours in 19 languages, from more than 14,100 hours collected) and a studio TTS corpus of about 247 hours across 15 language configurations, read from phonetically balanced scripts by 4 to 8 voice actors per language, released under CC BY 4.0 (figures from v4, November 2026). [arxiv.org/abs/2602.02734](https://arxiv.org/abs/2602.02734) · [research.google](https://research.google/pubs/waxal-a-large-scale-multilingual-african-language-speech-corpus/) · [huggingface.co/datasets/google/WaxalNLP](https://huggingface.co/datasets/google/WaxalNLP)
 
 ### Dione, C. M. B., et al. (2023) {#masakhapos-2023}
 
@@ -1422,6 +1422,10 @@ Filip, D., Comerford, T., Saadatfar, S., Sasaki, F., & Savourel, Y. (Eds.). *XLI
 
 Open Geospatial Consortium. *OGC GeoTIFF Standard*, version 1.1 (OGC 19-008r4). Defines how TIFF files carry georeferencing information for exchanging georeferenced or geocoded imagery, using the EPSG register for coordinate reference systems. [ogc.org/standards/geotiff](https://www.ogc.org/standards/geotiff/)
 
+### Ogun, S., et al. (2024) {#afrotts-2024}
+
+*1000 African Voices: Advancing Inclusive Multi-Speaker Multi-Accent Speech Synthesis.* Interspeech 2024, arXiv:2406.11727. Introduces AfroTTS, an African-accented English multi-speaker TTS model trained on 136 hours of speech from 747 speakers, covering 86 accents from 9 countries. [doi.org/10.48550/arXiv.2406.11727](https://doi.org/10.48550/arXiv.2406.11727)
+
 ### Ogundepo, O., et al. (2023) {#afriqa-2023}
 
 *AfriQA: Cross-lingual Open-Retrieval Question Answering for African Languages.* Findings of EMNLP 2023.
@@ -1682,6 +1686,10 @@ Sakabe, R., Kim, H., Hirasawa, T., & Komachi, M. *Assessing the Capabilities of 
 Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems. Based on 53
 practitioners across India, East and West Africa, and the US; 92% reported at least one data cascade.
 [doi.org/10.1145/3411764.3445518](https://dl.acm.org/doi/10.1145/3411764.3445518)
+
+### San Roman, R., et al. (2024) {#audioseal-2024}
+
+*Proactive Detection of Voice Cloning with Localized Watermarking.* Proceedings of the 41st International Conference on Machine Learning (ICML), PMLR 235, pp. 43180–43196. Introduces AudioSeal, an audio watermark for AI-generated speech that listeners cannot hear and a detector can locate within longer recordings. [proceedings.mlr.press/v235/san-roman24a](https://proceedings.mlr.press/v235/san-roman24a.html)
 
 ### Sanh, V., et al. (2019) {#sanh-2019}
 
