@@ -1691,6 +1691,10 @@ Sani, H. M. *Stylo-Semantic Analyses of Humorous Political Postproverbials in Ha
 
 *The Risk of Racial Bias in Hate Speech Detection.* Proceedings of the 57th Annual Meeting of the ACL, 1668–1678. Finds that African American English markers correlate with toxicity labels in widely used datasets, that models trained on them flag such tweets as offensive at up to twice the rate of others, and that priming annotators with dialect information reduces the bias. [aclanthology.org/P19-1163](https://aclanthology.org/P19-1163/)
 
+### Sasu, D., et al. (2025) {#sasu-2025}
+
+*Akan Cinematic Emotions (ACE): A Multimodal Multi-party Dataset for Emotion Recognition in Movie Dialogues.* Findings of the Association for Computational Linguistics: ACL 2025, pp. 9820–9831. Introduces AkaCE, 385 emotion-labelled dialogues and 6,162 utterances from 21 Akan films, with audio, video and text and word-level prosodic prominence labels. [doi.org/10.18653/v1/2025.findings-acl.510](https://doi.org/10.18653/v1/2025.findings-acl.510)
+
 ### Schembri, A., et al. (2013) {#schembri-2013}
 
 Schembri, A., Fenlon, J., Rentelis, R., Reynolds, S., & Cormier, K. *Building the British Sign Language Corpus.* Language Documentation & Conservation 7, 136-154. Recruitment, consent explained in BSL by fieldworkers, and the elicitation tasks (102 lexical concepts, narratives, conversation, interview). [hdl.handle.net/10125/4592](http://hdl.handle.net/10125/4592)
