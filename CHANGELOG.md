@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - ASR chapter: a new section, Read vs spontaneous speech: choosing and partitioning, covering a five-point speech-type scale, choosing the mix from the deployment target, transcription budgeting, `speech_type`, `elicitation_style` and `source` fields, split and evaluation rules per speech type, and the extra work spontaneous speech brings. Two new failure modes (read-only test set, speech type lost), an interview/conversation elicitation style, a Speech type column and two rows (AfriVoices-KE, AfriSpeech-Dialog) in the corpus table, and nine new references.
 
+- Text-to-Speech chapter: WAXAL's TTS corpus and AfroTTS as resources, a new section on speaking style and expressive data with `speech_type`, `style` and `emotion` tags, a rule to choose listeners who match the users, watermarking of released synthetic speech, a new key point, three new failure modes, and two new references.
+
 ### Changed
 
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
@@ -19,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- References: the WAXAL (Diack et al., 2026) entry now matches version 4 of the paper (27 languages, a TTS corpus of about 247 hours with several voice actors per language).
 - ASR chapter: the African Next Voices figure (18,000 hours, 24 languages, 7 countries) now cites its source, and WAXAL now cites its paper and its transcribed-hour count rather than a news article.
 
 ## [1.0.0] - 2026-09-28
