@@ -5,7 +5,6 @@ last_update:
   date: 2026-11-26
   author: Tadesse Destaw
 ---
-
 # Image-Text
 
 Image-text tasks join a picture to language: answering a question about an image, or describing one in words. They sit at the meeting point of the vision and text chapters, and they are among the newest tasks to reach African languages, because they need an image, a language, and the alignment between them, each scarce on its own and scarcer together.
@@ -14,6 +13,8 @@ This chapter covers two image-text tasks:
 
 - **[Visual question answering](./vqa.md)**: answering a natural-language question about an image.
 - **[Image captioning](./captioning.md)**: describing an image in fluent text.
+
+Both tasks share the same data groundwork, covered in **[Building Image-Text Data](./building-image-text-data.md)**: where image-text pairs come from, how to score and keep noisy pairs, and how to split and check the data.
 
 :::tip[Key points]
 

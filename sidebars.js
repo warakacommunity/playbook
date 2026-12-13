@@ -174,6 +174,7 @@ const sidebars = {
       chapterIndexed('Image-Text', 'image-text/index', [
         'image-text/vqa',
         'image-text/captioning',
+        'image-text/building-image-text-data',
       ]),
       chapterIndexed('Agricultural Advisory Data', 'agri-advisory/index', [
         'agri-advisory/field-image-capture',
