@@ -6,7 +6,6 @@ last_update:
   date: 2026-12-10
   author: Shamsuddeen Hassan Muhammad
 ---
-
 # References
 
 Works cited across the AfriPlaybook, in one place. Every entry has a stable anchor, so an in-text
@@ -14,7 +13,6 @@ citation links straight to its exact position here. To add a reference, give its
 and year with an id (`### Surname, I., et al. (year) {#surname-year}`; a dataset or benchmark name such as
 `{#afriqa-2023}` is also fine) and cite it from the text as `([Surname et al., year](../references.md#surname-year))`.
 Entries are in alphabetical order by heading.
-
 
 ### Abbas, A., et al. (2023) {#abbas-2023}
 
@@ -157,7 +155,7 @@ Alemohammad, H., & Booth, K. *LandCoverNet: A global benchmark land cover classi
 
 ### Andriluka, M., et al. (2014) {#andriluka-2014}
 
-Andriluka, M., Pishchulin, L., Gehler, P., & Schiele, B. *2D Human Pose Estimation: New Benchmark and State of the Art Analysis.* Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2014), 3686–3693. Introduces the MPII Human Pose benchmark (about 25,000 images, over 40,000 people), annotated "person centric" (left and right refer to the person's own limbs) with joint visibility, and defines PCKh: a joint is correct within 50% of the head segment length. [openaccess.thecvf.com](https://openaccess.thecvf.com/content_cvpr_2014/html/Andriluka_2D_Human_Pose_2014_CVPR_paper.html) (DOI: [10.1109/CVPR.2014.471](https://doi.org/10.1109/CVPR.2014.471))
+Andriluka, M., Pishchulin, L., Gehler, P., & Schiele, B. *2D Human Pose Estimation: New Benchmark and State of the Art Analysis.* Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2014), 3686–3693. Introduces the MPII Human Pose benchmark (about 25,000 images, over 40,000 people), annotated "person centric" (left and right refer to the person's own limbs) with joint visibility, and defines PCKh: a joint is correct within 50% of the head segment length. [openaccess.thecvf.com](https://openaccess.thecvf.com/content<em>cvpr</em>2014/html/Andriluka<em>2D</em>Human<em>Pose</em>2014<em>CVPR</em>paper.html) (DOI: [10.1109/CVPR.2014.471](https://doi.org/10.1109/CVPR.2014.471))
 
 ### Android Developers (n.d.-a) {#android-go}
 
@@ -281,11 +279,11 @@ Blecher, L., Cucurull, G., Scialom, T., & Stojnic, R. *Nougat: Neural Optical Un
 
 ### Boersma, P. (n.d.) {#praat-textgrid}
 
-*TextGrid file formats.* Praat manual. Documents Praat's TextGrid format of interval tiers and point tiers for time-aligned annotation. [fon.hum.uva.nl/praat/manual/TextGrid_file_formats.html](https://www.fon.hum.uva.nl/praat/manual/TextGrid_file_formats.html)
+*TextGrid file formats.* Praat manual. Documents Praat's TextGrid format of interval tiers and point tiers for time-aligned annotation. [fon.hum.uva.nl/praat/manual/TextGrid*file*formats.html](https://www.fon.hum.uva.nl/praat/manual/TextGrid<em>file</em>formats.html)
 
 ### Bredin, H. (2017) {#bredin-2017}
 
-*pyannote.metrics: A Toolkit for Reproducible Evaluation, Diagnostic, and Error Analysis of Speaker Diarization Systems.* Interspeech 2017, pp. 3587–3591. Open-source Python library and command-line tool for computing DER and related diarization metrics, with error-analysis features. [isca-archive.org/interspeech_2017/bredin17_interspeech.html](https://www.isca-archive.org/interspeech_2017/bredin17_interspeech.html)
+*pyannote.metrics: A Toolkit for Reproducible Evaluation, Diagnostic, and Error Analysis of Speaker Diarization Systems.* Interspeech 2017, pp. 3587–3591. Open-source Python library and command-line tool for computing DER and related diarization metrics, with error-analysis features. [isca-archive.org/interspeech*2017/bredin17*interspeech.html](https://www.isca-archive.org/interspeech<em>2017/bredin17</em>interspeech.html)
 
 ### Bredin, H., et al. (2020) {#bredin-2020}
 
@@ -317,7 +315,7 @@ Butler, H., Daly, M., Doyle, A., Gillies, S., Hagen, S., & Schaub, T. *The GeoJS
 
 ### Caba Heilbron, F., et al. (2015) {#caba-heilbron-2015}
 
-Caba Heilbron, F., Escorcia, V., Ghanem, B., & Niebles, J. C. *ActivityNet: A Large-Scale Video Benchmark for Human Activity Understanding.* Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2015), 961–970. 203 activity classes, 849 hours of untrimmed video; untrimmed video classification, trimmed activity classification and activity detection. [openaccess.thecvf.com](https://openaccess.thecvf.com/content_cvpr_2015/html/Heilbron_ActivityNet_A_Large-Scale_2015_CVPR_paper.html)
+Caba Heilbron, F., Escorcia, V., Ghanem, B., & Niebles, J. C. *ActivityNet: A Large-Scale Video Benchmark for Human Activity Understanding.* Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2015), 961–970. 203 activity classes, 849 hours of untrimmed video; untrimmed video classification, trimmed activity classification and activity detection. [openaccess.thecvf.com](https://openaccess.thecvf.com/content<em>cvpr</em>2015/html/Heilbron<em>ActivityNet</em>A<em>Large-Scale</em>2015<em>CVPR</em>paper.html)
 
 ### Camgöz, N. C., et al. (2018) {#camgoz-2018}
 
@@ -428,7 +426,7 @@ Cong, Y., Khanna, S., Meng, C., Liu, P., Rozi, E., He, Y., Burke, M., Lobell, D.
 
 ### Cormier, K., et al. (2017) {#bsl-corpus-2017}
 
-Cormier, K., Fenlon, J., Gulamani, S., & Smith, S. *BSL Corpus Annotation Conventions*, version 3.0. Deafness, Cognition and Language Research Centre, University College London, March 2017. The basic template (right-hand and left-hand ID-gloss, free translation), the 49-tier working template, sign boundaries and the two-frame gap between annotations. [bslcorpusproject.org](https://bslcorpusproject.org/wp-content/uploads/BSLCorpus_AnnotationConventions_v3.0_-March2017.pdf)
+Cormier, K., Fenlon, J., Gulamani, S., & Smith, S. *BSL Corpus Annotation Conventions*, version 3.0. Deafness, Cognition and Language Research Centre, University College London, March 2017. The basic template (right-hand and left-hand ID-gloss, free translation), the 49-tier working template, sign boundaries and the two-frame gap between annotations. [bslcorpusproject.org](https://bslcorpusproject.org/wp-content/uploads/BSLCorpus<em>AnnotationConventions</em>v3.0_-March2017.pdf)
 
 ### Crasborn, O., et al. (2020) {#corpus-ngt-2020}
 
@@ -456,7 +454,9 @@ Cui, L., Xu, Y., Lv, T., & Wei, F. *Document AI: Benchmarks, models and applicat
 
 ### CVAT.ai (n.d.) {#cvat-xml-format}
 
-*CVAT for image* (also covers the CVAT for video format). CVAT documentation. Describes the XML annotation format; in video (interpolation) mode each track has an id and label, and each shape carries `frame`, corner coordinates `xtl, ytl, xbr, ybr`, and `keyframe`, `outside` and `occluded` flags. [docs.cvat.ai/docs/dataset_management/formats/format-cvat](https://docs.cvat.ai/docs/dataset_management/formats/format-cvat/)
+*CVAT for image* (also covers the CVAT for video format). CVAT documentation. Describes the XML annotation format; in video (interpolation) mode each track has an id and label, and each shape carries `frame`, corner coordinates `xtl, ytl, xbr, ybr`, and `keyframe`, `outside` and `occluded` flags. [docs.cvat.ai/docs/dataset*management/formats/format-cvat*](https://docs.cvat.ai/docs/dataset</em>management/formats/format-cvat/)
+
+*
 
 ### CVAT.ai (n.d.-b) {#cvat-ai-tools}
 
@@ -528,6 +528,10 @@ Doumbouya, M., Einstein, L., & Piech, C. *Using Radio Archives for Low-Resource 
 
 *How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language.* CVPR 2021. Reports that gloss annotation took on average one hour per 90 seconds of video. [arxiv.org/abs/2008.08143](https://arxiv.org/abs/2008.08143)
 
+### Dufour, N., et al. (2024) {#dufour-2024}
+
+Dufour, N., Besnier, V., Kalogeiton, V., & Picard, D. Don't Drop Your Samples! Coherence-Aware Training Benefits Conditional Diffusion. CVPR 2024, 6264–6273; arXiv:2405.20324. Gives each training pair a coherence score for how well its caption or label matches the image, and conditions the model on that score as well as on the caption, so low-coherence pairs are kept instead of discarded; the resulting models follow prompts better than models trained on a filtered subset. https://arxiv.org/abs/2405.20324
+
 ### Dufour, N., et al. (2025) {#dufour-2025}
 
 Dufour, N., Kalogeiton, V., Picard, D., & Landrieu, L. *Around the World in 80 Timesteps: A Generative Approach to Global Visual Geolocation.* CVPR 2025, 23016–23026; arXiv:2412.06781. Predicts where an image was taken from its visual content alone, as a probability distribution over the Earth's surface, with state-of-the-art results on OpenStreetView-5M, YFCC100M and iNat21; notes uses in forensics and investigative journalism to recover deliberately removed GPS data. [arxiv.org/abs/2412.06781](https://arxiv.org/abs/2412.06781)
@@ -568,7 +572,7 @@ built from 5,000+ voice donors via trained community facilitators and a reciproc
 
 ### ESA (2014) {#esa-sentinel1-radar}
 
-European Space Agency. *Sentinel-1 instrument: radar vision.* ESA, 5 March 2014. Explains that Sentinel-1's C-band radar images Earth's surface through rain and cloud, by day and by night. [esa.int](https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Radar_vision)
+European Space Agency. *Sentinel-1 instrument: radar vision.* ESA, 5 March 2014. Explains that Sentinel-1's C-band radar images Earth's surface through rain and cloud, by day and by night. [esa.int](https://www.esa.int/Applications/Observing<em>the</em>Earth/Copernicus/Sentinel-1/Radar_vision)
 
 ### Esethu Framework (2025) {#esethu-2025}
 
@@ -587,7 +591,7 @@ Estes, L. D., Wussah, A., Asipunu, M., Gathigi, M., Kovačič, P., et al. *A reg
 
 ### ETSI (2000) {#etsi-ts-123038}
 
-ETSI TS 123 038 V3.3.0 (2000-01). *Digital cellular telecommunications system (Phase 2+) (GSM); Universal Mobile Telecommunications System (UMTS); Alphabets and language-specific information* (3G TS 23.038 version 3.3.0 Release 1999). Defines the GSM 7-bit default alphabet and the character sets for SMS, Cell Broadcast and USSD; an SMS in the 7-bit default alphabet holds up to 160 characters, and one in UCS2 up to 140 octets, i.e. 70 characters; a 160-octet USSD string packs up to 182 7-bit characters. The default alphabet's only accented letters are a few Western European ones (such as é, è, ñ, ü, Ç). Later releases are maintained by 3GPP as TS 23.038. [etsi.org/deliver/etsi_ts/123000_123099/123038/03.03.00_60/ts_123038v030300p.pdf](https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/03.03.00_60/ts_123038v030300p.pdf)
+ETSI TS 123 038 V3.3.0 (2000-01). *Digital cellular telecommunications system (Phase 2+) (GSM); Universal Mobile Telecommunications System (UMTS); Alphabets and language-specific information* (3G TS 23.038 version 3.3.0 Release 1999). Defines the GSM 7-bit default alphabet and the character sets for SMS, Cell Broadcast and USSD; an SMS in the 7-bit default alphabet holds up to 160 characters, and one in UCS2 up to 140 octets, i.e. 70 characters; a 160-octet USSD string packs up to 182 7-bit characters. The default alphabet's only accented letters are a few Western European ones (such as é, è, ñ, ü, Ç). Later releases are maintained by 3GPP as TS 23.038. [etsi.org/deliver/etsi*ts/123000*123099/123038/03.03.00*60/ts*123038v030300p.pdf](https://www.etsi.org/deliver/etsi<em>ts/123000</em>123099/123038/03.03.00<em>60/ts</em>123038v030300p.pdf)
 
 ### European Broadcasting Union (2014) {#ebu-r128}
 
@@ -595,7 +599,7 @@ ETSI TS 123 038 V3.3.0 (2000-01). *Digital cellular telecommunications system (P
 
 ### European Commission (n.d.) {#copernicus-sentinel-notice}
 
-European Commission, DG Internal Market, Industry, Entrepreneurship and SMEs. *Legal notice on the use of Copernicus Sentinel Data and Service Information.* Grants free, full and open access, including reproduction, distribution and modification, and requires the notice "Copernicus Sentinel data [Year]" or "Contains modified Copernicus Sentinel data [Year]". [sentinels.copernicus.eu (PDF)](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)
+European Commission, DG Internal Market, Industry, Entrepreneurship and SMEs. *Legal notice on the use of Copernicus Sentinel Data and Service Information.* Grants free, full and open access, including reproduction, distribution and modification, and requires the notice "Copernicus Sentinel data [Year]" or "Contains modified Copernicus Sentinel data [Year]". [sentinels.copernicus.eu (PDF)](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel<em>Data</em>Legal_Notice)
 
 ### European Union (2016) {#gdpr-2016}
 
@@ -661,7 +665,9 @@ typed line images from 411 native writers, spanning handwritten, typed, and synt
 
 ### Finlayson, M. A., & Erjavec, T. (2017) {#finlayson-2017}
 
-Finlayson, M. A., & Erjavec, T. *Overview of Annotation Creation: Processes and Tools.* In N. Ide & J. Pustejovsky (Eds.), Handbook of Linguistic Annotation, Springer, 167–191. Describes the annotation process end to end and the capabilities annotation tools need, naming two core requirements: support for the annotation scheme and the ability to handle the language under study. [doi.org/10.1007/978-94-024-0881-2_5](https://doi.org/10.1007/978-94-024-0881-2_5); preprint [arxiv.org/abs/1602.05753](https://arxiv.org/abs/1602.05753)
+Finlayson, M. A., & Erjavec, T. *Overview of Annotation Creation: Processes and Tools.* In N. Ide & J. Pustejovsky (Eds.), Handbook of Linguistic Annotation, Springer, 167–191. Describes the annotation process end to end and the capabilities annotation tools need, naming two core requirements: support for the annotation scheme and the ability to handle the language under study. [doi.org/10.1007/978-94-024-0881-2*5*](https://doi.org/10.1007/978-94-024-0881-2</em>5)*; preprint [arxiv.org/abs/1602.05753](https://arxiv.org/abs/1602.05753)*
+
+*
 
 ### FitzGerald, J., et al. (2023) {#massive-2023}
 
@@ -682,6 +688,10 @@ Finlayson, M. A., & Erjavec, T. *Overview of Annotation Creation: Processes and 
 ### Gabler, P., et al. (2023) {#gabler-2023}
 
 Gabler, P., Geiger, B. C., Schuppler, B., & Kern, R. *Reconsidering Read and Spontaneous Speech: Causal Perspectives on the Generation of Training Data for Automatic Speech Recognition.* Information, 14(2), 137 (2023). Argues that read and spontaneous speech differ in how the data is generated: for read speech the audio is produced from a given text, while for spontaneous speech the text is transcribed from a given audio signal. [doi.org/10.3390/info14020137](https://doi.org/10.3390/info14020137)
+
+### Gadre, S. Y., et al. (2023) {#gadre-2023}
+
+Gadre, S. Y., Ilharco, G., Fang, A., et al. DataComp: In Search of the Next Generation of Multimodal Datasets. NeurIPS 2023 Datasets and Benchmarks Track; arXiv:2304.14108. A benchmark for designing image-text training sets from a pool of 12.8 billion Common Crawl pairs, with fixed CLIP training and evaluation on 38 downstream tasks; its filtered DataComp-1B subset of 1.4 billion pairs trained a CLIP ViT-L/14 to 79.2% zero-shot ImageNet accuracy. https://arxiv.org/abs/2304.14108
 
 ### Gambäck, B., & Sikdar, U. K. (2017) {#gamback-2017}
 
@@ -712,7 +722,7 @@ Glenn, M. L., Strassel, S. M., Lee, H., Maeda, K., Zakhary, R., & Li, X. *Transc
 
 ### Google Earth Engine (n.d.) {#nicfi-basemaps}
 
-Google Earth Engine Data Catalog. *NICFI Satellite Data Program Basemaps for Tropical Forest Monitoring - Africa.* Planet basemaps of tropical Africa at 4.77 m per pixel, monthly or biannual, with usage, reproduction and distribution restrictions under the NICFI Participant License Agreement. [developers.google.com/earth-engine/datasets/catalog/projects_planet-nicfi_assets_basemaps_africa](https://developers.google.com/earth-engine/datasets/catalog/projects_planet-nicfi_assets_basemaps_africa)
+Google Earth Engine Data Catalog. *NICFI Satellite Data Program Basemaps for Tropical Forest Monitoring - Africa.* Planet basemaps of tropical Africa at 4.77 m per pixel, monthly or biannual, with usage, reproduction and distribution restrictions under the NICFI Participant License Agreement. [developers.google.com/earth-engine/datasets/catalog/projects*planet-nicfi*assets*basemaps*africa](https://developers.google.com/earth-engine/datasets/catalog/projects<em>planet-nicfi</em>assets<em>basemaps</em>africa)
 
 ### Google (n.d.) {#gboard-languages}
 
@@ -740,7 +750,7 @@ Groth, P., & Moreau, L. (Eds.). *PROV-Overview: An Overview of the PROV Family o
 
 ### GSMA Intelligence (2025) {#gsma-me-africa-2025}
 
-GSMA. *The Mobile Economy Africa 2025.* GSMA Intelligence, October 2025. In 2024, 47% of Africa's population were unique mobile subscribers but only 28% used mobile internet; the usage gap (people living within mobile broadband coverage but not using it) was 64%, and the coverage gap 9%. Affordability of devices and services is a leading barrier. [gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy (PDF)](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/10/GSMA_AFRICA_ME2025_R_Web-3.pdf)
+GSMA. *The Mobile Economy Africa 2025.* GSMA Intelligence, October 2025. In 2024, 47% of Africa's population were unique mobile subscribers but only 28% used mobile internet; the usage gap (people living within mobile broadband coverage but not using it) was 64%, and the coverage gap 9%. Affordability of devices and services is a leading barrier. [gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy (PDF)](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/10/GSMA<em>AFRICA</em>ME2025<em>R</em>Web-3.pdf)
 
 ### Gueuwou, S., et al. (2023) {#jwsign-2023}
 
@@ -992,7 +1002,9 @@ for Computational Linguistics (TACL), 10. [aclanthology.org/2022.tacl-1.4](https
 
 ### Kürzinger, L., et al. (2020) {#kurzinger-2020}
 
-Kürzinger, L., Winkelbauer, D., Li, L., Watzel, T., & Rigoll, G. *CTC-Segmentation of Large Corpora for German End-to-end Speech Recognition.* Speech and Computer (SPECOM 2020), Lecture Notes in Computer Science 12335, Springer. Aligns long recordings with their text using a CTC-trained model; used to extract aligned utterances from unsegmented recordings as part of a German training set of over 1,700 hours. [doi.org/10.1007/978-3-030-60276-5_27](https://doi.org/10.1007/978-3-030-60276-5_27) (arXiv: [2007.09127](https://arxiv.org/abs/2007.09127))
+Kürzinger, L., Winkelbauer, D., Li, L., Watzel, T., & Rigoll, G. *CTC-Segmentation of Large Corpora for German End-to-end Speech Recognition.* Speech and Computer (SPECOM 2020), Lecture Notes in Computer Science 12335, Springer. Aligns long recordings with their text using a CTC-trained model; used to extract aligned utterances from unsegmented recordings as part of a German training set of over 1,700 hours. [doi.org/10.1007/978-3-030-60276-5*27*](https://doi.org/10.1007/978-3-030-60276-5</em>27)* (arXiv: [2007.09127](https://arxiv.org/abs/2007.09127))*
+
+*
 
 ### Kuznetsova, A., et al. (2020) {#kuznetsova-2020}
 
@@ -1036,6 +1048,10 @@ Li, F., Zhang, H., Xu, H., Liu, S., Zhang, L., Ni, L. M., & Shum, H.-Y. *Mask DI
 ### Li, J., et al. (2022) {#li-2022-dit}
 
 Li, J., Xu, Y., Lv, T., Cui, L., Zhang, C., & Wei, F. *DiT: Self-supervised Pre-training for Document Image Transformer.* Proceedings of ACM Multimedia 2022. A self-supervised document-image backbone pre-trained on IIT-CDIP; MIT-licensed. [arxiv.org/abs/2203.02378](https://arxiv.org/abs/2203.02378)
+
+### Li, Y., et al. (2023) {#li-2023-pope}
+
+Li, Y., Du, Y., Zhou, K., Wang, J., Zhao, W. X., & Wen, J.-R. Evaluating Object Hallucination in Large Vision-Language Models. EMNLP 2023, 292–305; arXiv:2305.10355. Finds severe object hallucination in large vision-language models and proposes POPE, which asks yes/no questions about whether given objects are in the image, as a more stable measure than caption-based methods such as CHAIR. https://arxiv.org/abs/2305.10355
 
 ### Li, Z., et al. (2023) {#li-2023-synthetic}
 
@@ -1139,7 +1155,7 @@ Mathis, A., Mamidanna, P., Cury, K. M., Abe, T., Murthy, V. N., Mathis, M. W., &
 
 ### Max Planck Institute for Psycholinguistics (2024) {#mpi-video-guidelines}
 
-*Processing videos for use with ELAN.* October 2024. Encoding settings for frame-accurate annotation, including a keyframe interval of 25 frames and no B-frames when exact frame positioning is crucial. [mpi.nl](https://www.mpi.nl/tools/elan/docs/Video_encoding_guidelines_ELAN.pdf)
+*Processing videos for use with ELAN.* October 2024. Encoding settings for frame-accurate annotation, including a keyframe interval of 25 frames and no B-frames when exact frame positioning is crucial. [mpi.nl](https://www.mpi.nl/tools/elan/docs/Video<em>encoding</em>guidelines_ELAN.pdf)
 
 ### Maynez, J., et al. (2020) {#maynez-2020}
 
@@ -1163,7 +1179,7 @@ McGraw, A. P., & Warren, C. *Benign Violations: Making Immoral Behavior Funny.* 
 
 ### MDN Web Docs (2026a) {#mdn-storage-quotas}
 
-*Storage quotas and eviction criteria.* Mozilla, last modified 5 January 2026. Browser storage is best-effort by default; under storage pressure the browser deletes the least recently used origin's data, and it deletes all of an origin's data at once. Origins granted persistent storage are exempt from this eviction; Safari also deletes script-created data for a site not interacted with in the last seven days of browser use. [developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+*Storage quotas and eviction criteria.* Mozilla, last modified 5 January 2026. Browser storage is best-effort by default; under storage pressure the browser deletes the least recently used origin's data, and it deletes all of an origin's data at once. Origins granted persistent storage are exempt from this eviction; Safari also deletes script-created data for a site not interacted with in the last seven days of browser use. [developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/Storage<em>API/Storage</em>quotas<em>and</em>eviction_criteria)
 
 ### MDN Web Docs (2026b) {#mdn-range-requests}
 
@@ -1217,7 +1233,7 @@ Meta AI. *200 languages within a single AI model: A breakthrough in high-quality
 
 ### Meta AI (2023) {#meta-mms-coverage-2023}
 
-Meta AI. *MMS: Massively Multilingual Speech, language coverage table.* Lists, for each ISO 639-3 code, whether the language has MMS speech recognition (ASR), text-to-speech and language identification support. Checked 26 November 2026: ASR is listed for Dholuo (luo), Acholi (ach), Alur (alz), Lango (laj), Nuer (nus), Shilluk (shk), Ateso (teo) and two Dinka varieties (dik, dip); Maasai (mas), Anuak (anu) and three other Dinka varieties (dib, dks, diw) have language identification only. [dl.fbaipublicfiles.com/mms/misc/language_coverage_mms.html](https://dl.fbaipublicfiles.com/mms/misc/language_coverage_mms.html)
+Meta AI. *MMS: Massively Multilingual Speech, language coverage table.* Lists, for each ISO 639-3 code, whether the language has MMS speech recognition (ASR), text-to-speech and language identification support. Checked 26 November 2026: ASR is listed for Dholuo (luo), Acholi (ach), Alur (alz), Lango (laj), Nuer (nus), Shilluk (shk), Ateso (teo) and two Dinka varieties (dik, dip); Maasai (mas), Anuak (anu) and three other Dinka varieties (dib, dks, diw) have language identification only. [dl.fbaipublicfiles.com/mms/misc/language*coverage*mms.html](https://dl.fbaipublicfiles.com/mms/misc/language<em>coverage</em>mms.html)
 
 ### Meta (n.d.-a) {#meta-whatsapp-pricing}
 
@@ -1256,7 +1272,9 @@ Mittag, G., Naderi, B., Chehadi, A., & Möller, S. *NISQA: A Deep CNN-Self-Atten
 
 ### Mnih, V., & Hinton, G. E. (2010) {#mnih-2010}
 
-*Learning to detect roads in high-resolution aerial images.* Computer Vision – ECCV 2010, Lecture Notes in Computer Science 6316, pp. 210–223. Introduces relaxed completeness and correctness (precision and recall within a pixel tolerance) for evaluating thin linear features. [doi.org/10.1007/978-3-642-15567-3_16](https://doi.org/10.1007/978-3-642-15567-3_16)
+*Learning to detect roads in high-resolution aerial images.* Computer Vision – ECCV 2010, Lecture Notes in Computer Science 6316, pp. 210–223. Introduces relaxed completeness and correctness (precision and recall within a pixel tolerance) for evaluating thin linear features. [doi.org/10.1007/978-3-642-15567-3*16*](https://doi.org/10.1007/978-3-642-15567-3</em>16)
+
+*
 
 ### Mohamed, Y., et al. (2024) {#artelingo28-2024}
 
@@ -1296,7 +1314,9 @@ Mohanty, S. P., Hughes, D. P., & Salathé, M. *Using Deep Learning for Image-Bas
 
 ### Mozilla Common Voice (n.d.) {#mozilla-cv-playbook-text}
 
-*Text (Community Playbook).* Common Voice Community Playbook. Explains that Common Voice datasets are released under CC0, so copyrighted text cannot be added as prompt sentences unless the copyright owner makes a CC0 waiver. [common-voice.github.io/community-playbook/sub_pages/text.html](https://common-voice.github.io/community-playbook/sub_pages/text.html)
+*Text (Community Playbook).* Common Voice Community Playbook. Explains that Common Voice datasets are released under CC0, so copyrighted text cannot be added as prompt sentences unless the copyright owner makes a CC0 waiver. [common-voice.github.io/community-playbook/sub*pages/text.html*](https://common-voice.github.io/community-playbook/sub</em>pages/text.html)
+
+*
 
 ### Mozilla Foundation (2024) {#mozilla-cv-spontaneous-2024}
 
@@ -1370,6 +1390,10 @@ treating native speakers as co-creators of data and models.
 ### Neves, M., & Ševa, J. (2021) {#neves-2021}
 
 Neves, M., & Ševa, J. *An extensive review of tools for manual annotation of documents.* Briefings in Bioinformatics, 22(1), 146–163. Reviews 78 annotation tools and tests 15 hands-on against 26 functional and technical criteria; the tools met between 9 and 20 of the criteria. [doi.org/10.1093/bib/bbz130](https://doi.org/10.1093/bib/bbz130)
+
+### Nguyen, T., et al. (2024) {#nguyen-2024}
+
+Nguyen, T., Wallingford, M., Santy, S., Ma, W.-C., Oh, S., Schmidt, L., Koh, P. W., & Krishna, R. Multilingual Diversity Improves Vision-Language Representations. NeurIPS 2024; arXiv:2405.16915. Shows that CLIP-based filtering favours English and discards useful non-English image-text pairs; translating all pairs to English before re-filtering kept more multilingual data and improved results, with the largest gain on the GeoDE benchmark coming from Africa. https://arxiv.org/abs/2405.16915
 
 ### Nigatu, H. H., Tonja, A. L., Rosman, B., Solorio, T., & Choudhury, M. (2024) {#nigatu-2024}
 
@@ -1454,7 +1478,9 @@ arXiv:2310.00274. 200 hours of accented English from 120 accents across 13 Afric
 
 ### Open Images (n.d.) {#openimages-v7}
 
-*Open Images V7: download and data formats.* Google. Describes the box annotation files and their attributes (IsOccluded, IsTruncated, IsGroupOf, IsDepiction, IsInside), each stored as 1 (present), 0 (absent) or -1 (unknown). [storage.googleapis.com/openimages/web/download_v7.html](https://storage.googleapis.com/openimages/web/download_v7.html)
+*Open Images V7: download and data formats.* Google. Describes the box annotation files and their attributes (IsOccluded, IsTruncated, IsGroupOf, IsDepiction, IsInside), each stored as 1 (present), 0 (absent) or -1 (unknown). [storage.googleapis.com/openimages/web/download*v7.html*](https://storage.googleapis.com/openimages/web/download</em>v7.html)
+
+*
 
 ### OpenStreetMap Foundation (n.d.) {#osm-copyright}
 
@@ -1462,7 +1488,9 @@ arXiv:2310.00274. 200 hours of accented English from 120 accents across 13 Afric
 
 ### OpenStreetMap Wiki (n.d.) {#osm-tasking-manager}
 
-*Tasking Manager.* A tool that divides a mapping job into smaller tasks that can be completed rapidly and shows which areas need mapping and which need validation. [wiki.openstreetmap.org/wiki/Tasking_Manager](https://wiki.openstreetmap.org/wiki/Tasking_Manager)
+*Tasking Manager.* A tool that divides a mapping job into smaller tasks that can be completed rapidly and shows which areas need mapping and which need validation. [wiki.openstreetmap.org/wiki/Tasking*Manager*](https://wiki.openstreetmap.org/wiki/Tasking</em>Manager)
+
+*
 
 ### Oquab, M., et al. (2023) {#oquab-2023}
 
@@ -1662,7 +1690,7 @@ Romero, D., Lyu, C., Wibowo, H. A., Lynn, T., Hamed, I., et al. *CVQA: Culturall
 
 ### Ryant, N., et al. (2019) {#ryant-2019}
 
-*The Second DIHARD Diarization Challenge: Dataset, Task, and Baselines.* Interspeech 2019, pp. 978–982. Describes the DIHARD II challenge on hard, diverse-domain diarization and introduces the Jaccard Error Rate (JER) as a secondary metric. [isca-archive.org/interspeech_2019/ryant19_interspeech.html](https://www.isca-archive.org/interspeech_2019/ryant19_interspeech.html)
+*The Second DIHARD Diarization Challenge: Dataset, Task, and Baselines.* Interspeech 2019, pp. 978–982. Describes the DIHARD II challenge on hard, diverse-domain diarization and introduces the Jaccard Error Rate (JER) as a secondary metric. [isca-archive.org/interspeech*2019/ryant19*interspeech.html](https://www.isca-archive.org/interspeech<em>2019/ryant19</em>interspeech.html)
 
 ### Sabou, M., Bontcheva, K., Derczynski, L., & Scharl, A. (2014) {#sabou-2014}
 
@@ -1670,7 +1698,7 @@ Romero, D., Lyu, C., Wibowo, H. A., Lynn, T., Hamed, I., et al. *CVQA: Culturall
 
 ### Saeb, A., et al. (2017) {#saeb-2017}
 
-*Very Low Resource Radio Browsing for Agile Developmental and Humanitarian Monitoring.* Interspeech 2017, pp. 2118–2122. Keyword-spotting radio-browsing system for UN programmes in Uganda, with an Acholi system built from about 12 minutes of annotated speech using multilingual acoustic models. [isca-archive.org/interspeech_2017/saeb17_interspeech](https://www.isca-archive.org/interspeech_2017/saeb17_interspeech.html)
+*Very Low Resource Radio Browsing for Agile Developmental and Humanitarian Monitoring.* Interspeech 2017, pp. 2118–2122. Keyword-spotting radio-browsing system for UN programmes in Uganda, with an Acholi system built from about 12 minutes of annotated speech using multilingual acoustic models. [isca-archive.org/interspeech*2017/saeb17*interspeech](https://www.isca-archive.org/interspeech<em>2017/saeb17</em>interspeech.html)
 
 ### Sainz, O., et al. (2023) {#sainz-2023}
 
@@ -1870,7 +1898,7 @@ Suls, J. M. *A Two-Stage Model for the Appreciation of Jokes and Cartoons: An In
 
 ### Sutton, V. (n.d.) {#signwriting}
 
-*History of SignWriting.* SignWriting was developed by Valerie Sutton from 1974, in Denmark, out of her DanceWriting. [signwriting.org](https://www.signwriting.org/archive/docs2/sw0161_History_of_SignWriting.pdf)
+*History of SignWriting.* SignWriting was developed by Valerie Sutton from 1974, in Denmark, out of her DanceWriting. [signwriting.org](https://www.signwriting.org/archive/docs2/sw0161<em>History</em>of_SignWriting.pdf)
 
 ### Swanson, A., et al. (2015) {#swanson-2015}
 
@@ -1906,6 +1934,10 @@ Maintained Fleiss' kappa above 0.82 between peer moderators during validation.
 
 *Understanding iPhone framerates for shooting, editing & distribution.* ProVideo Coalition, 21 October 2017. iOS video recording uses a variable frame rate "with only targets, not exact framerates"; editing such footage needs software that supports variable-rate material, or transcoding first. [provideocoalition.com](https://www.provideocoalition.com/understanding-iphone-framerates-for-shooting-editing-distribution/)
 
+### Thapliyal, A. V., et al. (2022) {#thapliyal-2022}
+
+Thapliyal, A. V., Pont-Tuset, J., Chen, X., & Soricut, R. Crossmodal-3600: A Massively Multilingual Multimodal Evaluation Dataset. EMNLP 2022, 715–729. 3,600 geographically diverse images with 261,375 human-written reference captions in 36 languages, including Swahili, written natively under a shared style protocol instead of being translated; released under CC BY 4.0. https://aclanthology.org/2022.emnlp-main.45
+
 ### Thompson, B., et al. (2024) {#thompson-2024}
 
 Thompson, B., Dhaliwal, M. P., Frisch, P., Domhan, T., & Federico, M. *A Shocking Amount of the Web is Machine Translated: Insights from Multi-Way Parallelism.* Findings of the Association for Computational Linguistics: ACL 2024, pp. 1763–1775. Finds that multi-way parallel, machine-translated content makes up a large share of translations, and a substantial share of all web content, in lower-resource languages. [aclanthology.org/2024.findings-acl.103](https://aclanthology.org/2024.findings-acl.103/)
@@ -1934,7 +1966,7 @@ under CC0 1.0.
 
 ### Ultralytics (n.d.-a) {#ultralytics-detect-format}
 
-*Object Detection Datasets Overview.* Ultralytics documentation. Specifies the YOLO label format: one text file per image, one row per object as `class x_center y_center width height`, with zero-indexed classes and coordinates normalised to 0–1 by image size. [docs.ultralytics.com/datasets/detect](https://docs.ultralytics.com/datasets/detect/)
+*Object Detection Datasets Overview.* Ultralytics documentation. Specifies the YOLO label format: one text file per image, one row per object as `class x*center y*center width height`, with zero-indexed classes and coordinates normalised to 0–1 by image size. [docs.ultralytics.com/datasets/detect](https://docs.ultralytics.com/datasets/detect/)
 
 ### Ultralytics (n.d.-b) {#ultralytics-segment-format}
 
@@ -2057,11 +2089,13 @@ Wiegand, M., Ruppenhofer, J., & Kleinbauer, T. *Detection of Abusive Language: t
 
 ### Wikimedia Foundation (2023) {#wikimedia-terms-2023}
 
-*Terms of Use.* Wikimedia Foundation, in effect from 7 June 2023. Text on Wikimedia projects is licensed under CC BY-SA 4.0 and the GFDL; reusers must give attribution and share alike. [foundation.wikimedia.org/wiki/Policy:Terms_of_Use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use)
+*Terms of Use.* Wikimedia Foundation, in effect from 7 June 2023. Text on Wikimedia projects is licensed under CC BY-SA 4.0 and the GFDL; reusers must give attribution and share alike. [foundation.wikimedia.org/wiki/Policy:Terms*of*Use](https://foundation.wikimedia.org/wiki/Policy:Terms<em>of</em>Use)
 
 ### Wikimedia Foundation (n.d.) {#wikimedia-user-agent-policy}
 
-*Wikimedia Foundation User-Agent Policy.* Scripts and bots must send a User-Agent that identifies them and gives contact details; generic or empty ones may be blocked. [foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy)
+*Wikimedia Foundation User-Agent Policy.* Scripts and bots must send a User-Agent that identifies them and gives contact details; generic or empty ones may be blocked. [foundation.wikimedia.org/wiki/Policy:Wikimedia*Foundation*User-Agent*Policy*](https://foundation.wikimedia.org/wiki/Policy:Wikimedia</em>Foundation<em>User-Agent</em>Policy)
+
+*
 
 ### Wilkinson, M. D., et al. (2016) {#wilkinson-2016}
 
@@ -2116,6 +2150,10 @@ Yin, K., Moryossef, A., Hochgesang, J., Goldberg, Y., & Alikhani, M. *Including 
 
 Yu, H., Xu, Y., Zhang, J., Zhao, W., Guan, Z., & Tao, D. *AP-10K: A Benchmark for Animal Pose Estimation in the Wild.* NeurIPS 2021 Datasets and Benchmarks Track. 10,015 images of 54 species from 23 animal families with a shared keypoint definition. [arxiv.org/abs/2108.12617](https://arxiv.org/abs/2108.12617)
 
+### Yu, H., et al. (2023) {#yu-2023-filtering}
+
+Yu, H., Tian, Y., Kumar, S., Yang, L., & Wang, H. The Devil is in the Details: A Deep Dive into the Rabbit Hole of Data Filtering. arXiv:2309.15954. A DataComp challenge entry that studies filtering choices for image-text data, including computing the CLIP score on horizontally flipped images to reduce the influence of text written in the image. https://arxiv.org/abs/2309.15954
+
 ### Yu, H., et al. (2025) {#injongo-2025}
 
 *INJONGO: A Multicultural Intent Detection and Slot-filling Dataset for 16 African Languages.* Proceedings of ACL 2025 (Volume 1: Long Papers), pp. 9429–9452. Native-speaker-written utterances for 40 intents in five domains with 23 slot types, in 16 African languages plus English. [aclanthology.org/2025.acl-long.464](https://aclanthology.org/2025.acl-long.464/)
@@ -2135,3 +2173,5 @@ Zhang, T., Kishore, V., Wu, F., Weinberger, K. Q., & Artzi, Y. *BERTScore: Evalu
 ### Zhong, X., et al. (2019) {#zhong-2019-publaynet}
 
 Zhong, X., Tang, J., & Jimeno Yepes, A. *PubLayNet: largest dataset ever for document layout analysis.* arXiv:1908.07836, 2019. Over 360,000 page images from PubMed Central articles, labelled automatically from XML. [arxiv.org/abs/1908.07836](https://arxiv.org/abs/1908.07836)
+
+********
