@@ -3,7 +3,11 @@ title: Building Image-Text Data
 sidebar_label: "Building Image-Text Data"
 ready: true
 sidebar_position: 4
+last_update:
+  date: 2026-12-13
+  author: Melat Desta Ilmeya
 ---
+
 # Building Image-Text Data
 
 Both image-text tasks in this chapter rest on the same groundwork: images, African-language text, and a reliable record of how well the two match. This page covers what VQA and captioning have in common. It explains where pairs come from, how to find images that fit the text, how to score and keep noisy pairs, and how to split and check the data before training. Task-specific guidance stays on the [VQA](./vqa.md) and [captioning](./captioning.md) pages. The image side (capture, selection, annotation tools, privacy) is covered in the [Image Data chapter](../image-data/index.md).
@@ -38,8 +42,8 @@ The VQA and captioning pages explain why natively written text is better than tr
 |---|---|---|
 | `native` | Test sets and high-value training data | The writer sees only the image, never an English version. |
 | `human-translation` | Extending an existing English set | The translator checks every result against the image. |
-| mt-post-edited | Scaling up training data | Native speakers correct the machine translation while looking at the image. |
-| model-draft-post-edited | Scaling up captions | Editors delete anything not visible in the image; spot-check a sample against fully native captions. |
+| `mt-post-edited` | Scaling up training data | Native speakers correct the machine translation while looking at the image. |
+| `model-draft-post-edited` | Scaling up captions | Editors delete anything not visible in the image; spot-check a sample against fully native captions. |
 
 Keep test sets `native` only. A model that learned from translated text can score well on translated test data without handling the language as speakers write it ([VQA limitations](./vqa.md#known-limitations-to-watch-for)).
 
@@ -70,7 +74,7 @@ The common practice is to drop every pair below a threshold. For scarce language
 
 Store one record per image-text pair, with its origin and score:
 
-```
+```json
 {
   "pair_id": "amh-cap-000412",
   "task": "caption",
@@ -87,16 +91,16 @@ Store one record per image-text pair, with its origin and score:
   "annotator_id": "ann-07",
   "reviewed_by": "rev-02",
   "match_score": 0.31,
- "scorer": "name and version of the scoring model"
+  "scorer": "name and version of the scoring model"
 }
 ```
 
 | Field | Why it matters |
 |---|---|
 | `image_group` | The near-duplicate group of the image, used for splitting (see [Splits and near-duplicates](../image-data/splits-and-duplicates.md)). |
-| text_origin| Separates native text from translated or post-edited text; source keeps the original when there is one.|
- | `licence`, `consent_ref` | Say what can be released, and under what terms. |
-| match_score | Makes filtering decisions repeatable and reversible; scorer names the model that produced it. |
+| `text_origin`, `source` | Separates native text from translated or post-edited text; `source` keeps the original when there is one. |
+| `licence`, `consent_ref` | Say what can be released, and under what terms. |
+| `match_score`, `scorer` | Makes filtering decisions repeatable and reversible; `scorer` names the model that produced it. |
 
 VQA records add `question`, `answers` and `answer_type`, as shown on the [VQA page](./vqa.md#what-the-data-looks-like).
 
@@ -104,7 +108,7 @@ VQA records add `question`, `answers` and `answer_type`, as shown on the [VQA pa
 
 One image usually has several captions or questions. If they fall into different splits, the model sees the test image during training. Split by `image_group` so that every pair from an image and its near-duplicates lands in the same split, then keep only native text in the test set:
 
-```
+```python title="split_pairs.py"
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 

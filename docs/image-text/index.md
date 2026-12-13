@@ -5,6 +5,7 @@ last_update:
   date: 2026-11-26
   author: Tadesse Destaw
 ---
+
 # Image-Text
 
 Image-text tasks join a picture to language: answering a question about an image, or describing one in words. They sit at the meeting point of the vision and text chapters, and they are among the newest tasks to reach African languages, because they need an image, a language, and the alignment between them, each scarce on its own and scarcer together.
