@@ -904,6 +904,10 @@ Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Ma
 
 *CVSS Corpus and Massively Multilingual Speech-to-Speech Translation.* Proceedings of LREC 2022. A speech-to-speech translation corpus from 21 languages into English, built from Common Voice and CoVoST 2 with TTS-synthesised targets. [arxiv.org/abs/2201.03713](https://arxiv.org/abs/2201.03713)
 
+### Jigar, M. A., et al. (2024) {#jigar-2024}
+
+Jigar, M. A., Ayele, A. A., Yimam, S. M., & Biemann, C. *Detecting Hate Speech in Amharic Using Multimodal Analysis of Social Media Memes.* Proceedings of the Fourth Workshop on Threat, Aggression & Cyberbullying @ LREC-COLING-2024, pp. 85–95. 2,000 Amharic memes from Facebook, Twitter and Telegram, labelled by native speakers. Multimodal models outperform text-only and image-only ones. [aclanthology.org/2024.trac-1.10](https://aclanthology.org/2024.trac-1.10/)
+
 ### Jin, S., et al. (2020) {#jin-2020}
 
 Jin, S., Xu, L., Xu, J., Wang, C., Liu, W., Qian, C., Ouyang, W., & Luo, P. *Whole-Body Human Pose Estimation in the Wild.* Proceedings of ECCV 2020. Introduces COCO-WholeBody: 133 keypoints per person (17 body, 6 foot, 68 face, 21 per hand), stored as separate arrays with a validity flag per part. [arxiv.org/abs/2007.11858](https://arxiv.org/abs/2007.11858) (data format: [github.com/jin-s13/COCO-WholeBody](https://github.com/jin-s13/COCO-WholeBody/blob/master/data_format.md))
@@ -1469,6 +1473,10 @@ gap between English and African languages. [arxiv.org/abs/2311.07978](https://ar
 ### Oladipo, A., et al. (2023) {#oladipo-2023}
 
 *Better Quality Pre-training Data and T5 Models for African Languages.* Proceedings of EMNLP 2023, pp. 158–168. Introduces the WURA corpus, a cleaned multilingual pretraining corpus for 16 African languages, and the AfriTeVa V2 T5 models trained on it. [aclanthology.org/2023.emnlp-main.11](https://aclanthology.org/2023.emnlp-main.11/)
+
+### Olaleye, K., et al. (2022) {#yfacc-2022}
+
+Olaleye, K., Oneata, D., & Kamper, H. *YFACC: A Yorùbá Speech-Image Dataset for Cross-Lingual Keyword Localisation through Visual Grounding.* IEEE Spoken Language Technology Workshop (SLT 2022). Spoken Yorùbá captions for 6,000 Flickr images from a single speaker. [arxiv.org/abs/2210.04600](https://arxiv.org/abs/2210.04600)
 
 ### Olatunji, T., et al. (2023) {#afrispeech-2023}
 
@@ -2111,6 +2119,10 @@ Findable, Accessible, Interoperable, Reusable. [doi.org/10.1038/sdata.2016.18](h
 ### Wittenburg, P., et al. (2006) {#wittenburg-2006}
 
 Wittenburg, P., Brugman, H., Russel, A., Klassmann, A., & Sloetjes, H. *ELAN: a Professional Framework for Multimodality Research.* LREC 2006, 1556-1559. The annotation tool most sign-language corpora use, and its `.eaf` format of tiers, tier types and controlled vocabularies. [aclanthology.org/L06-1082](https://aclanthology.org/L06-1082/)
+
+### Woldegiorgis, A., et al. (2026) {#amh3md-2026}
+
+Woldegiorgis, A., Abebe, M., Sharma, D. P., & Jimma, W. *Developing an Amh3MD as a Multimodal Dataset for the Detection of Information Disorders.* Discover Artificial Intelligence 6, 909 (2026). 8,053 Amharic text-image posts labelled as misinformation, disinformation, mal-information or normal. [doi.org/10.1007/s44163-026-01628-y](https://doi.org/10.1007/s44163-026-01628-y)
 
 ### Woo, S., et al. (2023) {#woo-2023}
 
