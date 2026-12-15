@@ -34,14 +34,15 @@ That translation route is the pragmatic starting point, but it has a ceiling. Th
 - **CVQA** covers 31 languages, including Amharic, Oromo, Swahili, Igbo and Kinyarwanda, with culturally relevant images and native questions ([Romero et al., 2024](../references.md#romero-2024-cvqa)).
 - **Afri-MCQA** has about 7,500 question-answer pairs in 15 African languages, written by native speakers ([Tonja et al., 2026](../references.md#tonja-2026-afrimcqa)).
 
-A record links an image to a question and the answers people gave, with a list of answers so the scoring below can credit any accepted form:
+A record links an image to a question and the answers people gave, with a list of answers so the scoring below can credit any accepted form. The fields follow the shared record on [Building Image-Text Data](./building-image-text-data.md#record-each-pair):
 
 ```json
 {
-  "image": "images/vg_001234.jpg",
+  "image_file": "images/vg_001234.jpg",
   "question": "Mutane nawa ke cikin hoton?",
   "answers": ["mutane biyu", "biyu"],
-  "language": "hau_Latn",
+  "language": "hau",
+  "script": "Latn",
   "source": "HaVQA"
 }
 ```
