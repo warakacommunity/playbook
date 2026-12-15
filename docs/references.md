@@ -1759,7 +1759,7 @@ Yazdani, S., Hamidullah, Y., España-Bonet, C., & van Genabith, J. *Seeing, Sign
 
 Sener, O., & Savarese, S. *Active Learning for Convolutional Neural Networks: A Core-Set Approach.* ICLR 2018; arXiv:1708.00489. Finds many uncertainty-based active-learning heuristics ineffective for CNNs in the batch setting, and instead selects a core set of images that covers the unlabelled pool, outperforming them in image classification experiments. [arxiv.org/abs/1708.00489](https://arxiv.org/abs/1708.00489)
 
-### Sennrich, R., Haddow, B., & Birch, A. (2016) {#sennrich-2016}
+### Sennrich, R., et al. (2016) {#sennrich-2016}
 
 Sennrich, R., Haddow, B., & Birch, A. *Improving Neural Machine Translation Models with Monolingual Data.* Proceedings of ACL 2016, pp. 86-96. Introduces back-translation: pairing monolingual text with machine-translated text to create extra training data. [doi.org/10.18653/v1/P16-1009](https://doi.org/10.18653/v1/P16-1009)
 

@@ -58,7 +58,7 @@ if __name__ == "__main__":
     # Replace these lists with your own data. They only show the expected shape.
     real_texts = ["the soup was cold", "we ate late tonight", "the staff were kind"]
     synth_texts = ["the soup was hot", "the soup was hot today", "we ate early"]
-    threshold = 85   # tune on a sample you have checked by hand
+    threshold = 80   # tune on a sample you have checked by hand
     print("near-duplicate pairs:", near_duplicates(synth_texts, threshold))
     print("length distance:     ", round(length_distance(real_texts, synth_texts), 3))
 ```

@@ -210,7 +210,7 @@ Synthetic data is only safe if you check it against reality:
 
 The full protocol, with four levels of checks and the task-based test, is in [Quality assurance and validation](./quality-assurance-and-validation.md).
 
-Watch in particular for the contamination that synthetic data spreads. An audit of web-crawled multilingual corpora found many low-resource subsets dominated by wrong-language and non-linguistic text ([Kreutzer et al., 2022](../references.md#kreutzer-2022)), and model-generated text that slips into a corpus is just as hard to spot afterwards. Training models indiscriminately on generated data makes them progressively lose the tails of the real distribution, a degradation known as model collapse ([Shumailov et al., 2024](../references.md#shumailov-2024)). For a language with little real text, those tails are often the dialects, registers and rare words you most needed.
+Watch in particular for the contamination that synthetic data spreads. An audit of web-crawled multilingual corpora found many low-resource subsets dominated by wrong-language and non-linguistic text ([Kreutzer et al., 2022](../references.md#kreutzer-2022)), and model-generated text that slips into a corpus is just as hard to spot afterwards. The same loss of rare dialects and words is described in [Stop before model collapse](#stop-before-model-collapse).
 
 A quick distributional check catches the most common drift before a native-speaker review confirms the rest:
 
