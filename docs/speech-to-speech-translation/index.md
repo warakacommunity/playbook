@@ -98,23 +98,30 @@ Whichever route you take, keep each utterance as one record that links both side
 ```json
 {"id": "en-ha_000123",
  "source_lang": "eng", "source_audio": "audio/src/en-ha_000123.wav",
+ "source_duration": 3.1,
  "source_text": "The hospital opens at eight in the morning.",
+ "source_speech_type": "read", "source_provenance": "elicited",
  "target_lang": "hau", "target_audio": "audio/tgt/en-ha_000123.wav",
+ "target_duration": 3.6,
  "target_text": "Asibitin yana buɗewa da ƙarfe takwas na safe.",
  "target_audio_origin": "tts",
  "source_speaker": "spk_017", "source_accent": "en_ng_kano",
  "target_speaker": "voice_ha_01",
- "consent_ids": ["c_017", "c_ha_01"], "domain": "health"}
+ "contributors": [["spk_017", "consent-v3"], ["voice_ha_01", "voice-consent-v1"]],
+ "domain": "health"}
 ```
+
+Here `source_` and `target_` mean the two sides of the translation, not where the audio came from. The `speech_type` and `source` fields of the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type) therefore appear as `source_speech_type` and `source_provenance`, with the same controlled values. `contributors` lists each speaker's code and the consent text version they accepted, as in the [ASR manifest](../asr/index.md#what-the-data-looks-like), so the export filter in [Legal and Consent](../legal-consent/index.md#from-consent-record-to-release-metadata) can check both sides of the pair.
 
 Keep the target text in its full standard orthography (Hausa hooked letters, tone diacritics for tonal targets): it is the reference for evaluation and, in a cascade, the input to TTS. For evaluation across many African pairs, FLEURS is a useful starting point: it is n-way parallel read speech in 102 languages, including many African ones, so the same sentence is available as audio in both languages of a pair ([Conneau et al., 2022](../references.md#fleurs-2022)). Its sentences are short Wikipedia-style text, so add in-domain test data before trusting it for a deployment.
 
 ### Quality assurance
 
+- **Audio checks.** Run the checks in [Audio quality control](../asr/audio-quality-control.md) on both the source and the target audio before pairing them.
 - **Alignment check.** Have a bilingual reviewer confirm on a sample that each target recording says what its source says, no more and no less; misaligned pairs are the commonest silent defect in parallel speech data.
-- **Listen to synthesised targets.** Native listeners should check a sample of TTS-generated target audio for mispronunciations, wrong tone, and number or name errors before the set is used for training.
+- **Listen to synthesised targets.** Native listeners should check a sample of TTS-generated target audio for mispronunciations, wrong tone, and number or name errors before the set is used for training. Measure how often reviewers agree with the [Data Quality](../4_data-quality/index.md) script.
 - **Track provenance.** Keep the `target_audio_origin` field honest, and never evaluate a system on synthesised target speech from the same TTS voice it was trained on.
-- **Split by speaker.** Make sure no source speaker or target voice appears in both training and test sets, as in [ASR](../asr/index.md).
+- **Split by speaker and by recording.** Make sure no source speaker, target voice or source recording appears in both training and test sets, as in [ASR](../asr/index.md).
 - **Count unique sentences.** Speed, pitch and volume changes can multiply a corpus several times over. BENYO, for example, turns 1,504 sentences into 12,032 samples per language ([Adetiba et al., 2025](../references.md#benyo-2025)). Report the number of unique sentences next to the number of samples, and keep every augmented copy in the same split as its original, or the test score will be inflated.
 - **Cover the accents of real users.** Recruit source speakers from the regions and accents the system will hear, and record the accent or region per speaker (the `source_accent` field above). NaijaS2ST recorded Nigerian-accented English rather than only British or American English ([Maltais et al., 2026](../references.md#naijas2st-2026)).
 
