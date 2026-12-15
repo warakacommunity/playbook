@@ -2,7 +2,7 @@
 ready: true
 title: LLM-Assisted Data
 last_update:
-  date: 2026-12-10
+  date: 2026-12-15
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -19,7 +19,8 @@ Pages in this chapter:
 - [Where it fits in the pipeline](./where-it-fits-in-the-pipeline.md): where generation and annotation plug in.
 - [Selecting an LLM](./selecting-an-llm.md): choosing and configuring a model for your language.
 - [LLM-assisted annotation](./llm-assisted-annotation.md): checking an LLM against humans before it drafts labels.
-- [Synthetic data creation](./synthetic-data.md): generating new examples with an LLM.
+- [Synthetic data creation](./synthetic-data.md): augmenting and generating examples with an LLM.
+- [Quality assurance and validation](./quality-assurance-and-validation.md): checking synthetic data and LLM labels before use.
 
 :::tip[Key points]
 

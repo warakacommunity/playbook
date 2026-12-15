@@ -3,7 +3,7 @@ sidebar_position: 99
 sidebar_label: References
 ready: true
 last_update:
-  date: 2026-12-13
+  date: 2026-12-15
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -1041,6 +1041,10 @@ Li, D., Rodriguez Opazo, C., Yu, X., & Li, H. *Word-level Deep Sign Language Rec
 
 Li, F., Zhang, H., Xu, H., Liu, S., Zhang, L., Ni, L. M., & Shum, H.-Y. *Mask DINO: Towards A Unified Transformer-based Framework for Object Detection and Segmentation.* arXiv:2206.02777. [arxiv.org/abs/2206.02777](https://arxiv.org/abs/2206.02777)
 
+### Li, J., et al. (2016) {#li-2016-distinct}
+
+Li, J., Galley, M., Brockett, C., Gao, J., & Dolan, B. *A Diversity-Promoting Objective Function for Neural Conversation Models.* Proceedings of NAACL-HLT 2016, pp. 110-119. Introduces distinct-n, the share of unique n-grams in generated text, as a measure of output diversity. [doi.org/10.18653/v1/N16-1014](https://doi.org/10.18653/v1/N16-1014)
+
 ### Li, J., et al. (2022) {#li-2022-dit}
 
 Li, J., Xu, Y., Lv, T., Cui, L., Zhang, C., & Wei, F. *DiT: Self-supervised Pre-training for Document Image Transformer.* Proceedings of ACM Multimedia 2022. A self-supervised document-image backbone pre-trained on IIT-CDIP; MIT-licensed. [arxiv.org/abs/2203.02378](https://arxiv.org/abs/2203.02378)
@@ -1048,6 +1052,10 @@ Li, J., Xu, Y., Lv, T., Cui, L., Zhang, C., & Wei, F. *DiT: Self-supervised Pre-
 ### Li, Y., et al. (2023) {#li-2023-pope}
 
 Li, Y., Du, Y., Zhou, K., Wang, J., Zhao, W. X., & Wen, J.-R. *Evaluating Object Hallucination in Large Vision-Language Models.* EMNLP 2023, 292–305; arXiv:2305.10355. Finds severe object hallucination in large vision-language models and proposes POPE, which asks yes/no questions about whether given objects are in the image, as a more stable measure than caption-based methods such as CHAIR. [arxiv.org/abs/2305.10355](https://arxiv.org/abs/2305.10355)
+
+### Li, Y., et al. (2024) {#li-2024-datagen}
+
+Li, Y., Bonatti, R., Abdali, S., Wagle, J., & Koishida, K. *Data Generation Using Large Language Models for Text Classification: An Empirical Case Study.* Proceedings of ICML 2024 (arXiv:2407.12813). Studies how prompt choice, task complexity, and the quality, quantity and diversity of generated data affect text classification. [doi.org/10.48550/arXiv.2407.12813](https://doi.org/10.48550/arXiv.2407.12813)
 
 ### Li, Z., et al. (2023) {#li-2023-synthetic}
 
@@ -1751,6 +1759,10 @@ Yazdani, S., Hamidullah, Y., España-Bonet, C., & van Genabith, J. *Seeing, Sign
 
 Sener, O., & Savarese, S. *Active Learning for Convolutional Neural Networks: A Core-Set Approach.* ICLR 2018; arXiv:1708.00489. Finds many uncertainty-based active-learning heuristics ineffective for CNNs in the batch setting, and instead selects a core set of images that covers the unlabelled pool, outperforming them in image classification experiments. [arxiv.org/abs/1708.00489](https://arxiv.org/abs/1708.00489)
 
+### Sennrich, R., Haddow, B., & Birch, A. (2016) {#sennrich-2016}
+
+Sennrich, R., Haddow, B., & Birch, A. *Improving Neural Machine Translation Models with Monolingual Data.* Proceedings of ACL 2016, pp. 86-96. Introduces back-translation: pairing monolingual text with machine-translated text to create extra training data. [doi.org/10.18653/v1/P16-1009](https://doi.org/10.18653/v1/P16-1009)
+
 ### Settles, B. (2009) {#settles-2009}
 
 *Active Learning Literature Survey.* Computer Sciences Technical Report 1648, University of Wisconsin–Madison (updated 26 January 2010). A general introduction to active learning, covering query scenarios and strategies, including uncertainty sampling, which it calls perhaps the simplest and most commonly used. [burrsettles.com/pub/settles.activelearning.pdf](https://burrsettles.com/pub/settles.activelearning.pdf)
@@ -2036,6 +2048,10 @@ Wang, L., Huang, B., Zhao, Z., Tong, Z., He, Y., Wang, Y., Wang, Y., & Qiao, Y. 
 
 Wang, P., Bai, S., Tan, S., et al. *Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution.* arXiv:2409.12191, 2024. 2B, 7B (8B) and 72B models; smaller models Apache-2.0, 72B under the Qwen licence. [arxiv.org/abs/2409.12191](https://arxiv.org/abs/2409.12191)
 
+### Wang, Y., et al. (2023) {#wang-2023-self-instruct}
+
+Wang, Y., Kordi, Y., Mishra, S., Liu, A., Smith, N. A., Khashabi, D., & Hajishirzi, H. *Self-Instruct: Aligning Language Models with Self-Generated Instructions.* Proceedings of ACL 2023, pp. 13484-13508. A bootstrapping method in which a model generates new instructions and examples from a small seed set, then filters them. [doi.org/10.18653/v1/2023.acl-long.754](https://doi.org/10.18653/v1/2023.acl-long.754)
+
 ### Wang, Z., et al. (2021) {#wang-2021-layoutreader}
 
 Wang, Z., Xu, Y., Cui, L., Shang, J., & Wei, F. *LayoutReader: Pre-training of Text and Layout for Reading Order Detection.* Proceedings of EMNLP 2021, 4735–4744. Introduces the ReadingBank benchmark; the model improves line ordering of open-source and commercial OCR engines. [aclanthology.org/2021.emnlp-main.389](https://aclanthology.org/2021.emnlp-main.389/)
@@ -2064,6 +2080,10 @@ dataset for training ASR and TTS models across many African languages. [marktech
 ### Wei, H., et al. (2024) {#wei-2024-got}
 
 Wei, H., Liu, C., Chen, J., Wang, J., Kong, L., et al. *General OCR Theory: Towards OCR-2.0 via a Unified End-to-end Model.* arXiv:2409.01704, 2024. GOT, a 580M-parameter end-to-end OCR model for text, formulas, tables, charts, sheet music and multi-page input. [arxiv.org/abs/2409.01704](https://arxiv.org/abs/2409.01704)
+
+### Wei, J., & Zou, K. (2019) {#wei-zou-2019}
+
+Wei, J., & Zou, K. *EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks.* Proceedings of EMNLP-IJCNLP 2019, pp. 6382-6388. Four simple word-level edits (synonym replacement, insertion, swap, deletion) for text augmentation. [doi.org/10.18653/v1/D19-1670](https://doi.org/10.18653/v1/D19-1670)
 
 ### Wei, T., et al. (2024) {#plantwild-2024}
 
