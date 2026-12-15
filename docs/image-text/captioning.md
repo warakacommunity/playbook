@@ -6,7 +6,6 @@ last_update:
   date: 2026-07-07
   author: Tadesse Destaw
 ---
-
 # Image captioning
 
 *Last reviewed: 2026-07-07.*
@@ -36,7 +35,7 @@ AfriCaption took the translation route at scale. It machine-translated Flickr8k 
 
 A record pairs an image with several reference captions, since one caption cannot represent the many valid ways to describe a picture. The fields follow the shared record on [Building Image-Text Data](./building-image-text-data.md#record-each-pair):
 
-```json
+```
 {
   "image_file": "images/market_0007.jpg",
   "captions": [
@@ -68,6 +67,65 @@ Captioning annotation means writing descriptions. Native speakers should write, 
 | Choice | Free text; required |
 | Notes | Several annotators caption the same image, to collect multiple references |
 
+**Caption writing guidelines
+**Annotators need concrete rules, not only "describe the
+image". The instructions used for the COCO captions are a well-tested
+starting point. Workers were asked to describe all the important parts of the
+scene, to skip unimportant details, not to begin with "There is", not
+to describe what might have happened before or after, not to describe what a
+person might say, not to give people proper names, and to write at least 8
+words ([Chen et al., 2015]((../references.md#chen-2015-coco-captions)))).
+For African-language captions, add rules that the COCO list does not cover:
+
+| Rule | Avoid | Prefer |
+|---|---|---|
+| Name local things by their local names | "Women are
+selling vegetables." | "Women are selling kale and tomatoes."
+with the local word for each |
+| Describe only what is visible | "A happy Muslim
+family at a wedding." | "Three people in white clothes stand under a
+decorated tent." |
+| Do not guess identity | Ethnicity, religion, health,
+income or the person's name | Clothing, actions and objects that can be seen |
+| Agree number and colour terms in advance | Mixed counting
+systems, or colour words that different annotators use for different shades |
+One counting style and a short list of colour words in the guidelines |
+| Keep one register | Some captions in formal written style,
+others in street language | The register your users expect, stated in the
+guidelines |
+
+The examples are glossed in English. Write the real
+guideline examples in the target language, with one good and one bad caption
+for each rule, and review them with the annotators in a pilot round before the
+main collection.
+**Short captions or detailed descriptions**
+
+Decide the caption length before collecting, because it
+changes the cost and what the data can be used for. COCO captions average about
+11 words ([Deitke et al., 2024](../references.md#deitke-2024-molmo)).
+Detailed-description datasets are much longer: DOCCI has English descriptions
+averaging about 136 words for 15,000 images, written to tell each image apart
+from similar ones [(]((../references.md#onoe-2024-docci))[Onoe et al., 2024](../references.md#onoe-2024-docci)[)]((../references.md#onoe-2024-docci)).
+PixMo-Cap, from the same Molmo paper, reached an average of 196 words by asking
+annotators to describe each image aloud for at least 60 to 90 seconds, then
+transcribing the speech and cleaning the transcript with a language model.
+
+| Use | Collect | Why |
+|---|---|---|
+| Evaluation with reference metrics, alt text | Short
+captions, 3 to 5 per image | Overlap metrics need several references, and alt
+text should be brief |
+| Training or fine-tuning a multimodal model | Detailed
+descriptions, 1 per image | Long descriptions teach objects, counts, positions
+and text in the image |
+| Languages that are spoken more than written | Spoken
+descriptions, transcribed and checked by a native speaker | Speaking is faster
+than typing, and open to contributors who do not write |
+
+For spoken descriptions, follow the record and checks in [When the text is spoken]((./building-image-text-data.md#when-the-text-is-spoken).
+Check machine transcripts by hand: speech recognition for many African
+languages makes errors that a cleaning step can hide by making the text fluent.
+
 ### Evaluation metrics
 
 No automatic metric is enough on its own. Overlap metrics share BLEU's weakness on morphologically rich languages and cannot see a caption that is fluent but wrong. Native-speaker human evaluation remains the dependable measure, exactly as in [text generation](../text-generation/index.md).
@@ -81,6 +139,47 @@ No automatic metric is enough on its own. Overlap metrics share BLEU's weakness 
 Neither CLIPScore nor BERTScore replaces human evaluation; both help to track regressions during development.
 
 For agreement between human captions, surface overlap can understate agreement because several wordings may describe the same image correctly. Use chrF between caption pairs as one diagnostic ([Popović, 2015](../references.md#popovic-2015)), and an embedding-based similarity only after checking that the model handles the target language. Common chrF implementations weight recall above precision by default, so the score changes when you swap the two captions; for agreement, compute it in both directions and average, or set the weight so precision and recall count equally. Spot-check a sample by hand, especially where language coverage is weak, and do not interpret these scores as interchangeable with kappa. The [agreement table in Data quality](../4_data-quality/index.md#match-the-metric-to-the-annotation-shape) lists the measures for other annotation shapes.
+
+**Running the human evaluation**
+
+Human evaluation is only dependable if raters judge the same
+things in the same way. Rate each generated caption on separate scales rather
+than one overall score. THumB, a human evaluation protocol for captioning, uses
+precision (is everything in the caption actually in the image?) and recall
+(does the caption cover the important content?) as its two main dimensions,
+with fluency, conciseness and inclusive language as further checks. Under this
+protocol, human captions scored clearly higher than machine captions,
+especially on recall, while most automatic metrics ranked them the other way ([Kasai
+et al., 2022](../references.md#kasai-2022-thumb)).
+
+| Dimension | Question for the rater | Scale |
+|---|---|---|
+| Precision | Is everything the caption says visible in the
+image? | 1 to 5 |
+| Recall | Does it mention the important objects, people and
+actions? | 1 to 5 |
+| Fluency | Is it natural, correct text in the target
+language? | 1 to 5 |
+| Cultural fit | Does it name things the way a local speaker
+would? | 1 to 5 |
+
+ 
+Keep raters blind to which system wrote each caption, mix in
+some human captions as a reference point, and have at least two native speakers
+rate a shared sample so that you can report their agreement.
+
+To count invented objects automatically, use CHAIR. It
+divides the number of hallucinated objects by the number of objects a caption
+mentions (CHAIRi), and the number of captions with at least one hallucinated
+object by the number of captions (CHAIRs). The original version maps caption
+words to the 80 COCO object classes with an English synonym list, and takes the
+objects in the image from the segmentation labels and the reference captions
+[(Rohrbach et al., 2018](../references.md#rohrbach-2018-chair)[)](../references.md#rohrbach-2018-chair). For an
+African language, build the object word list and its synonyms with native
+speakers, and take the objects in the image from your own annotations. The
+study also found that the captioning models with the best standard sentence
+scores did not always hallucinate less, so report CHAIR next to the overlap
+metrics, not instead of human evaluation.
 
 ## Grounding caption phrases to image regions
 
@@ -100,7 +199,7 @@ For a plain captioning model, grounding adds little. A common compromise is to g
 
 Store mentions as character offsets into the caption text, group them into chains, and attach boxes to chains rather than to single mentions. Record mentions that should have no box with an explicit reason, so that "no box" is never confused with "not yet annotated". The excerpt below shows two chains; a full record would also cover the produce ("kayan lambu", "ganye"):
 
-```json
+```
 {
   "image_file": "images/market_0007.jpg",
   "captions": [
@@ -177,13 +276,13 @@ The figures below are rough, order-of-magnitude planning estimates from practiti
 - AfriCaption ([AfriCaption, 2025](../references.md#africaption-2025)): a 20-language African captioning dataset built by filtered machine translation of Flickr8k, with a baseline model. Read it before designing a new captioning collection.
 - PaliGemma 2 ([Steiner et al., 2024](../references.md#steiner-2024-paligemma2)): a workable open MLLM baseline for captioning.
 - CLIPScore ([Hessel et al., 2021](../references.md#hessel-2021-clipscore)): the reference-free caption-image alignment metric; a second-opinion signal alongside BLEU.
+- COCO Captions (**[Chen et al., 2015](../references.md#chen-2015-coco-captions)**): the caption-writing instructions most captioning datasets build on.
+- THumB (**[Kasai et al., 2022](../references.md#kasai-2022-thumb)**): a transparent human evaluation protocol for captions, scored on precision and recall.
+- CHAIR (**[Rohrbach et al., 2018](../references.md#rohrbach-2018-chair)**): a simple measure of objects a caption names that are not in the image.
 
-<details>
-<summary>Additional references</summary>
+Additional references
 
 - [Qwen2.5-VL blog (Alibaba, 2025)](https://qwenlm.github.io/blog/qwen2.5-vl/) and Qwen2-VL ([Wang et al., 2024](../references.md#wang-2024-qwen2vl)): a strong open MLLM family for multilingual captioning.
 - InternVL 2.5 ([Chen et al., 2024](../references.md#chen-2024-internvl25)): the competing OpenGVLab MLLM family.
 - BERTScore ([Zhang et al., 2020](../references.md#zhang-2020-bertscore)): a reference-based semantic metric for captions in the target language.
 - Molmo and PixMo ([Deitke et al., 2024](../references.md#deitke-2024-molmo)): a fully open MLLM with open weights, data and code.
-
-</details>
