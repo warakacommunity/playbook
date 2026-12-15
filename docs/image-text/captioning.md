@@ -34,16 +34,17 @@ A captioning dataset pairs images with one or more reference captions in the tar
 
 AfriCaption took the translation route at scale. It machine-translated Flickr8k captions into 20 African languages, including Hausa, Igbo, Yorùbá, Ewe, Luganda and Kinyarwanda. It kept one of the five English captions per image, chosen by semantic similarity to the others, filtered the translations, and had native speakers rate adequacy for Yorùbá, Igbo, Hausa and Ewe ([AfriCaption, 2025](../references.md#africaption-2025)). This gives broad coverage, but the images are still Flickr8k photos. As with all African vision work, captions of images that show African scenes and objects matter more than captions of borrowed Western photos.
 
-A record pairs an image with several reference captions, since one caption cannot represent the many valid ways to describe a picture:
+A record pairs an image with several reference captions, since one caption cannot represent the many valid ways to describe a picture. The fields follow the shared record on [Building Image-Text Data](./building-image-text-data.md#record-each-pair):
 
 ```json
 {
-  "image": "images/market_0007.jpg",
+  "image_file": "images/market_0007.jpg",
   "captions": [
     "Mata suna sayar da kayan lambu a kasuwa.",
     "Wasu mata na kasuwanci da ganye a kasuwa."
   ],
-  "language": "hau_Latn",
+  "language": "hau",
+  "script": "Latn",
   "source": "local-collection"
 }
 ```
@@ -101,7 +102,7 @@ Store mentions as character offsets into the caption text, group them into chain
 
 ```json
 {
-  "image": "images/market_0007.jpg",
+  "image_file": "images/market_0007.jpg",
   "captions": [
     "Mata suna sayar da kayan lambu a kasuwa.",
     "Wasu mata na kasuwanci da ganye a kasuwa."

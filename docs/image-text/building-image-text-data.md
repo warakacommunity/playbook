@@ -19,6 +19,7 @@ Both image-text tasks in this chapter rest on the same groundwork: images, Afric
 - Keep low-scoring pairs with their score instead of deleting them; decide how to use them later.
 - Split by image and by near-duplicate group, never by pair.
 - Build the test set from new local photos with natively written text, and audit it by hand.
+- For spoken pairs and for memes, keep the same record and add the fields described below.
 
 :::
 
@@ -82,12 +83,12 @@ Store one record per image-text pair, with its origin and score:
   "image_group": "g-0193",
   "image_source": "community_photo",
   "licence": "CC-BY-4.0",
-  "consent_ref": "consent/2026-03-batch-2",
+  "contributors": [["ann-07", "consent-v2"], ["ph-031", "photo-consent-v1"]],
   "language": "amh",
   "script": "Ethi",
   "text": "በገበያው ውስጥ ሴቶች ቲማቲም እና ሽንኩርት ይሸጣሉ።",
   "text_origin": "native",
-  "source": null,
+  "source_text": null,
   "annotator_id": "ann-07",
   "reviewed_by": "rev-02",
   "match_score": 0.31,
@@ -98,11 +99,68 @@ Store one record per image-text pair, with its origin and score:
 | Field | Why it matters |
 |---|---|
 | `image_group` | The near-duplicate group of the image, used for splitting (see [Splits and near-duplicates](../image-data/splits-and-duplicates.md)). |
-| `text_origin`, `source` | Separates native text from translated or post-edited text; `source` keeps the original when there is one. |
-| `licence`, `consent_ref` | Say what can be released, and under what terms. |
+| `text_origin`, `source_text` | Separates native text from translated or post-edited text. `source_text` keeps the original text when there is one. |
+| `licence`, `contributors` | Say what can be released, and under what terms. `contributors` lists each person behind the pair (writer, photographer, speaker) with the consent text version they accepted. It is the same field the speech chapters use, and the one the [consent filter](../legal-consent/index.md#from-consent-record-to-release-metadata) reads. |
 | `match_score`, `scorer` | Makes filtering decisions repeatable and reversible; `scorer` names the model that produced it. |
 
 VQA records add `question`, `answers` and `answer_type`, as shown on the [VQA page](./vqa.md#what-the-data-looks-like).
+
+## When the text is spoken
+
+Some image-text data is recorded rather than written. This suits languages that are spoken more than written, and contributors who do not read or write. African examples:
+
+- **YFACC** has spoken Yorùbá captions for 6,000 Flickr images, recorded by a single speaker ([Olaleye et al., 2022](../references.md#yfacc-2022)).
+- **BIG-C** has over 180 hours of Bemba conversations about images ([Sikasote et al., 2023](../references.md#bigc-2023)).
+- **WAXAL** collected its ASR data by asking people to describe images ([Diack et al., 2026](../references.md#waxal-diack-2026)).
+
+Choose the setup before recording, because each gives different data:
+
+| Setup | `speech_type` | What you get |
+|---|---|---|
+| A speaker reads a written caption aloud | `read` | Audio for an existing caption set. Audio and text match word for word. |
+| A speaker describes the image in their own words | `prompted` | Natural descriptions. A transcript has to be made afterwards. |
+| Two speakers talk about the image | `conversation` | Dialogue about the image, as in BIG-C. |
+
+Keep the pair record and add the audio fields:
+
+```json
+{
+  "pair_id": "yor-spk-000215",
+  "task": "spoken_caption",
+  "image_file": "images/market-0215.jpg",
+  "image_group": "g-0088",
+  "audio_file": "audio/yor-spk-000215.wav",
+  "speech_type": "prompted",
+  "elicitation_style": "image_description",
+  "transcript": "Àwọn obìnrin ń ta ẹ̀fọ́ ní ọjà.",
+  "language": "yor",
+  "script": "Latn",
+  "text_origin": "native",
+  "contributors": [["spk_012", "consent-v2"], ["ph-031", "photo-consent-v1"]]
+}
+```
+
+`speech_type` and `elicitation_style` take the values defined in the [ASR chapter](../asr/index.md#tag-every-clip-with-its-speech-type). Recording, transcription and per-type evaluation follow that chapter too. Split by `image_group` as below, and also keep each speaker in one split, so that a test score is not inflated by a known image or a known voice. The [Speech layer](../agri-advisory/speech-layer.md) page shows the same pattern for agricultural photos.
+
+## When the meaning needs both image and text
+
+Memes, cartoons and posts with text on an image often mean something that neither part says alone. A plain photo and a plain caption can together make an insult or a joke. On 2,000 Amharic memes, a hate speech model reached 75% accuracy with text and image together, against 63% with text alone and 69% with the image alone ([Jigar et al., 2024](../references.md#jigar-2024)). Amh3MD labels 8,053 Amharic text-image posts as misinformation, disinformation, mal-information or normal ([Woldegiorgis et al., 2026](../references.md#amh3md-2026)).
+
+Label each part on its own, then the pair:
+
+| Field | Annotator sees | Purpose |
+|---|---|---|
+| `text_label` | The text only | What the text says alone |
+| `image_label` | The image only, with the text on it masked | What the picture says alone |
+| `combined_label` | Both | The label the model learns |
+
+Run the single-part passes first, or give them to other annotators, so that the combined reading does not leak into them. Pairs where both single labels are neutral and the combined label is not are the ones that need both modalities. Report how many the test set has.
+
+- **Type out the text on the image.** Store it in `overlay_text`, written by a native speaker. OCR is unreliable on meme fonts and on many African scripts.
+- **Group by template.** Many memes reuse one base image with new text. Use the base image as the `image_group`, so a template never sits in both training and test ([Find near-duplicates](../image-data/splits-and-duplicates.md#find-near-duplicates)).
+- **Reuse existing label sets.** Take hate speech labels, targets and severity from [Hate Speech Analysis](../11_text-classification/hate-speech-analysis.md), and humour and irony labels from [Computational Humour](../computational-humour/index.md#annotation).
+- **Protect annotators.** Hateful images can be harder to look at than text. Follow [Annotator safety & well-being](../11_text-classification/annotation.md#annotator-safety--well-being).
+- **Check the rights.** Social media images rarely come with a clear licence. Decide what you may release before collecting ([Licence selection](../legal-consent/index.md#licence-selection)).
 
 ## Split by image, not by pair
 

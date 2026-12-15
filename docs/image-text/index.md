@@ -40,7 +40,7 @@ Current African resources show both routes and their limits:
 - **HaVQA** built Hausa visual question answering by careful human translation of question-answer pairs, checked against the images ([HaVQA, 2023](../references.md#havqa-2023)).
 - **AfriCaption** built captions in 20 African languages by machine-translating Flickr8k captions, with semantic selection, quality filtering and native-speaker ratings for a few languages ([AfriCaption, 2025](../references.md#africaption-2025)). It gives scale, but its images and framing are still those of an English dataset.
 
-Natively written questions and captions about local images remain the gap to fill.
+Natively written questions and captions about local images remain the gap to fill. [Building Image-Text Data](./building-image-text-data.md) also covers spoken descriptions of images, and memes whose meaning needs both the image and the text.
 
 ## Models for image-text tasks in 2026
 
