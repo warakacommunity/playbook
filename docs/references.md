@@ -342,7 +342,6 @@ Carion, N., Gustafson, L., Hu, Y.-T., Debnath, S., Hu, R., Suris, D., Ryali, C.,
 
 Carlini, N., Tramèr, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., Roberts, A., Brown, T., Song, D., Erlingsson, Ú., Oprea, A., & Raffel, C. *Extracting Training Data from Large Language Models.* USENIX Security Symposium 2021. Shows that an attacker can recover verbatim training sequences, including personal information, from a large language model by querying it. [arxiv.org/abs/2012.07805](https://arxiv.org/abs/2012.07805)
 
-
 ### Carnegie Endowment for International Peace (2024) {#carnegie-2024}
 
 *How African NLP Experts Are Navigating the Challenges of Copyright, Innovation, and Access.* April 2024.
