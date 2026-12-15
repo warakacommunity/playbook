@@ -18,7 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Text-to-Speech chapter: WAXAL's TTS corpus and AfroTTS as resources, a new section on speaking style and expressive data with `speech_type`, `style` and `emotion` tags, a rule to choose listeners who match the users, watermarking of released synthetic speech, a new key point, three new failure modes, and two new references.
 
+- Image-Text chapter: two new sections on Building Image-Text Data. When the text is spoken covers spoken captions, image-prompted descriptions and image-grounded conversations (YFACC, BIG-C, WAXAL) with an example record. When the meaning needs both image and text covers memes and text-on-image posts, with separate text, image and combined labels, typed overlay text and grouping by template. Three new references.
+
 ### Changed
+
+- Image-Text records aligned with the rest of the playbook: `image_file`, separate `language` and `script`, `source_text` for the original text of a translated pair, and the shared `contributors` field in place of `consent_ref`.
 
 - Speech chapters made consistent: a shared `contributors` field (contributor code and consent text version, as read by the Legal and Consent export filter) in the ASR, SER, S2ST, Audio Understanding and Diarization records, `speaker_profile_release_consent` added to the SER record, S2ST fields renamed and explained (`source_speech_type`, `source_provenance`, durations), Audio Understanding `source` set to the controlled list with free text in `source_detail`, links to Audio quality control, Data Quality and Legal and Consent where missing, "split by speaker and by recording" used throughout, the TTS sample-rate line linked to Capture high, derive down, and the Speech overview linked to every chapter and shared topic, with STS renamed S2ST.
 
