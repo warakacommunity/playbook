@@ -58,7 +58,8 @@ The data is one clip per record with its labels. Because a clip can contain more
   "duration": 6.0,
   "labels": ["Speech", "Music"],
   "language": "swa",
-  "source": "community radio archive"
+  "source": "found",
+  "source_detail": "community radio archive"
 }
 ```
 
@@ -74,9 +75,13 @@ For event detection with timestamps, add a `spans` field with start and end time
     {"label": "Breathing", "start": 20.0, "end": 30.0}
   ],
   "language": "hau",
-  "source": "clinical screening"
+  "source": "elicited",
+  "source_detail": "clinical screening",
+  "contributors": [["pt_0044", "consent-v1"]]
 }
 ```
+
+`source` uses the same controlled values as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type) (for example `elicited` or `found`), so clips can be filtered the same way in every speech dataset. Put the free-text description in `source_detail`. Where people can be heard or recorded on purpose, list their codes and consent text versions in `contributors`, as the [Legal and Consent](../legal-consent/index.md#from-consent-record-to-release-metadata) export filter expects.
 
 ## Data collection specifics for African contexts
 
@@ -137,7 +142,7 @@ Label errors in audio are hard to spot after the fact, because nobody re-listens
 - **Double-label a sample.** Have a second annotator independently label a random 5–10% of each batch and measure agreement per class (Cohen's kappa or Krippendorff's alpha for clip labels; onset/offset agreement within a tolerance for spans). Classes with low agreement point to an unclear definition, not just a careless annotator.
 - **Review rare classes in full.** For the rare-but-important labels (a distress keyword, a specific cough type), have every positive clip checked by a second, locally knowledgeable reviewer. These are the labels the model is least likely to learn and the deployment most depends on.
 - **Audit the "other" and "uncertain" bins.** A growing share of clips in a catch-all class is the earliest sign of taxonomy drift; sample it weekly and feed decisions back into the guidelines.
-- **Check audio at ingest.** Automatically flag clips that are silent, clipped, truncated, at the wrong sample rate, or whose duration does not match the manifest, before annotators spend time on them. Convert files that will be played in a browser or on a phone into widely supported, streamable formats, and keep the original (see [Preparing media for annotation](../2_data-collection/7_data-cleaning-preprocessing.md#preparing-media-for-annotation)).
+- **Check audio at ingest.** Automatically flag clips that are silent, clipped, truncated, at the wrong sample rate, or whose duration does not match the manifest, before annotators spend time on them. The checks and thresholds are in [Audio quality control](../asr/audio-quality-control.md). Convert files that will be played in a browser or on a phone into widely supported, streamable formats, and keep the original (see [Preparing media for annotation](../2_data-collection/7_data-cleaning-preprocessing.md#preparing-media-for-annotation)).
 - **Look for leakage before splitting.** Clips cut from the same broadcast, call, or recording session must stay in the same split; otherwise the model learns the station jingle or the speaker rather than the label, and test scores are inflated. The general method is in [Data integrity](../8_model-building/data-integrity.md#prevent-train-test-leakage).
 
 ## Deployment realities

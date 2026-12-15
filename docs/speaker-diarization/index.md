@@ -64,7 +64,7 @@ Match the training corpus's acoustic-and-turn-taking profile to the deployment t
 
 :::danger[Every voice needs consent]
 
-A multi-speaker recording has as many data subjects as it has speakers. Consent from the person who made the recording, or from the broadcaster, does not cover the other voices in it. Plan consent per speaker before collection; see [Data Governance](../data-governance/index.md).
+A multi-speaker recording has as many data subjects as it has speakers. Consent from the person who made the recording, or from the broadcaster, does not cover the other voices in it. Plan consent per speaker before collection; see [Data Governance](../data-governance/index.md). Record every speaker's code and consent text version with the recording, in a `contributors` list as in the [ASR manifest](../asr/index.md#what-the-data-looks-like), so the export filter in [Legal and Consent](../legal-consent/index.md#from-consent-record-to-release-metadata) can leave out recordings where any voice lacks consent.
 
 :::
 
@@ -104,6 +104,8 @@ Whatever tool you use, check that it supports the basics of this task: keyboard-
 - **Per-batch second-pass review.** A second annotator, working independently, re-diarises a random sample of each batch (for example 5–10%). Compute the Diarization Error Rate (DER) per file between the two annotations, and flag files above a threshold you set in advance (for example a DER above 0.10 with a reasonable collar) for adjudication. This is the cheapest quality signal for a diarization corpus.
 - **Overlap-region focused review.** Overlap regions are where annotator disagreement is highest. Sample-audit overlap regions separately from clean-turn regions; the disagreement rate in overlaps sets the effective ceiling on downstream model performance.
 - **Speaker-consistency checks.** Verify that the same speaker gets the same label across the entire recording. A speaker who is re-labelled halfway through as a "new" voice invalidates the recording. Automated voice-embedding similarity across annotator-labelled turns is a cheap catch for this.
+- **Audio checks before annotation.** Run the checks in [Audio quality control](../asr/audio-quality-control.md) on every recording before annotators start, so no one spends an hour diarising a file that is clipped or mostly silent.
+- **Split by speaker and by recording.** Keep each recording, and each recurring speaker (a presenter, a chairperson), in only one of train, validation or test. A model tested on a voice it was trained on reports a lower DER than it will reach on new speakers.
 - **Per-condition inter-annotator agreement (IAA).** Track IAA separately for broadcast, community-meeting and phone-recorded segments. A corpus whose IAA is 0.85 overall but 0.55 on community-meeting audio has a systematic weakness that the overall figure hides.
 
 ## Evaluation

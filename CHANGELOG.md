@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Speech chapters made consistent: a shared `contributors` field (contributor code and consent text version, as read by the Legal and Consent export filter) in the ASR, SER, S2ST, Audio Understanding and Diarization records, `speaker_profile_release_consent` added to the SER record, S2ST fields renamed and explained (`source_speech_type`, `source_provenance`, durations), Audio Understanding `source` set to the controlled list with free text in `source_detail`, links to Audio quality control, Data Quality and Legal and Consent where missing, "split by speaker and by recording" used throughout, the TTS sample-rate line linked to Capture high, derive down, and the Speech overview linked to every chapter and shared topic, with STS renamed S2ST.
+
 - The old Maintenance page is now Maintenance and Stewardship, and the release checklist names a steward.
 - ASR chapter: rewrote the read and spontaneous speech definitions, trimmed the Recording pipeline introduction that repeated them, clarified "phonetically rich" and "phonetically balanced", removed a repeated sample-rate passage, and added speech type to the key points and the per-subgroup evaluation.
 

@@ -58,6 +58,8 @@ Because disagreement is meaningful here, the data format should keep every annot
     "gender": "female",
     "language_varieties": ["yor_oyo"]
   },
+  "speaker_profile_release_consent": "speaker-profile-v1",
+  "contributors": [["spk_031", "consent-v2"]],
   "speech_type": "conversation",
   "elicitation_style": "naturalistic",
   "source": "found",
@@ -72,7 +74,7 @@ Because disagreement is meaningful here, the data format should keep every annot
 
 The two-out-of-three split here is not noise to be cleaned away: it records that the clip genuinely sounds angry to most listeners and disgusted to one, which is exactly the kind of variation the next section treats as signal.
 
-The speaker fields are what make the per-gender, per-age and per-dialect results in [Evaluation](#evaluation) possible. Collect them only with consent, and allow `prefer_not_to_say`. `speech_type`, `elicitation_style` and `source` use the same controlled lists as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type). For SER, `elicitation_style` must also say whether the emotion was acted or natural (for example `acted_prompt` or `naturalistic`), because the two behave differently.
+The speaker fields are what make the per-gender, per-age and per-dialect results in [Evaluation](#evaluation) possible. Collect them only with consent, and allow `prefer_not_to_say`. Follow the same rules as the [ASR manifest](../asr/index.md#what-the-data-looks-like): include `speaker_profile` only with its named release consent, and list every contributor's code and consent text version in `contributors`. `speech_type`, `elicitation_style` and `source` use the same controlled lists as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type). For SER, `elicitation_style` must also say whether the emotion was acted or natural (for example `acted_prompt` or `naturalistic`), because the two behave differently.
 
 **Continuous-dimension SER** is the main alternative to categorical labels. Instead of picking one of five emotions, listeners rate each clip on a numeric scale (for example 1–5) for valence (negative to positive) and arousal (calm to activated), sometimes adding dominance (submissive to in control). The dimensional approach avoids the taxonomy-fitting problem, at the cost of being harder to explain to non-expert users and harder to act on downstream. Where the deployment target needs a discrete category (a customer-service triage tool), stick with categorical; where the target is finer-grained analysis (health monitoring, research on emotional response), dimensional is often more honest.
 
@@ -122,10 +124,10 @@ The `Other, not listed` choice is a safety valve while the taxonomy is still bei
 Because there is no objective "right answer" in SER, quality assurance is about checking that annotators are applying the guidelines consistently and that the data supports a fair evaluation, not about forcing agreement.
 
 - **Gold and repeat clips.** Seed each batch with a small set of clips whose labels the team has already discussed, plus a few clips the same annotator sees twice. An annotator who disagrees with themselves on repeats is tired or guessing; one who departs from the gold set on clear cases needs recalibration. Disagreement on genuinely ambiguous clips is expected and should not be penalised.
-- **Agreement per class, not just overall.** Compute inter-annotator agreement (Krippendorff's alpha or Fleiss' kappa) per batch and per emotion. Low agreement concentrated in one or two classes usually points to an unclear definition (often "neutral" or the boundary between anger and disgust) rather than poor annotators.
+- **Agreement per class, not just overall.** Compute inter-annotator agreement (Krippendorff's alpha or Fleiss' kappa) per batch and per emotion, for example with the [Data Quality](../4_data-quality/index.md) script. Low agreement concentrated in one or two classes usually points to an unclear definition (often "neutral" or the boundary between anger and disgust) rather than poor annotators.
 - **Track the "Other, not listed" rate.** A rising share of clips in the safety-valve category is a taxonomy signal to bring back to the community, not an annotation failure.
-- **Audio checks at ingest.** Reject or flag clips that are clipped, mostly silent, or dominated by background noise or a second speaker. Emotion labels on audio where the target speaker is barely audible are unreliable however carefully they are assigned.
-- **Speaker-independent splits.** Put every speaker's clips in only one of train, validation or test. SER models pick up speaker identity easily, and a model tested on voices it has already heard will report scores well above what it achieves on new users. For acted corpora, also keep the same prompt sentence out of both train and test where possible, so the model cannot match on wording.
+- **Audio checks at ingest.** Reject or flag clips that are clipped, mostly silent, or dominated by background noise or a second speaker, using the checks and thresholds in [Audio quality control](../asr/audio-quality-control.md). Emotion labels on audio where the target speaker is barely audible are unreliable however carefully they are assigned.
+- **Split by speaker and by recording.** Put every speaker's clips, and every clip cut from the same recording, in only one of train, validation or test. SER models pick up speaker identity easily, and a model tested on voices it has already heard will report scores well above what it achieves on new users. For acted corpora, also keep the same prompt sentence out of both train and test where possible, so the model cannot match on wording.
 - **Balance and coverage report.** Before release, tabulate clips per emotion, per speaker gender and age band, and per dialect. The gaps in this table are the subgroups the evaluation below needs to report separately.
 
 ## Evaluation

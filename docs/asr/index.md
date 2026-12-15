@@ -78,6 +78,7 @@ ASR datasets are usually distributed as a manifest: one record per utterance poi
     "language_varieties": ["hau_kano", "hau_standard"]
   },
   "speaker_profile_release_consent": "speaker-profile-v1",
+  "contributors": [["spk_017", "consent-v3"]],
   "speech_type": "conversation",
   "elicitation_style": "interview",
   "source": "elicited",
@@ -99,6 +100,8 @@ ASR datasets are usually distributed as a manifest: one record per utterance poi
 `speech_type`, `elicitation_style` and `source` say what kind of speech the clip holds and how it was obtained. Use a controlled list for each, not free text; the values are defined in [Tag every clip with its speech type](#tag-every-clip-with-its-speech-type).
 
 The last group of fields records where the clip came from and how it was checked. `original_file` and `original_sample_rate` point at the archived recording the training copy was derived from, and `original_codec` says how it was stored ([Capture high, derive down](#capture-high-derive-down)). `source_recording_id`, `segment_index`, `segment_start` and `segment_end` place a clip cut from a longer recording within that recording, in seconds ([Segmenting long recordings](#segmenting-long-recordings)). `prompt_id` links a read clip to the sentence it was read from, and stays empty for spontaneous speech. The vote counts and `validation` record the outcome of [peer validation](#peer-validation-of-crowd-recordings). `timing` says whether the clip has word-level or only utterance-level timestamps ([Time alignment](#time-alignment-word-and-phoneme-timestamps)).
+
+`contributors` lists, for everyone who contributed to the clip, their code and the consent text version they had accepted at the time. It is the field the export filter in [From consent record to release metadata](../legal-consent/index.md#from-consent-record-to-release-metadata) reads, and the other speech chapters use the same field.
 
 Recording `speaker_id` is what lets you split train and test by speaker, which matters more than it looks: if the same voice appears in both, the reported error rate flatters the model, because it has heard that speaker before.
 
