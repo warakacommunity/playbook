@@ -194,6 +194,8 @@ const sidebars = {
         'llm-assisted-task/llm-assisted-annotation',
         'llm-assisted-task/synthetic-data',
         'llm-assisted-task/quality-assurance-and-validation',
+        'llm-assisted-task/bias-and-privacy',
+        'llm-assisted-task/documentation-and-risk',
       ]),
     ]),
 

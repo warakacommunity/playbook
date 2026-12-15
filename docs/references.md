@@ -15,6 +15,9 @@ and year with an id (`### Surname, I., et al. (year) {#surname-year}`; a dataset
 `{#afriqa-2023}` is also fine) and cite it from the text as `([Surname et al., year](../references.md#surname-year))`.
 Entries are in alphabetical order by heading.
 
+### Abadi, M., et al. (2016) {#abadi-2016}
+
+Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. *Deep Learning with Differential Privacy.* Proceedings of the ACM SIGSAC Conference on Computer and Communications Security (CCS), 2016, pp. 308-318. Shows how to train neural networks with differential privacy, so that the model does not expose private information about its training records. [doi.org/10.1145/2976749.2978318](https://doi.org/10.1145/2976749.2978318)
 
 ### Abbas, A., et al. (2023) {#abbas-2023}
 
@@ -334,6 +337,11 @@ Cao, Z., Hidalgo, G., Simon, T., Wei, S.-E., & Sheikh, Y. *OpenPose: Realtime Mu
 ### Carion, N., et al. (2025) {#carion-2025}
 
 Carion, N., Gustafson, L., Hu, Y.-T., Debnath, S., Hu, R., Suris, D., Ryali, C., Alwala, K. V., Khedr, H., et al. *SAM 3: Segment Anything with Concepts.* arXiv:2511.16719; ICLR 2026. Detects, segments and tracks every instance of a concept given as a short noun phrase, image exemplars or both; trained with a data engine that produced 4 million unique concept labels, including hard negatives. [arxiv.org/abs/2511.16719](https://arxiv.org/abs/2511.16719); code: [github.com/facebookresearch/sam3](https://github.com/facebookresearch/sam3)
+
+### Carlini, N., et al. (2021) {#carlini-2021}
+
+Carlini, N., Tramèr, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., Roberts, A., Brown, T., Song, D., Erlingsson, Ú., Oprea, A., & Raffel, C. *Extracting Training Data from Large Language Models.* USENIX Security Symposium 2021. Shows that an attacker can recover verbatim training sequences, including personal information, from a large language model by querying it. [arxiv.org/abs/2012.07805](https://arxiv.org/abs/2012.07805)
+
 
 ### Carnegie Endowment for International Peace (2024) {#carnegie-2024}
 
@@ -1404,6 +1412,10 @@ Nguyen, T., Wallingford, M., Santy, S., Ma, W.-C., Oh, S., Schmidt, L., Koh, P. 
 *The Zeno's Paradox of 'Low-Resource' Languages.* Proceedings of EMNLP 2024.
 [aclanthology.org/2024.emnlp-main.983](https://aclanthology.org/2024.emnlp-main.983/)
 
+### NIST (2023) {#nist-ai-rmf-2023}
+
+National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0).* NIST AI 100-1, January 2023. A voluntary framework for managing risks of AI systems. [doi.org/10.6028/NIST.AI.100-1](https://doi.org/10.6028/NIST.AI.100-1)
+
 ### Niyongabo, R. A., et al. (2020) {#niyongabo-2020}
 
 Niyongabo, R. A., Hong, Q., Kreutzer, J., & Huang, L. *KINNEWS and KIRNEWS: Benchmarking Cross-Lingual Text Classification for Kinyarwanda and Kirundi.* Proceedings of COLING 2020, 5507–5521. News classification datasets for two mutually intelligible languages; embeddings trained on the better-resourced Kinyarwanda transfer successfully to Kirundi. [aclanthology.org/2020.coling-main.480](https://aclanthology.org/2020.coling-main.480/)
@@ -1782,6 +1794,10 @@ Sennrich, R., Haddow, B., & Birch, A. *Improving Neural Machine Translation Mode
 ### Shen, W., Wang, J., & Han, J. (2015) {#shen-2015}
 
 *Entity Linking with a Knowledge Base: Issues, Techniques, and Solutions.* IEEE Transactions on Knowledge and Data Engineering, 27(2), 443–460. Survey of entity linking; defines unlinkable mentions and the special label NIL for mentions with no knowledge-base entry. [doi.org/10.1109/TKDE.2014.2327028](https://doi.org/10.1109/TKDE.2014.2327028)
+
+### Shokri, R., et al. (2017) {#shokri-2017}
+
+Shokri, R., Stronati, M., Song, C., & Shmatikov, V. *Membership Inference Attacks Against Machine Learning Models.* IEEE Symposium on Security and Privacy, 2017. Shows that, given a record and black-box access to a model, an attacker can often tell whether the record was in the training data. [arxiv.org/abs/1610.05820](https://arxiv.org/abs/1610.05820)
 
 ### Shrout, P. E., & Fleiss, J. L. (1979) {#shrout-1979}
 
