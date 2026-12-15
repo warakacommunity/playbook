@@ -51,7 +51,7 @@ yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ 
 Keep the audio itself consistent:
 
 - a single speaker;
-- one sample rate (22.05 kHz is common for TTS);
+- one sample rate for training (22.05 or 24 kHz is common for TTS), derived from an original archived at a higher rate, as in [ASR · Capture high, derive down](../asr/index.md#capture-high-derive-down);
 - mono;
 - a quiet recording environment.
 
