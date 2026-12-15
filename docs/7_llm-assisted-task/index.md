@@ -21,6 +21,8 @@ Pages in this chapter:
 - [LLM-assisted annotation](./llm-assisted-annotation.md): checking an LLM against humans before it drafts labels.
 - [Synthetic data creation](./synthetic-data.md): augmenting and generating examples with an LLM.
 - [Quality assurance and validation](./quality-assurance-and-validation.md): checking synthetic data and LLM labels before use.
+- [Bias, representation and privacy](./bias-and-privacy.md): cultural skew, personal data and leakage.
+- [Documentation, disclosure and risk](./documentation-and-risk.md): what to record, what to disclose, and what can go wrong.
 
 :::tip[Key points]
 
