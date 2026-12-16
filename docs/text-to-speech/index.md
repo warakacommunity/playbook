@@ -3,29 +3,31 @@ title: Text-to-Speech
 ready: true
 last_update:
   date: 2026-11-29
-  author: Shamsuddeen Hassan Muhammad
+  author: Shamsuddeen Hassan Muhammad, Martha Yifiru
 ---
+
 # Text-to-Speech
 
-**Text-to-speech (TTS), **also called speech synthesis, is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio. It is an application that produces speech (acoustic waveforms) from text input. The goal of a text-to-speech synthesis system is to map strings of letters to wave-forms (Jurafsky and Martin, 2026) as shown in the figure 1.
+**Text-to-speech (TTS)**, also called speech synthesis, is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio (acoustic waveforms). The goal of a TTS system is to map strings of letters to waveforms ([Jurafsky & Martin, 2026](../references.md#jurafsky-2026)), as Figure 1 shows.
 
-![TTS_figure](images/index-8ihn3b1518.png)
+![The sentence "It is time for lunch" with an arrow pointing to its speech waveform](images/index-8ihn3b1518.png)
 
-Figure 1.: The Goal of TTS (Adapted from Jurafsky and Martin 2026)
+*Figure 1. The goal of TTS: from text to waveform (adapted from [Jurafsky & Martin, 2026](../references.md#jurafsky-2026)).*
 
-A good TTS voice makes a language usable by people who cannot read it or cannot see a screen. This matters a great deal where literacy and connectivity vary widely.          
+A good TTS voice makes a language usable by people who cannot read it or cannot see a screen. This matters a great deal where literacy and connectivity vary widely.
 
-TTS is data-hungry in a particular way. It needs not just a lot of speech, but very clean, consistent speech from voices you have the right to reproduce. The data set required for the development of the TTS system is audio (speech) with the respective transcription, similar to the dataset required for the development of Automatic Speech Recognition  (ASR) System. The difference is that for ASR, the speech data is collected from as many speakers as possible while for TTS the dataset is collected from only **one **or **two** speakers (if we want a male and female voices). However, this does not mean that data collected from many speakers can not be used for TTS development. It is possible, but the performance might not be good.
+TTS is data-hungry in a particular way. It needs not just a lot of speech, but very clean, consistent speech from voices you have the right to reproduce. Like ASR data, a TTS dataset is speech paired with its transcription. The difference is who speaks: an ASR corpus is collected from as many speakers as possible, while a TTS corpus usually comes from only **one** or **two** speakers (for example, a male and a female voice). Data from many speakers can be used for TTS, but the resulting voice is usually of lower quality.
 
 This chapter covers the data shape, the recording pipeline, text preparation, annotation and consent, quality assurance during collection, and evaluation.
 
 :::tip[Key points]
 
-- Record clean, consistent, single-speaker or two speakers (male and female) audio from a voice you have the right to reproduce.
-- Choose prompts for phonetic coverage and balance, tone included, and audit that coverage before recording.
-- Normalise every prompt so it is written exactly as it is spoken, with correct tone marks, abbreviations and numbers expanded, etc.
+- Record clean, consistent, single-speaker audio from a voice you have the right to reproduce.
+- Choose prompts for phonetic coverage, tone included, and audit that coverage before recording.
+- Normalise every prompt so it is written exactly as it is spoken, with correct tone marks.
 - Make voice-cloning risk an explicit part of the speaker's consent.
 - Judge the voice with native-speaker listening tests; automatic scores are only proxies.
+- Tag every clip with its speaking style, and watermark the synthetic speech you release.
 
 :::
 
@@ -35,16 +37,20 @@ Before building a TTS corpus, check what already exists with [Before You Start](
 
 ## What the data looks like
 
-A TTS corpus is text paired with high-quality recordings of that text being read, usually by a single speaker for a single voice  or two speakers for male and female voices. Two things set it apart from ASR data:
+A TTS corpus is text paired with high-quality recordings of that text being read, usually by a single speaker for a single voice, or two speakers for a male and a female voice. Two things set it apart from ASR data:
 
 - **Studio-clean audio.** Any background noise or inconsistency is baked into the synthetic voice.
-- **A script chosen for phonetic coverage.** Every sound and sound combination in the language must appear often enough for the model to learn it, that means the script need to be phonetically rich and balanced. This applies to ASR as well, if a read speech corpus is prepared. For spontaneous speech, phonetic coverage and balance is still important but difficult to achieve due to the nature of spontaneous ASR corpus preparation.
+- **A script chosen for phonetic coverage.** Every sound and sound combination in the language must appear often enough for the model to learn it, so the script needs to be phonetically rich and balanced. This applies to read-speech ASR corpora as well. For spontaneous speech, phonetic coverage and balance still matter but are hard to achieve, because nobody controls what speakers say.
 
 BibleTTS is the model African resource here. It offers up to 86 hours of clean single-speaker audio per language under an open CC-BY-SA licence, across several language families ([Meyer et al., 2022](../references.md#bibletts-2022)). Broader corpora such as NaijaVoices and WAXAL support TTS as well as ASR ([Emezue et al., 2025](../references.md#emezue-2025); [WAXAL, 2026](../references.md#waxal-2026)).
 
+WAXAL's TTS part is a worked example of a studio corpus at scale. It holds about 247 hours across 15 language configurations (Akan, for example, is split into Twi and Fante), recorded in a studio from phonetically balanced scripts by 4 to 8 voice actors per language, 103 in all, 51 men and 52 women ([Diack et al., 2026](../references.md#waxal-diack-2026)). Several voices per language give a project a choice of voice and a check on whether one voice is preferred, at the cost of fewer hours per voice.
+
+For African-accented English, AfroTTS trained one multi-speaker model on 136 hours of speech from 747 speakers, covering 86 accents from 9 countries, so that the same system can speak with many African accents instead of one imported default ([Ogun et al., 2024](../references.md#afrotts-2024)).
+
 The common layout, popularised by the LJSpeech dataset, is a folder of single-speaker WAV files and one metadata file linking each clip to its text. A pipe-separated file holds the original text and a normalised, spoken-form version side by side. Numbers, dates and abbreviations must be written as they are actually said before the model ever sees them:
 
-```
+```text
 # metadata.csv:  clip_id | original text | normalized (spoken) text
 yor_0001|Ó dé ní aago 8.|Ó dé ní aago mẹ́jọ.
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.
@@ -52,8 +58,8 @@ yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ 
 
 Keep the audio itself consistent:
 
-- a single speaker or two speakers;
-- one sample rate (22.05 to 24 kHz is common for TTS), though 16kHz can also be used;
+- one speaker per voice (or two, for a male and a female voice);
+- one sample rate for training (22.05 or 24 kHz is common for TTS, though 16 kHz can also be used), derived from an original archived at a higher rate, as in [ASR · Capture high, derive down](../asr/index.md#capture-high-derive-down);
 - mono;
 - a quiet recording environment.
 
@@ -79,109 +85,88 @@ A phonetic-coverage audit before recording begins is the cheapest quality-contro
 
 The audit takes days. The alternative is discovering, after a hundred hours of recording, that half the phonemes are under-represented.
 
-## Recording Transcript Preparation
+## Recording transcript preparation
 
-## <span style="color:#000000">Text data collection</span>
+### Text data collection
 
-<span style="color:#000000">The first task in the recording transcript preparation is text data collection. Text data from different sources need to be collected. The sources of data can be the internet, domain specific repositories, books, any digitally available electronic data. We scrap as much text as possible so that we can get text that covers all the phonemes in the language we consider.</span>
+The first step in preparing the recording transcript is collecting text. Gather it from many sources: the web, domain-specific repositories, books and any other digital text. Collect as much as possible, so that the text covers every phoneme of the language.
 
-## <span style="color:#000000">Cleaning and pre-processing</span>
+### Cleaning and pre-processing
 
-<span style="color:#000000">The collected data need to be cleaned and pre-processed. In the data cleaning process we perform tasks such as removal of unnecessary links, symbols, extra white spaces and foreign texts (text written in a language different from the intended one). Sentence tokenization, splitting of the text into sentences, is another task that we need to perform and we create a text in which one sentence is written per line. The other cleaning task we need to perform is de-duplication: keeping only one of the sentences that appear more than one times. </span>
+Clean and pre-process the collected text:
 
-<span style="color:transparent">It is also important that you decide on text casing. You may for example decide to keep the standard capitalization of the language or change everything to lower case. Whichever is your decision, you need to be consistent throughout your text. </span>
+- remove unnecessary links, symbols, extra white space and foreign text (text written in a language other than the intended one);
+- split the text into sentences, one sentence per line;
+- remove duplicates, keeping only one copy of a sentence that appears more than once.
 
-<span style="color:transparent">Another decision you may make during preprocessing is on the length of the sentences you would like to include in the transcript. You may for example, decide to exclude short sentences (for example sentences containing less that 3 words) and long sentences (containing greater than 20 words). The decision regarding the number of words in short and long sentences depends on the nature of the languages. It is also possible to record whatever sentence selected for recording and deal with the length after recording. For example, you may decide to segment long recordings and exclude extremely short recordings, usually with length of audio less than 30s. But, this adds the cost of data preparation. My personal advise is to decide on the length of sentences before recording scripts are selected.</span>
+Decide on text casing. You may keep the standard capitalisation of the language or lowercase everything; whichever you choose, apply it consistently across the whole text.
 
-<span style="color:transparent">Here we may also perform language specific pre-processing tasks. For example, in Amharic there are different characters that are pronounced same way. Bringing the different characters into one canonical form is important to avoid mapping a sound to different characters. Think of the special features of the language of your interest that may require special treatment.</span>
+Decide also on sentence length. You may, for example, exclude short sentences (fewer than 3 words) and long ones (more than 20 words); the right limits depend on the language. You can instead record whatever sentences are selected and deal with length afterwards, for example by segmenting long recordings and dropping very short ones, but that adds to the cost of data preparation. It is better to fix the sentence length before the recording script is selected.
 
-#### <span style="color:#000000">Text Normalization</span>
+This is also the place for language-specific pre-processing. In Amharic, for example, several characters are pronounced the same way; mapping them to one canonical form avoids mapping one sound to different characters. Think about which features of your language need special treatment.
 
-<span style="color:#000000">One we have clean and preprocessed text, the next important task is text normalization. Text normalization (TN) involves the conversion of non-standard and ambiguous written words (NSWs) into standard words that are similar with the spoken form (Islam, et al., 2024). The task of text normalization includes expanding abbreviations (e.g. AU as African Union), writing numbers in their verbal forms (e.g. 4 as four, $50 as fifty dollars instead of dollars five zero), formatting dates (e.g. 01/01/2027 as January first twenty twenty seven instead of zero one zero one two zero two seven), and resolving homographs (e.g. determine the pronunciation of live, which is pronounced differently as a verb and an adjective). In general, text normalization disambiguate the text and resolves inconsistencies in the written form of the text. </span>
+### Text normalisation
 
-<span style="color:transparent">
-</span>
+Once the text is clean, normalise it. Text normalisation (TN) converts non-standard and ambiguous written words (NSWs) into standard words that match the spoken form (Islam et al., 2024). It includes:
 
-<span style="color:transparent">The steps that we usually follow in text normalization are: Tokenization, classification and expansion. In the tokenization step, we identify the potential non-standard words. Then we classify/label the non-standard words into different classes such as abbreviations, acronyms, numbers (cardinal, ordinal, date, time, pin code, telephone number, etc), etc. Once their category is known, the third step is expansion or converting them into standard words.</span>
+- expanding abbreviations (AU as "African Union");
+- writing numbers as words (4 as "four", $50 as "fifty dollars", not "dollars five zero");
+- writing dates as they are read (01/01/2027 as "January first twenty twenty-seven", not "zero one zero one two zero two seven");
+- resolving homographs (the pronunciation of *live* differs between the verb and the adjective).
 
-<span style="color:transparent">
-</span>
+In general, text normalisation removes ambiguity and inconsistency from the written form. It usually takes three steps: **tokenisation** identifies the potential non-standard words; **classification** labels them as abbreviations, acronyms, numbers (cardinal, ordinal, date, time, PIN code, telephone number and so on); and **expansion** converts each into standard words according to its class.
 
-<span style="color:transparent">Text normalization can be performed using rule-based, neural network based or hybrid approaches. The rule-based approaches rely on regular linguistic rules of the language modeled using either regular expression or finite state machines. In neural network based approach, the task of text normalization is considered as a translation task. The third approach, hybrid, uses neural networks constrained with linguistic rules (Zhang, 2023). Recently, LLMs are also used in text normalization (Wong, et al, 2025).</span>
+Text normalisation can be rule-based, neural or hybrid. Rule-based approaches model the regular linguistic rules of the language with regular expressions or finite-state machines. Neural approaches treat normalisation as a translation task. Hybrid approaches use neural networks constrained by linguistic rules (Zhang, 2023). Large language models are now also used for text normalisation (Wong et al., 2025).
 
-<span style="color:transparent">Tools for Text Normalization</span>
+Tools for text normalisation include:
 
-<span style="color:#000000">Some tools that can be used in text normalization includes:</span>
+- **NeMo text processing** from NVIDIA, which does both text normalisation and inverse text normalisation. It is strongest for English but has been adapted to other languages (Zhang et al., 2021; Bakhturina et al., 2022).
+- **Sparrowhawk**, an open-source implementation of Google's Kestrel text normalisation system for TTS (Ebden, 2015).
+- The text-processing layer of **Coqui TTS**.
 
-- <span style="color:#000000">Nemo text processing from Nvidia which does both text normalization and inverse text normalization. It is robust for English but also adapted for other languages as well (</span><span style="color:#000000">Zhang et al., 2021; </span><span style="color:#000000">Bakhturina et al., 2022)</span>
-- <span style="color:#000000">Sparrowhawk is an open-source implementation of Google’s Kestrel text-to-speech text normalization system (</span><span style="color:#000000">Ebden, 2015</span><span style="color:#000000">).</span>
-- <span style="color:#000000">The Text processing layer of Conqui TTS-Conqui</span>
+TTS models learn to pronounce whatever is written; garbage in, garbage out is literal here. Text normalisation is the step where an incoming prompt is rewritten so that what the model sees is exactly what should be spoken.
 
-In general, TTS models learn to pronounce whatever is written; garbage in, garbage out is literal here. Text normalisation is the step where an incoming prompt is rewritten so that what the model sees is exactly what should be spoken.
+- **Numbers, dates, and times** are written as they are read: "8" becomes "eight" in the metadata's normalised column. Different languages read numbers differently; get a native speaker to verify the normaliser's output before recording.
+- **Abbreviations and symbols** (`Dr.`, `Mrs.`, `USD`, `%`): expand every one. A model that has never seen "percent" spelled out will not know what to say when it sees `%`.
+- **Homographs**: words that are spelled the same but pronounced differently (English `read` past vs. present is the canonical example; African languages have their own). Mark the intended pronunciation in the normalised column, often via a phonemic transcription or a language-specific convention.
+- **Tone marks**: for tone languages, verify that every prompt in the corpus has correct tone marking before recording. A prompt with dropped diacritics teaches the model a wrong pronunciation that later inference will reproduce.
+- **Script switching**: Hausa Ajami vs. Latin, Amharic Ge'ez vs. Latin transliteration, Mandinka Latin vs. N'Ko. Fix the script for the corpus before recording starts; do not mix scripts within a single voice. See the [non-Latin scripts in real UIs](../deployment/non-latin-scripts.md) chapter for the deployment implications.
+- **Loanwords and code-mixed content**: real user text mixes English, French, or Arabic terms with the local language. A monolingual TTS corpus produces a model that stumbles on real user input; include a proportion of realistic code-mixed prompts, and mark the switch points explicitly in normalisation.
 
-# - Numbers, dates, and times are written as they are read: "8" becomes "eight" in the metadata's normalised column. Different languages read numbers differently; get a native speaker to verify the normaliser's output before recording.
+### Sentence selection
 
-- Abbreviations and symbols (`Dr.`, `Mrs.`, `USD`, `%`): expand every one. A model that has never seen "percent" spelled out will not know what to say when it sees `%`.
-- Homographs: words that are spelled the same but pronounced differently (English `read` past vs. present is the canonical example; African languages have their own). Mark the intended pronunciation in the normalised column, often via a phonemic transcription or a language-specific convention.
-- Tone marks: for tone languages, verify that every prompt in the corpus has correct tone marking before recording. A prompt with dropped diacritics teaches the model a wrong pronunciation that later inference will reproduce.
-- Script switching: Hausa Ajami vs. Latin, Amharic Ge'ez vs. Latin transliteration, Mandinka Latin vs. N'Ko. Fix the script for the corpus before recording starts; do not mix scripts within a single voice. See the [non-Latin scripts in real UIs](https://afriplaybook.waraka.org/deployment/non-latin-scripts.md) chapter for the deployment implications.
-- Loanwords and code-mixed content: real user text mixes English, French, or Arabic terms with the local language. A monolingual TTS corpus produces a model that stumbles on real user input; include a proportion of realistic code-mixed prompts, and mark the switch points explicitly in normalisation.
+The sentences, or prompts, that speakers will read are selected according to the speech units they contain. Before running a selection algorithm, convert each sentence into the unit the TTS model will be trained on: phones, syllables or characters.
 
-## <span style="color:rgb(0, 0, 0)">Sentence selection</span>
+- **Syllables:** run a syllabification algorithm over the sentences.
+- **Characters:** as in most deep-learning approaches, split the sentences into characters.
+- **Phones:** convert the sentences into phones so their phones can be counted. Use a pronunciation dictionary where one exists. A pronunciation dictionary lists words with their pronunciation (phonetic spelling), as in Table 1.
 
-<span style="color:rgb(0, 0, 0)">The sentences or scripts that are going to be recorded are selected based on the units they contain. So before we use sentence selection algorithms to select sentences, we need to convert each sentence to the unit we would like to use during TTS training. The units can be phone, syllables, characters, etc. </span>
+*Table 1. Example entries from the CMU Pronouncing Dictionary.*
 
-<span style="color:rgb(0, 0, 0)">If we use syllables as units we use syllabification algorithm and convert the sentences into syllables. If we use characters as units (as used in most deep learning based approaches), the sentences need to be converted into characters. If we use phones as unit, we need to convert the sentences into phones as we need to count the number of phones the sentences contain. For this purpose, we use pronunciation dictionary, if exits. Pronunciation dictionary is a resources that provides list of words along with their pronunciation (phonetic spelling) as shown in Table 1.</span>
+| Word | Pronunciation |
+|---|---|
+| knee | N IY |
+| ping | P IH NG |
+| oat | OW T |
+| read | R IY D |
+| yield | Y IY L D |
+| seizure | S IY ZH ER |
 
-<span style="color:rgb(0, 0, 0)">Table 1. Example of Pronunciation (Taken from the CMU Pronouncing Dictionary)</span>
+A pronunciation dictionary may not contain every word in the text corpus. For the missing words, and for languages with no pronunciation dictionary, use grapheme-to-phoneme (G2P) conversion algorithms or models.
 
-<span style="color:rgb(0, 0, 0)">Words</span>
+### Sentence selection algorithms
 
-<span style="color:rgb(0, 0, 0)">Pronunciation</span>
+Several algorithms select the sentences (prompts) that speakers read for TTS or ASR data. The quality of sentence selection affects the quality of the resulting TTS system (Taubert et al., 2022). The algorithms can be random, greedy or modified greedy.
 
-<span style="color:rgb(0, 0, 0)">knee</span><span style="color:rgb(0, 0, 0)">	</span><span style="color:rgb(0, 0, 0)">	</span>
+**Random selection** draws prompts at random from a large collection of sentences. It is not optimal: the selected sentences may not cover all the units of the language, and a TTS system trained on them may produce speech that is hard to understand.
 
-<span style="color:rgb(0, 0, 0)">N IY</span>
+**Greedy and modified greedy selection** are based instead on coverage of speech units. Greedy selection is iterative: it picks, from a large set of sentences, the smallest number of sentences that cover the largest number of speech units (phones, triphones, syllables and so on). It works as follows (Bozkurt et al., 2003):
 
-<span style="color:rgb(0, 0, 0)">ping</span>
-
-<span style="color:rgb(0, 0, 0)">P IH NG</span>
-
-<span style="color:rgb(0, 0, 0)">oat</span>
-
-<span style="color:rgb(0, 0, 0)">OW T</span>
-
-<span style="color:rgb(0, 0, 0)">read</span>
-
-<span style="color:rgb(0, 0, 0)">R IY D</span>
-
-<span style="color:rgb(0, 0, 0)">yield</span>
-
-<span style="color:rgb(0, 0, 0)">Y IY L D</span>
-
-<span style="color:rgb(0, 0, 0)">seizure</span>
-
-<span style="color:rgb(0, 0, 0)">S IY ZH ER</span>
-
-<span style="color:rgb(0, 0, 0)">But the pronunciation dictionary may not all words in our text corpus. In this case, we may use grapheme-to-phoneme (G2P) conversion algorithms or models. G2P can also be used for languages that do not have pronunciation dictionary.</span>
-
-<span style="color:rgb(0, 0, 0)">Sentence selection algorithms</span>
-
-<span style="color:rgb(0, 0, 0)">There are different text selection algorithms used to select sentences, also called prompts, that are going to be read by speakers in TTS or ASR data preparation. Researchers show that the quality of sentence selection algorithms affect the performance of TTS systems (</span><span style="color:rgb(0, 0, 0)">Taubert et al., 2022</span><span style="color:rgb(0, 0, 0)">). The sentence selection algorithms can be random, greedy and modified greedy.</span>
-
-<span style="color:rgb(0, 0, 0)">Random sentence selection algorithm: In this algorithms the sentences that are prompted to a speaker can be selected randomly from a large collection of sentences. This approach is not optimal since the selected sentences may not cover all the units of the language and consequently the TTS system developed using a corpus prepared from the randomly selected sentences may not have a good quality, that means might not produce intelligible speech.</span>
-
-<span style="color:rgb(0, 0, 0)">Unlike random selection, both greedy and modified greedy sentence selection methods are based on speech units coverage. The following is how the greedy sentence selection works.</span>
-
-<span style="color:rgb(0, 0, 0)"> </span>
-
-<span style="color:rgb(0, 0, 0)">Greedy sentence selection algorithm is an iterative technique that select sentences from a large set of sentences to cover the largest speech unit (phones, tri-phones, syllables, etc) with the smallest number of sentences. The greedy sentence selection algorithm works as follows (</span><span style="color:rgb(0, 0, 0)">Bozkurt, 2003)</span><span style="color:rgb(0, 0, 0)">:</span>
-
-- <span style="color:transparent">Step 1: assign costs to sentences according to the number of covered and not covered speech units in the sentence. </span>
-- <span style="color:transparent">Step 2: select the most useful sentence (the one that covers most speech units)</span>
-- <span style="color:transparent">Step 3: remove the selected sentence from the text</span>
-- <span style="color:transparent">Step 4: update target speech unit cover space and sentence costs in text</span>
-- <span style="color:transparent">Step 5: Go to step 2, and Iterate these steps until the subset is constructed. </span>
+1. Assign a cost to each sentence according to the number of covered and not-yet-covered speech units it contains.
+2. Select the most useful sentence (the one that covers the most speech units).
+3. Remove the selected sentence from the text.
+4. Update the target speech-unit coverage and the sentence costs.
+5. Go back to step 2, and repeat until the subset is complete.
 
 ## Choosing the voice
 
@@ -196,6 +181,23 @@ Practical criteria for a first-voice speaker:
 - **Availability for a long project**: retaining the same speaker for the full corpus is cheaper than switching mid-way and re-recording.
 
 If the community's preference is to build a multi-voice corpus (multiple speakers rather than one), the same criteria apply per speaker, plus a design decision about whether the released model produces per-speaker voices or a single averaged voice. Multi-voice TTS is a more research-grade path and needs a proportional data budget.
+
+## Speaking style and expressive data
+
+A voice trained only on read news sounds like a newsreader, whatever it says. Decide which speaking styles the deployment needs before writing prompts: reading information aloud, answering a question in a conversation, telling a story, giving a warning. Record each style as its own set of prompts, and tag every clip with it.
+
+Keep the tags in the metadata, next to the text:
+
+```text
+# metadata.csv:  clip_id | original text | normalized (spoken) text | speech_type | style | emotion
+yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|read|conversational|neutral
+```
+
+- **`speech_type`** uses the same controlled list as the [ASR manifest](../asr/index.md#tag-every-clip-with-its-speech-type). Most TTS prompts are `read`, but a few prompted, unscripted answers help a conversational voice.
+- **`style`** comes from the project's own short list (for example `neutral`, `conversational`, `storytelling`, `announcement`). Fix the list in writing before recording.
+- **`emotion`** applies only to prompts that ask for one. It is acted, so reuse the taxonomy and the acted/natural distinction from [Speech Emotion Recognition](../speech-emotion-recognition/index.md), and say in the dataset card that it is acted.
+
+Keep every style in both the training and the test set, and run the listening test per style. A voice can score well on neutral reading and badly on conversation, and an average hides it.
 
 ## Recording pipeline
 
@@ -240,7 +242,7 @@ A TTS corpus needs cleaner audio than an ASR corpus. Ask for a quiet background,
 
 ## Evaluation
 
-TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean<em>opinion</em>score): listeners rate samples for naturalness, usually on a 1 to 5 scale. Intelligibility tests then check whether listeners can actually understand the output.
+TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean_opinion_score): listeners rate samples for naturalness, usually on a 1 to 5 scale. Intelligibility tests then check whether listeners can actually understand the output.
 
 Objective measures such as Mel-Cepstral Distortion exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md).
 
@@ -254,6 +256,8 @@ Because MOS is collected from listeners, the listening test is an annotation tas
 | Annotator gives | A naturalness rating ("How natural does this voice sound?") and the sentence they heard, typed exactly as understood |
 | Choice | Rating: exactly one value on a 1 to 5 scale, required. Typed sentence: free text, required |
 | Notes | Give each clip to several listeners so that the mean opinion score averages real opinions |
+
+**Choose listeners who match the users.** A voice for people who cannot read a screen should be judged by them too, not only by linguists. Include listeners who read little or not at all, older listeners, and people with visual impairments who use screen readers, where these are the intended users. Record each listener's group with consent, and report MOS and the typed-back error rate per group.
 
 Check listener agreement with the [Data Quality](../4_data-quality/index.md) script. The naturalness rating is ordinal (ordered), so Krippendorff's alpha with ordinal weighting is the right agreement measure.
 
@@ -277,6 +281,8 @@ Pretrained weights carry their own licences. The MMS-TTS checkpoints are release
 
 For deployment on constrained hardware (phones, low-power edge servers), quantisation matters as much as it does for other modalities. The [edge devices](../deployment/edge-devices.md) chapter covers the phone-tier map, runtime choices, and the model-size budgets you have to design against. Voice-note replies over WhatsApp, an increasingly common African deployment surface, are covered in the [SMS, USSD, and WhatsApp](../deployment/sms-ussd-whatsapp.md) chapter.
 
+**Watermark what you release.** If you release a voice, or a service that produces synthetic speech, add an inaudible watermark to its output, so that audio from your model can later be shown to be synthetic. AudioSeal is an open example: it hides a signal that listeners cannot hear and a detector can find, and it can locate the synthetic part inside a longer recording ([San Roman et al., 2024](../references.md#audioseal-2024)). A watermark only marks audio made by a model that applies it. It cannot detect clones made with other tools, and people who download open model weights can run them without it. It adds to the consent and licence limits above, and does not replace them.
+
 ## What breaks: common failure modes
 
 - **Tone-flattened voice.** The model reads the segmental phonemes correctly but drops the tone contrasts. Cause: training data has inconsistent tone marking. Fix: audit tone marks before recording, not after.
@@ -284,4 +290,7 @@ For deployment on constrained hardware (phones, low-power edge servers), quantis
 - **Robotic prosody on real user input.** The voice sounds natural on prompts similar to the training script but stilted on real user text. Cause: training script did not reflect real user register (news read-aloud vs. conversational). Fix: include a proportion of naturalistic prompts in the training set.
 - **Fine on training language, breaks on code-mixed input.** Cause: monolingual corpus. Fix: include realistic code-mixed prompts in training, with switch points marked in normalisation.
 - **Right voice, wrong pronunciation.** The model reads words differently from how a native speaker would, especially for named entities. Cause: no pronunciation lexicon; the model has to guess. Fix: build a lexicon of high-frequency proper nouns and enforce their pronunciation via the normalisation step.
+- **Newsreader voice in a conversation.** The voice was recorded only as read news, and users hear it as stiff in a chat or voice assistant. Cause: one speaking style in the corpus. Fix: record and tag the styles the deployment needs, and test each.
+- **Experts like it, users do not.** MOS from linguists is high, but the intended users find the voice hard to follow. Cause: the listening panel did not include them. Fix: recruit listeners from the user groups and report results per group.
+- **A cloned voice nobody can trace.** Audio in the speaker's voice circulates, and there is no way to show it came from the released model. Cause: output was not watermarked. Fix: watermark model output before release, and keep the consent and licence limits in place.
 - **Post-quantisation collapse.** The model sounds fine at full precision but degrades sharply after quantisation for on-device deployment. Cause: quantisation was an afterthought rather than a design constraint. Fix: measure at the deployment precision from the start; see the [compute-poor training](../compute-poor/index.md) chapter's discussion of quantisation as a deployment lever.
