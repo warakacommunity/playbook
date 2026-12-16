@@ -3,7 +3,7 @@ sidebar_position: 99
 sidebar_label: References
 ready: true
 last_update:
-  date: 2026-12-15
+  date: 2026-12-16
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -380,6 +380,10 @@ Caswell, I., Breiner, T., van Esch, D., & Bapna, A. *Language ID in the Wild: Un
 ### Chen, M., et al. (2023) {#blaser-2023}
 
 *BLASER: A Text-Free Speech-to-Speech Translation Evaluation Metric.* Proceedings of ACL 2023. A metric that scores speech-to-speech translation directly from audio embeddings, without an ASR step. [aclanthology.org/2023.acl-long.504](https://aclanthology.org/2023.acl-long.504)
+
+### Chen, X., et al. (2015) {#chen-2015-coco-captions}
+
+Chen, X., Fang, H., Lin, T.-Y., Vedantam, R., Gupta, S., Dollár, P., & Zitnick, C. L. *Microsoft COCO Captions: Data Collection and Evaluation Server.* arXiv:1504.00325. Describes the collection of five human captions per image for the COCO training and validation sets, including the instructions given to workers (describe all important parts of the scene, do not start with "There is", do not give people proper names, write at least 8 words), and the caption evaluation server. [arxiv.org/abs/1504.00325](https://arxiv.org/abs/1504.00325)
 
 ### Chen, Z., et al. (2024) {#chen-2024-internvl25}
 
@@ -944,6 +948,10 @@ Jin, S., Xu, L., Xu, J., Wang, C., Liu, W., Qian, C., Ouyang, W., & Luo, P. *Who
 
 Kargaran, A. H., Imani, A., Yvon, F., & Schütze, H. *GlotLID: Language Identification for Low-Resource Languages.* Findings of EMNLP 2023, pp. 6155–6218. An open language identifier covering 1,665 languages. [aclanthology.org/2023.findings-emnlp.410](https://aclanthology.org/2023.findings-emnlp.410/)
 
+### Kasai, J., et al. (2022) {#kasai-2022-thumb}
+
+Kasai, J., Sakaguchi, K., Dunagan, L., Morrison, J., Le Bras, R., Choi, Y., & Smith, N. A. *Transparent Human Evaluation for Image Captioning.* Proceedings of NAACL 2022, 3464–3478. Introduces THumB, a rubric-based human evaluation protocol for captions with precision and recall as main dimensions and fluency, conciseness and inclusive language as further checks; human captions scored clearly higher than machine captions, especially on recall, while most automatic metrics ranked them the other way. [aclanthology.org/2022.naacl-main.254](https://aclanthology.org/2022.naacl-main.254)
+
 ### Kazemzadeh, S., et al. (2014) {#kazemzadeh-2014}
 
 Kazemzadeh, S., Ordonez, V., Matten, M., & Berg, T. *ReferItGame: Referring to Objects in Photographs of Natural Scenes.* Proceedings of EMNLP 2014, pp. 787–798. [doi.org/10.3115/v1/D14-1086](https://doi.org/10.3115/v1/D14-1086)
@@ -1495,6 +1503,10 @@ Olaleye, K., Oneata, D., & Kamper, H. *YFACC: A Yorùbá Speech-Image Dataset fo
 arXiv:2310.00274. 200 hours of accented English from 120 accents across 13 African countries.
 [arxiv.org/abs/2310.00274](https://arxiv.org/abs/2310.00274)
 
+### Onoe, Y., et al. (2024) {#onoe-2024-docci}
+
+Onoe, Y., Rane, S., Berger, Z., Bitton, Y., Cho, J., Garg, R., Ku, A., Parekh, Z., Pont-Tuset, J., Tanzer, G., Wang, S., & Baldridge, J. *DOCCI: Descriptions of Connected and Contrasting Images.* ECCV 2024; arXiv:2404.19753. About 15,000 images taken by a single researcher, with human-written English descriptions averaging about 136 words that are detailed enough to tell related images apart; a model fine-tuned on DOCCI matched or beat larger open models on image-to-text generation. [arxiv.org/abs/2404.19753](https://arxiv.org/abs/2404.19753)
+
 ### Open Images (n.d.) {#openimages-v7}
 
 *Open Images V7: download and data formats.* Google. Describes the box annotation files and their attributes (IsOccluded, IsTruncated, IsGroupOf, IsDepiction, IsInside), each stored as 1 (present), 0 (absent) or -1 (unknown). [storage.googleapis.com/openimages/web/download_v7.html](https://storage.googleapis.com/openimages/web/download_v7.html)
@@ -1694,6 +1706,10 @@ Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, 
 ### Rocher, L., Hendrickx, J. M., & de Montjoye, Y.-A. (2019) {#rocher-2019}
 
 *Estimating the success of re-identifications in incomplete datasets using generative models.* Nature Communications, 10, 3069. Estimates that 99.98% of Americans would be correctly re-identified in any dataset using 15 demographic attributes. [doi.org/10.1038/s41467-019-10933-3](https://doi.org/10.1038/s41467-019-10933-3)
+
+### Rohrbach, A., et al. (2018) {#rohrbach-2018-chair}
+
+Rohrbach, A., Hendricks, L. A., Burns, K., Darrell, T., & Saenko, K. *Object Hallucination in Image Captioning.* Proceedings of EMNLP 2018, 4035–4045. Proposes the CHAIR metrics, the share of mentioned objects (CHAIRi) and of captions (CHAIRs) that name objects absent from the image, computed over the 80 COCO object classes with a synonym list; finds that models with the best standard sentence metrics do not always hallucinate less. [aclanthology.org/D18-1437](https://aclanthology.org/D18-1437)
 
 ### Romero, D., et al. (2024) {#romero-2024-cvqa}
 
