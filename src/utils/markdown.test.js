@@ -7,6 +7,8 @@ import {
   inlineMd,
   mdToHtml,
   htmlToMd,
+  htmlToMdBody,
+  joinPage,
 } from './markdown.js';
 
 /* ── splitFrontmatter ──────────────────────────────────────────────────── */
@@ -15,8 +17,11 @@ describe('splitFrontmatter', () => {
   it('splits frontmatter from content', () => {
     const md = '---\ntitle: Hello\n---\n\nBody text.';
     const { frontmatter, content } = splitFrontmatter(md);
-    expect(frontmatter).toBe('---\ntitle: Hello\n---\n');
-    expect(content).toBe('\nBody text.');
+    // the blank line after the closing --- stays with the front matter, so the
+    // caller's `frontmatter + body + '\n'` rebuilds the file exactly
+    expect(frontmatter).toBe('---\ntitle: Hello\n---\n\n');
+    expect(content).toBe('Body text.');
+    expect(frontmatter + content).toBe(md);
   });
 
   it('returns empty frontmatter when none present', () => {
@@ -118,44 +123,51 @@ describe('inlineMd', () => {
   });
 
   it('converts bold-italic', () => {
-    expect(inlineMd('***both***')).toBe('<strong><em>both</em></strong>');
+    // CommonMark nesting: <em><strong>
+    expect(inlineMd('***both***')).toBe('<em><strong>both</strong></em>');
   });
 });
 
 /* ── mdToHtml ──────────────────────────────────────────────────────────── */
 
+// mdToHtml now annotates every top-level block with its source (data-md, data-gap, ...);
+// these tests check the visible markup, so strip the data-* attributes.
+const bare = html => html.replace(/ data-[a-z-]+="[^"]*"/g, '');
+
 describe('mdToHtml', () => {
   it('converts headings', () => {
-    expect(mdToHtml('## Section')).toBe('<h2>Section</h2>');
+    expect(bare(mdToHtml('## Section'))).toBe('<h2>Section</h2>');
   });
 
   it('converts a paragraph', () => {
-    expect(mdToHtml('Hello world')).toBe('<p>Hello world</p>');
+    expect(bare(mdToHtml('Hello world'))).toBe('<p>Hello world</p>');
   });
 
   it('converts an unordered list', () => {
     const html = mdToHtml('- alpha\n- beta');
-    expect(html).toBe('<ul><li>alpha</li><li>beta</li></ul>');
+    expect(bare(html)).toBe('<ul><li>alpha</li><li>beta</li></ul>');
   });
 
   it('converts an ordered list', () => {
     const html = mdToHtml('1. first\n2. second');
-    expect(html).toBe('<ol><li>first</li><li>second</li></ol>');
+    expect(bare(html)).toBe('<ol><li>first</li><li>second</li></ol>');
   });
 
   it('converts a fenced code block', () => {
     const html = mdToHtml('```\nconst x = 1;\n```');
-    expect(html).toBe('<pre><code>const x = 1;</code></pre>');
+    // code blocks are protected cards: shown read-only, written back verbatim
+    expect(html).toContain('class="md-card" data-kind="code"');
+    expect(html).toContain('<pre><code>const x = 1;</code></pre>');
   });
 
   it('converts a blockquote', () => {
     const html = mdToHtml('> A quote');
-    expect(html).toBe('<blockquote><p>A quote</p></blockquote>');
+    expect(bare(html)).toBe('<blockquote><p>A quote</p></blockquote>');
   });
 
   it('skips blank lines', () => {
     const html = mdToHtml('Para one\n\nPara two');
-    expect(html).toBe('<p>Para one</p>\n<p>Para two</p>');
+    expect(bare(html)).toBe('<p>Para one</p>\n<p>Para two</p>');
   });
 });
 
@@ -186,5 +198,29 @@ describe('htmlToMd', () => {
   it('converts an ordered list', () => {
     const md = htmlToMd('<ol><li>first</li><li>second</li></ol>');
     expect(md).toBe('1. first\n2. second');
+  });
+});
+
+describe('byte-order mark (regression)', () => {
+  it.each([
+    '﻿---\ntitle: x\n---\n\n# H\n\nText\n',
+    '﻿# H\n\nText\n',
+  ])('an unedited page with a BOM is written back byte for byte', (page) => {
+    const { frontmatter, content } = splitFrontmatter(page);
+    expect(frontmatter.startsWith('﻿')).toBe(true);
+    expect(joinPage(frontmatter, htmlToMdBody(mdToHtml(content)))).toBe(page);
+  });
+});
+
+describe('uploadText (regression: Windows files uploaded as new pages)', () => {
+  it('turns CRLF / CR into LF and drops a BOM', async () => {
+    const { uploadText } = await import('./markdown.js');
+    expect(uploadText('﻿# H\r\n\r\nOne\r\ntwo\r\rEnd\r\n')).toBe('# H\n\nOne\ntwo\n\nEnd\n');
+  });
+  it('a CRLF upload renders its heading text (not an empty heading)', async () => {
+    const { uploadText } = await import('./markdown.js');
+    const d = document.createElement('div');
+    d.innerHTML = mdToHtml(uploadText('# Title\r\n\r\nText\r\n'));
+    expect(d.querySelector('h1').textContent).toBe('Title');
   });
 });

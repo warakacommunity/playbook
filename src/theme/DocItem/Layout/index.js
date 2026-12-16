@@ -4,6 +4,7 @@ import { useDoc } from "@docusaurus/plugin-content-docs/client";
 import Comments from "@site/src/components/Comments";
 import Admonition from "@theme/Admonition";
 import Translate from "@docusaurus/Translate";
+import { openContributeEditor } from "@site/src/components/ContributeHost";
 
 // Shown on chapters produced by scripts/translate-docs.mjs until a reviewer
 // sets translation_status: reviewed in the file's frontmatter.
@@ -82,6 +83,17 @@ export default function LayoutWrapper(props) {
   return (
     <>
       {frontMatter?.translation_status === "machine" && <MachineTranslationNote />}
+      {/* Phones and tablets: Docusaurus hides the right-hand TOC rail (and its
+          Contribute button) below 997px, so offer the same action here. */}
+      <div className="contribute-mobile no-print">
+        <button
+          type="button"
+          className="button button--primary button--sm"
+          onClick={openContributeEditor}
+        >
+          Contribute
+        </button>
+      </div>
       <Layout {...props} />
       <Comments />
     </>

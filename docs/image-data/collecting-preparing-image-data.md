@@ -7,6 +7,7 @@ last_update:
   date: 2026-12-09
   author: Melat Desta Ilmeya
 ---
+
 # Collecting & Preparing Image Data
 
 This page walks through the data stages of an image-annotation project end to end: choosing **where** the images come from, **how** to select and sample them, how to **clean and standardise** them before annotation, and how to keep **quality** under control throughout. It applies to all three example tasks: [classification](./classification.md), [object detection](./object-detection.md) and [segmentation](./segmentation.md).

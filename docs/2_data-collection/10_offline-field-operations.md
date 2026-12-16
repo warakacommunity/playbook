@@ -6,6 +6,7 @@ last_update:
   date: 2026-11-26
   author: Seid Muhie Yimam
 ---
+
 # Offline Field Operations
 
 Learn how to run data collection and annotation when contributors work away from a reliable connection: what to settle before fieldwork, how work moves from a device to the server, and what to test before you scale.

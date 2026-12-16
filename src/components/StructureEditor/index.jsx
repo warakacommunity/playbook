@@ -7,20 +7,37 @@ import {
   computeDocsTree,
   createStructurePR,
   fetchRawFile,
+  fetchFileWithSha,
   verifyGitHubToken,
   rawUrl,
+  describeGitHubError,
 } from '@site/src/utils/github';
 import mammoth from 'mammoth';
-import { splitFrontmatter, slugify, setFrontmatterField, mdToHtml, htmlToMd, extractDataUriImages, IMAGE_DIR } from '@site/src/utils/markdown';
+import { splitFrontmatter, uploadText, slugify, setFrontmatterField, mdToHtml, htmlToMd, htmlToMdBody, joinPage, extractDataUriImages, IMAGE_DIR } from '@site/src/utils/markdown';
 import { WysiwygEditor } from '@site/src/components/WysiwygEditor';
 import { AuthPanel } from './AuthPanel';
 import { InlineForm, TreeRow } from './TreeRow';
+import ReviewPanel from './ReviewPanel';
+import SourceEditor from './SourceEditor';
+import { useReview } from './useReview';
+import { commitChanges, buildPrBody, reapplyOnLatest, isMarkdown, referenceIdsFrom } from './review';
 import { useLocalStorage } from '@site/src/hooks/useLocalStorage';
+import { trapTab } from '@site/src/utils/focusTrap';
 import styles from './index.module.css';
 
 const AUTH_KEY = 'masakhane_pb_auth';
 const CHANGES_KEY = 'masakhane_pb_changes';
 const PENDING_CHAPTERS_KEY = 'masakhane_pb_pending_chapters';
+// Contributor text kept after "Start again from the latest version", so it can still be copied.
+const RESCUED_KEY = 'masakhane_pb_rescued';
+
+/*
+ * Pending change entries (localStorage CHANGES_KEY), keyed by repo path:
+ *   { op: 'upsert', content, base?, baseSha?, isNew?, baseHash?, encoding? } | { op: 'delete', baseSha? }
+ * base/baseSha = the exact text and blob sha on main when the page was opened (for the review diff and
+ * the three-way merge with newer upstream edits). isNew = created in the editor (must not exist yet).
+ * baseHash = fingerprint written by older editor versions; entries without base still load.
+ */
 
 // All languages supported by the translation proxy
 // European/Arabic/Swahili → Helsinki-NLP via HF; African languages → MyMemory
@@ -206,13 +223,6 @@ function structureToTree(nodes) {
   );
 }
 
-/** Small content fingerprint, used to notice when a page changed under a pending edit. */
-function fingerprint(text) {
-  let h = 5381;
-  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
-  return `${text.length}-${h.toString(36)}`;
-}
-
 export function StructureEditorContent({ onClose: closeDialog }) {
   const { siteConfig } = useDocusaurusContext();
   const oauthClientId = siteConfig.customFields?.GITHUB_OAUTH_CLIENT_ID || '';
@@ -245,7 +255,7 @@ export function StructureEditorContent({ onClose: closeDialog }) {
   const [pageCache, setPageCache] = useState({});
 
   // Changes: persisted in localStorage
-  const [changes, setChanges] = useLocalStorage(CHANGES_KEY, {});
+  const [changes, setChanges, changesNotStored] = useLocalStorage(CHANGES_KEY, {});
   // New chapters added under a section this session (folder + first page). Kept
   // separately so they can be rendered in the tree before the PR merges; a
   // chapter is dropped once its first page is no longer a pending change.
@@ -258,19 +268,37 @@ export function StructureEditorContent({ onClose: closeDialog }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(null);
   const [submitError, setSubmitError] = useState('');
-  const [confirmOpen, setConfirmOpen] = useState(false); // "create one PR?" dialog
-  const [outdated, setOutdated] = useState([]);          // pending files that changed on main meanwhile
+  const review = useReview();                             // "Review your changes" step
+  const [rescued, setRescued] = useLocalStorage(RESCUED_KEY, {});
+  const [jump, setJump] = useState(null);                 // { line, nonce } for the Markdown tab
 
   const [expanded, setExpanded] = useState(new Set());
   const [activeForm, setActiveForm] = useState(null);
   const [rightPanel, setRightPanel] = useState(null);
+  // Reference anchors for the citation dialog (suggestions + unknown-id warning). Loaded once,
+  // the first time a page is opened; the pending references.md wins if it is being edited.
+  const [refIdList, setRefIdList] = useState(null);
+  const refIdsLoading = useRef(false);
+  useEffect(() => {
+    if (!rightPanel || refIdList || refIdsLoading.current) return;
+    refIdsLoading.current = true;
+    const pending = changesRef.current?.['docs/references.md'];
+    const load = pending?.op === 'upsert'
+      ? Promise.resolve(pending.content)
+      : fetchRawFile('docs/references.md');
+    load
+      .then(md => setRefIdList(Array.from(referenceIdsFrom(md))))
+      .catch(() => { refIdsLoading.current = false; }); // suggestions are optional
+  }, [rightPanel, refIdList]);
 
   // Resizable dialog, panel splitter, and fullscreen
   const [modalSize, setModalSize] = useState({ width: 1120, height: 780 });
+  const modalRef = useRef(null);
   const [modalPos,  setModalPos]  = useState(null); // { x, y } | null = centered
   const [leftWidth, setLeftWidth] = useState(320);
   const [leftHidden, setLeftHidden] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
+  // Phones and small tablets start full-screen: a floating 1120×780 window does not fit.
+  const [fullscreen, setFullscreen] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
   const [translateSplitWidth, setTranslateSplitWidth] = useState(null); // null = 50/50 until first drag
   const originalLeftWidthRef = useRef(320);
 
@@ -278,11 +306,15 @@ export function StructureEditorContent({ onClose: closeDialog }) {
   // Used to preview pending (not-yet-committed) images in the editor.
   const assetUris = useRef({});
 
-  // Fingerprints of published files as first loaded, keyed by path.
-  const baseHashes = useRef({});
+  // Published files as first loaded this session: { [path]: { base: text, baseSha } }.
+  const baseInfo = useRef({});
+  // Always the latest committed `changes` (read right after flushSync).
+  const changesRef = useRef(changes);
+  changesRef.current = changes;
+  const authorName = auth?.name || auth?.username || '';
 
   // Translation tab
-  const [rightPanelTab, setRightPanelTab] = useState('edit'); // 'edit' | 'translate'
+  const [rightPanelTab, setRightPanelTab] = useState('edit'); // 'edit' (Visual) | 'source' (Markdown) | 'translate'
   const [translationLang, setTranslationLang] = useState('ha');
   const [translationHtml, setTranslationHtml] = useState('');
   const [translationDirty, setTranslationDirty] = useState(false);
@@ -590,7 +622,7 @@ export function StructureEditorContent({ onClose: closeDialog }) {
         });
         markdown = htmlToMd(result.value);
       } else {
-        const text = await file.text();
+        const text = uploadText(await file.text());
         if (ext === 'md' || ext === 'mdx') markdown = text;
         else if (ext === 'txt') markdown = text.split(/\n{2,}/).map(p => p.trim()).filter(Boolean).map(p => p.replace(/\n/g, ' ')).join('\n\n');
         else if (ext === 'html' || ext === 'htm') markdown = htmlToMd(text);
@@ -732,7 +764,7 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       if (!sectionNode) return;
       const path = `${sectionFolder(sectionNode)}/${pageSlug}.md`;
       const position = sectionNode.children.length + 1;
-      upsert(path, buildUploadContent(markdown, title, position));
+      upsert(path, buildUploadContent(markdown, title, position), { isNew: true });
       if (sectionNode.addFolder) {
         try { await appendSidebarEntry(sectionNode, `${sectionNode.addFolder}/${pageSlug}`); }
         catch (e) { setError(e.message); return; }
@@ -742,8 +774,8 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       const position = tree.filter(n => n.type === 'section')
         .reduce((m, n) => Math.max(m, isFinite(n.position) ? n.position : 0), 0) + 1;
       const { slug, label } = makeChapter(uploadSectionName.trim() || title, position);
-      upsert(`docs/${slug}/_category_.json`, starterCategory(label, position));
-      upsert(`docs/${slug}/${pageSlug}.md`, buildUploadContent(markdown, title, 1));
+      upsert(`docs/${slug}/_category_.json`, starterCategory(label, position), { isNew: true });
+      upsert(`docs/${slug}/${pageSlug}.md`, buildUploadContent(markdown, title, 1), { isNew: true });
       setExpanded(prev => new Set([...prev, `docs/${slug}`]));
 
     } else if (uploadPlacement === 'subsection') {
@@ -753,8 +785,8 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       const subSlug = slugify(label);
       const subPath = `${parentNode.path}/${subSlug}`;
       const subPos = parentNode.children.length + 1;
-      upsert(`${subPath}/_category_.json`, starterCategory(label, subPos));
-      upsert(`${subPath}/${pageSlug}.md`, buildUploadContent(markdown, title, 1));
+      upsert(`${subPath}/_category_.json`, starterCategory(label, subPos), { isNew: true });
+      upsert(`${subPath}/${pageSlug}.md`, buildUploadContent(markdown, title, 1), { isNew: true });
       setExpanded(prev => new Set([...prev, parentNode.path, subPath]));
     }
 
@@ -773,7 +805,7 @@ export function StructureEditorContent({ onClose: closeDialog }) {
         const item = uploadBatch[i];
         const slug = slugify(item.title);
         const path = `${sectionFolder(sectionNode)}/${slug}.md`;
-        upsert(path, buildUploadContent(item.markdown, item.title, sectionNode.children.length + 1 + i));
+        upsert(path, buildUploadContent(item.markdown, item.title, sectionNode.children.length + 1 + i), { isNew: true });
         if (sectionNode.addFolder) {
           try { await appendSidebarEntry(sectionNode, `${sectionNode.addFolder}/${slug}`); }
           catch (e) { setError(e.message); return; }
@@ -785,11 +817,11 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       const position = tree.filter(n => n.type === 'section')
         .reduce((m, n) => Math.max(m, isFinite(n.position) ? n.position : 0), 0) + 1;
       const { slug, label } = makeChapter(uploadSectionName.trim() || uploadBatch[0].title, position);
-      upsert(`docs/${slug}/_category_.json`, starterCategory(label, position));
+      upsert(`docs/${slug}/_category_.json`, starterCategory(label, position), { isNew: true });
 
       // Add all batch items as pages within this section, preserving order
       uploadBatch.forEach((item, i) => {
-        upsert(`docs/${slug}/${slugify(item.title)}.md`, buildUploadContent(item.markdown, item.title, i + 1));
+        upsert(`docs/${slug}/${slugify(item.title)}.md`, buildUploadContent(item.markdown, item.title, i + 1), { isNew: true });
       });
       setExpanded(prev => new Set([...prev, `docs/${slug}`]));
 
@@ -800,9 +832,9 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       const subSlug = slugify(label);
       const subPath = `${parentNode.path}/${subSlug}`;
       const subPos = parentNode.children.length + 1;
-      upsert(`${subPath}/_category_.json`, starterCategory(label, subPos));
+      upsert(`${subPath}/_category_.json`, starterCategory(label, subPos), { isNew: true });
       uploadBatch.forEach((item, i) => {
-        upsert(`${subPath}/${slugify(item.title)}.md`, buildUploadContent(item.markdown, item.title, i + 1));
+        upsert(`${subPath}/${slugify(item.title)}.md`, buildUploadContent(item.markdown, item.title, i + 1), { isNew: true });
       });
       setExpanded(prev => new Set([...prev, parentNode.path, subPath]));
     }
@@ -856,15 +888,27 @@ export function StructureEditorContent({ onClose: closeDialog }) {
 
   /* ── Change helpers ─────────────────────────────────────────────────── */
 
-  function upsert(path, content) {
+  /**
+   * Records a pending change. The original (base text + blob sha) is carried over from an
+   * earlier entry for the same path, or taken from the version loaded this session;
+   * `opts.isNew` marks a page created in the editor.
+   */
+  function upsert(path, content, opts = {}) {
     const withBase = (prev, change) => {
-      const baseHash = prev[path]?.baseHash || baseHashes.current[path];
-      return baseHash ? { ...change, baseHash } : change;
+      const p = prev[path];
+      if (p && p.op === 'upsert') {
+        const keep = {};
+        for (const k of ['base', 'baseSha', 'baseHash', 'isNew']) if (p[k] !== undefined) keep[k] = p[k];
+        return { ...change, ...keep };
+      }
+      if (opts.isNew) return { ...change, isNew: true };
+      const b = baseInfo.current[path];
+      return b ? { ...change, base: b.base, baseSha: b.baseSha ?? null } : change;
     };
     // For markdown pages, extract any embedded base64 images into real files
     // co-located in an `images/` folder next to the page, and reference them by
     // a relative `images/<name>` path instead of bloating the page with data-URIs.
-    if (typeof content === 'string' && path.endsWith('.md')) {
+    if (typeof content === 'string' && isMarkdown(path)) {
       const dir = path.replace(/\/[^/]+$/, '');
       // Editor previews show committed images via their raw URL; turn those back
       // into co-located `images/` references before saving.
@@ -904,7 +948,23 @@ export function StructureEditorContent({ onClose: closeDialog }) {
   }
 
   function del(path) {
-    setChanges(prev => ({ ...prev, [path]: { op: 'delete' } }));
+    setChanges(prev => {
+      const next = { ...prev };
+      if (prev[path]?.isNew) { delete next[path]; return next; } // never published: nothing to delete
+      const sha = prev[path]?.baseSha ?? baseInfo.current[path]?.baseSha;
+      next[path] = sha ? { op: 'delete', baseSha: sha } : { op: 'delete' };
+      return next;
+    });
+  }
+
+  /** Display-only image URLs back to the co-located `images/<file>` references. */
+  function unresolveAssets(md, mdPath) {
+    const dir = mdPath.replace(/\/[^/]+$/, '');
+    let out = String(md).split(rawUrl(`${dir}/${IMAGE_DIR}/`)).join(`${IMAGE_DIR}/`);
+    for (const [assetPath, uri] of Object.entries(assetUris.current)) {
+      if (assetPath.startsWith(`${dir}/${IMAGE_DIR}/`) && out.includes(uri)) out = out.split(uri).join(assetPath.slice(dir.length + 1));
+    }
+    return out;
   }
 
   function undoChange(path) {
@@ -919,13 +979,25 @@ export function StructureEditorContent({ onClose: closeDialog }) {
     setRightPanel(null);
   }
 
+  /**
+   * The text to edit: the pending version if there is one, else the version on main, read
+   * through the GitHub contents API (exact text + blob sha, not the CDN-cached raw file).
+   * The published original is remembered in baseInfo so the change can store it.
+   */
   async function getPageContent(path) {
-    if (changes[path]?.op === 'upsert') return changes[path].content;
-    if (pageCache[path]) return pageCache[path];
-    const content = await fetchRawFile(path);
-    baseHashes.current[path] = fingerprint(content);
-    setPageCache(prev => ({ ...prev, [path]: content }));
-    return content;
+    if (changesRef.current[path]?.op === 'upsert') return changesRef.current[path].content;
+    if (pageCache[path] != null) return pageCache[path];
+    let text;
+    let sha = null;
+    try {
+      ({ text, sha } = await fetchFileWithSha(path, auth?.token));
+    } catch (e) {
+      if (e.status === 404) throw e;
+      text = await fetchRawFile(path, { cache: 'no-store' }); // API unavailable (rate limit): no sha
+    }
+    baseInfo.current[path] = { base: text, baseSha: sha };
+    setPageCache(prev => ({ ...prev, [path]: text }));
+    return text;
   }
 
   function setNodeLoading(path, on) {
@@ -938,6 +1010,28 @@ export function StructureEditorContent({ onClose: closeDialog }) {
 
   /* ── Right panel ─────────────────────────────────────────────────────── */
 
+  /**
+   * Builds the right-panel state for a file. Markdown pages open in the visual editor (or the
+   * Markdown tab with `mode: 'source'`); other files (sidebars.js, JSON) only in the source tab.
+   */
+  function panelFor(path, md, { mode = 'visual', isNew = false } = {}) {
+    const sourceOnly = !isMarkdown(path);
+    const { frontmatter, content } = splitFrontmatter(md);
+    return {
+      path, frontmatter, isNew, sourceOnly,
+      htmlContent: sourceOnly ? '' : mdToHtml(resolveAssetsForDisplay(content, path)),
+      source: md,
+      mode: sourceOnly ? 'source' : mode,
+      version: Date.now(),
+      fetching: false, dirty: false,
+    };
+  }
+
+  function showPanel(panel) {
+    setRightPanel(panel);
+    setRightPanelTab(panel.mode === 'source' ? 'source' : 'edit');
+  }
+
   async function handleEditSection(node) {
     const indexPath = `${node.path}/index.md`;
     if (rightPanel?.path === indexPath && !rightPanel.fetching) return;
@@ -948,38 +1042,74 @@ export function StructureEditorContent({ onClose: closeDialog }) {
     setTranslationDirty(false);
     try {
       const md = await getPageContent(indexPath);
-      const { frontmatter, content } = splitFrontmatter(md);
-      openIfCurrent(indexPath, { path: indexPath, htmlContent: mdToHtml(resolveAssetsForDisplay(content, indexPath)), frontmatter, fetching: false, dirty: false });
+      openIfCurrent(indexPath, panelFor(indexPath, md, { isNew: !!changesRef.current[indexPath]?.isNew }));
     } catch {
       // File doesn't exist yet — open a blank starter (saved to pendingChanges on save)
-      const starter = `---\nsidebar_label: ${JSON.stringify(node.label)}\nsidebar_position: 0\n---\n\n# ${node.label}\n\n`;
-      const { frontmatter, content } = splitFrontmatter(starter);
-      openIfCurrent(indexPath, { path: indexPath, htmlContent: mdToHtml(content), frontmatter, fetching: false, dirty: false });
+      const starter = `---\nsidebar_label: ${JSON.stringify(node.label)}\nsidebar_position: 0\n---\n\n# ${node.label}\n`;
+      openIfCurrent(indexPath, panelFor(indexPath, starter, { isNew: true }));
     }
   }
 
   async function handleEditPage(node) {
     if (rightPanel?.path === node.path && !rightPanel.fetching) return;
+    await openFile(node.path);
+  }
+
+  /**
+   * Opens a file in the right panel. `line` opens the Markdown tab at that line (used by the
+   * review step); `content` opens the given text instead of loading it.
+   */
+  async function openFile(path, { line = 0, content = null } = {}) {
     flushEdits();
-    setRightPanel({ path: node.path, htmlContent: null, frontmatter: '', fetching: true, dirty: false });
+    setRightPanel({ path, htmlContent: null, frontmatter: '', fetching: true, dirty: false });
     setRightPanelTab('edit');
     setTranslationHtml('');
     setTranslationDirty(false);
     try {
-      const md = await getPageContent(node.path);
-      const { frontmatter, content } = splitFrontmatter(md);
-      openIfCurrent(node.path, { path: node.path, htmlContent: mdToHtml(resolveAssetsForDisplay(content, node.path)), frontmatter, fetching: false, dirty: false });
+      const md = content ?? await getPageContent(path);
+      const panel = panelFor(path, md, { mode: line ? 'source' : 'visual', isNew: !!changesRef.current[path]?.isNew });
+      setRightPanel(prev => (prev?.path === path ? panel : prev));
+      setRightPanelTab(panel.mode === 'source' ? 'source' : 'edit');
+      if (line) setJump({ line, nonce: Date.now() });
     } catch (e) {
-      setError(`Could not load page: ${e.message}`);
-      openIfCurrent(node.path, null);
+      setError(`Could not load ${path}: ${describeGitHubError(e)}`);
+      openIfCurrent(path, null);
     }
+  }
+
+  /** The full file text the right panel currently represents. */
+  function panelText(panel) {
+    if (panel.mode === 'source') return panel.source;
+    return joinPage(panel.frontmatter, htmlToMdBody(panel.htmlContent));
   }
 
   function saveRightPanel() {
     if (!rightPanel || rightPanel.fetching) return;
-    const md = htmlToMd(rightPanel.htmlContent);
-    upsert(rightPanel.path, (rightPanel.frontmatter || '') + md + '\n');
+    upsert(rightPanel.path, panelText(rightPanel), { isNew: rightPanel.isNew });
     setRightPanel(prev => ({ ...prev, dirty: false }));
+  }
+
+  /** Visual <-> Markdown without loss (block-preserving conversion both ways). */
+  function switchMode(mode) {
+    if (!rightPanel || rightPanel.fetching) return;
+    if (mode === rightPanel.mode || rightPanel.sourceOnly) return;
+    if (mode === 'source') {
+      const source = unresolveAssets(panelText(rightPanel), rightPanel.path);
+      setRightPanel(prev => ({ ...prev, mode: 'source', source }));
+    } else {
+      const { frontmatter, content } = splitFrontmatter(rightPanel.source);
+      setRightPanel(prev => ({
+        ...prev, mode: 'visual', frontmatter,
+        htmlContent: mdToHtml(resolveAssetsForDisplay(content, prev.path)),
+        version: Date.now(),
+      }));
+    }
+  }
+
+  function selectTab(tab) {
+    if (tab === 'source') switchMode('source');
+    else switchMode('visual'); // the Translation tab shows the visual version of the page
+    setRightPanelTab(tab);
   }
 
   const hasUnsaved = !!auth && !!rightPanel && !rightPanel.fetching
@@ -1018,8 +1148,7 @@ export function StructureEditorContent({ onClose: closeDialog }) {
 
   function saveTranslation() {
     if (!rightPanel || !translationHtml.trim()) return;
-    const md = htmlToMd(translationHtml);
-    upsert(translationFilePath(rightPanel.path, translationLang), (rightPanel.frontmatter || '') + md + '\n');
+    upsert(translationFilePath(rightPanel.path, translationLang), joinPage(rightPanel.frontmatter, htmlToMdBody(translationHtml)));
     setTranslationDirty(false);
   }
 
@@ -1089,8 +1218,8 @@ export function StructureEditorContent({ onClose: closeDialog }) {
   function addSection(rawLabel) {
     const position = tree.filter(n => n.type === 'section').reduce((m, n) => Math.max(m, isFinite(n.position) ? n.position : 0), 0) + 1;
     const { slug, label } = makeChapter(rawLabel, position);
-    upsert(`docs/${slug}/_category_.json`, starterCategory(label, position));
-    upsert(`docs/${slug}/intro.md`, starterPage('Introduction', 1));
+    upsert(`docs/${slug}/_category_.json`, starterCategory(label, position), { isNew: true });
+    upsert(`docs/${slug}/intro.md`, starterPage('Introduction', 1), { isNew: true });
     setExpanded(prev => new Set([...prev, `docs/${slug}`]));
   }
 
@@ -1099,15 +1228,13 @@ export function StructureEditorContent({ onClose: closeDialog }) {
     const slug = slugify(label);
     const position = sectionNode.children.length + 1;
     const path = `${sectionFolder(sectionNode)}/${slug}.md`;
-    upsert(path, starterPage(label, position));
+    upsert(path, starterPage(label, position), { isNew: true });
     // Explicit leaf chapters also need the page listed in sidebars.js.
     if (sectionNode.addFolder) {
       try { await appendSidebarEntry(sectionNode, `${sectionNode.addFolder}/${slug}`); }
       catch (e) { setError(e.message); return; }
     }
-    const md = starterPage(label, position);
-    const { frontmatter, content } = splitFrontmatter(md);
-    setRightPanel({ path, htmlContent: mdToHtml(content), frontmatter, fetching: false, dirty: false });
+    showPanel(panelFor(path, starterPage(label, position), { isNew: true }));
   }
 
   // Insert a brand-new autogenerated chapter into a container section's items
@@ -1135,14 +1262,13 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       setError(e.message);
       return;
     }
-    upsert(pagePath, starterPage(label, 1));
+    upsert(pagePath, starterPage(label, 1), { isNew: true });
     setPendingChapters(prev => [
       ...prev.filter(c => c.folder !== folder),
       { parentPath: sectionNode.path, folder, label, pagePath, pageLabel: label },
     ]);
     setExpanded(prev => new Set([...prev, sectionNode.path, `group:pending:${folder}`]));
-    const { frontmatter, content } = splitFrontmatter(starterPage(label, 1));
-    setRightPanel({ path: pagePath, htmlContent: mdToHtml(content), frontmatter, fetching: false, dirty: false });
+    showPanel(panelFor(pagePath, starterPage(label, 1), { isNew: true }));
   }
 
   async function addSubPage(pageNode, label) {
@@ -1155,9 +1281,9 @@ export function StructureEditorContent({ onClose: closeDialog }) {
       const origContent = await getPageContent(pageNode.path);
       const newSlug = slugify(label);
 
-      upsert(`${newDirPath}/_category_.json`, starterCategory(pageNode.label, pageNode.position != null && isFinite(pageNode.position) ? pageNode.position : 99));
-      upsert(`${newDirPath}/index.md`, origContent);
-      upsert(`${newDirPath}/${newSlug}.md`, starterPage(label, 2));
+      upsert(`${newDirPath}/_category_.json`, starterCategory(pageNode.label, pageNode.position != null && isFinite(pageNode.position) ? pageNode.position : 99), { isNew: true });
+      upsert(`${newDirPath}/index.md`, origContent, { isNew: true });
+      upsert(`${newDirPath}/${newSlug}.md`, starterPage(label, 2), { isNew: true });
       del(pageNode.path);
       if (rightPanel?.path === pageNode.path) setRightPanel(null);
       setExpanded(prev => new Set([...prev, newDirPath]));
@@ -1230,30 +1356,64 @@ export function StructureEditorContent({ onClose: closeDialog }) {
 
   /* ── Submit ─────────────────────────────────────────────────────────── */
 
-  /** Gathers every edit, then asks before anything is sent to GitHub. */
+  /**
+   * Gathers every edit, then opens "Review your changes": the latest version of every file is
+   * read from GitHub, newer upstream edits are merged in (or the file is blocked), and the checker
+   * runs. Nothing is sent until the contributor presses "Create pull request" there.
+   */
   function requestSubmit() {
     if (!auth?.token) { setSubmitError('Connect your GitHub account first.'); return; }
-    flushEdits();
+    flushSync(() => flushEdits()); // so changesRef holds what was just typed
     setSubmitError('');
-    setConfirmOpen(true);
+    review.setCoAuthor({});
+    review.start(changesRef.current, { token: auth.token, author: authorName });
   }
 
-  // While asking, check whether any edited page has changed on main meanwhile.
-  useEffect(() => {
-    if (!confirmOpen) { setOutdated([]); return undefined; }
-    let cancelled = false;
-    const tracked = Object.entries(changes).filter(([, c]) => c.baseHash);
-    Promise.all(tracked.map(([path, c]) => fetchRawFile(path, { cache: 'no-store' })
-      .then(text => (fingerprint(text) !== c.baseHash ? path : null))
-      .catch(() => null)))
-      .then(paths => { if (!cancelled) setOutdated(paths.filter(Boolean)); });
-    return () => { cancelled = true; };
-  }, [confirmOpen, changes]);
+  function rerunReview(notice = '') {
+    if (!auth?.token) return;
+    review.start(changesRef.current, { token: auth.token, author: authorName, notice });
+  }
+
+  /** "Edit this page" / "Fix line N" in the review: close it and open that file. */
+  function editFromReview(path, line) {
+    review.close();
+    openFile(path, { line: line || 0 });
+  }
+
+  /** "Remove from my changes" in the review. */
+  function removeFromReview(path) {
+    flushSync(() => undoChange(path));
+    if (Object.keys(changesRef.current).length === 0) review.close();
+    else rerunReview();
+  }
+
+  /**
+   * "Start again from the latest version": the pending change is rebuilt on the newest text
+   * (with every non-clashing edit re-applied), the contributor's full text is kept to copy from,
+   * and the page opens in the Markdown tab at the first clash.
+   */
+  function restartFromLatest(file) {
+    const latest = file.latest;
+    if (!latest?.exists) return;
+    const content = reapplyOnLatest(file);
+    baseInfo.current[file.path] = { base: latest.text, baseSha: latest.sha };
+    setPageCache(prev => ({ ...prev, [file.path]: latest.text }));
+    setRescued(prev => ({ ...prev, [file.path]: { text: file.ours, savedAt: new Date().toISOString() } }));
+    flushSync(() => setChanges(prev => ({
+      ...prev,
+      [file.path]: { op: 'upsert', content, base: latest.text, baseSha: latest.sha },
+    })));
+    review.close();
+    const firstClash = file.block?.regions?.[0]?.oursStart || 0;
+    openFile(file.path, { content, line: isMarkdown(file.path) ? Math.max(1, firstClash) : 1 });
+  }
 
   async function handleSubmit() {
     if (!auth?.token) { setSubmitError('Connect your GitHub account first.'); return; }
-    const changeList = Object.entries(changes).map(([path, c]) => ({ path, ...c }));
-    if (changeList.length === 0) { setSubmitError('No changes to submit.'); return; }
+    const files = review.state.files;
+    const opts = { coAuthor: review.coAuthor, name: authorName };
+    const changeList = commitChanges(files, opts);
+    if (changeList.length === 0) { setSubmitError('No changes to submit.'); review.close(); return; }
 
     setSubmitting(true);
     setSubmitError('');
@@ -1262,24 +1422,23 @@ export function StructureEditorContent({ onClose: closeDialog }) {
         token: auth.token,
         changes: changeList,
         prTitle: `Contribute: playbook edits (${changeList.length} file${changeList.length > 1 ? 's' : ''})`,
-        prBody: [
-          `Community-suggested playbook changes by @${auth.username}.`,
-          '',
-          '**Files changed:**',
-          changeList.map(c => `- \`${c.op === 'delete' ? '–' : '+'} ${c.path}\``).join('\n'),
-          '',
-          '_Submitted via the Contribute editor._',
-        ].join('\n'),
+        prBody: buildPrBody(files, { ...opts, username: auth.username }),
       });
       setSuccess(pr);
       // Clear persisted changes after successful PR
       setChanges({});
       setPendingChapters([]);
+      setRescued({});
+      review.close();
     } catch (e) {
-      setSubmitError(e.message);
+      if (e?.code === 'stale') {
+        rerunReview('Some pages changed on GitHub while you were reviewing, so nothing was sent. The review below has been updated: please look at it again, then create the pull request.');
+      } else {
+        setSubmitError(describeGitHubError(e));
+        review.close();
+      }
     } finally {
       setSubmitting(false);
-      setConfirmOpen(false);
     }
   }
 
@@ -1297,9 +1456,14 @@ export function StructureEditorContent({ onClose: closeDialog }) {
         role="dialog"
         aria-modal="true"
         aria-label="Contribute to the Playbook"
+        ref={modalRef}
+        onKeyDown={e => trapTab(e, modalRef.current)}
         style={fullscreen ? undefined : {
           width: modalSize.width,
           height: modalSize.height,
+          // Never larger than the window (the stored size is for big screens).
+          maxWidth: 'calc(100vw - 16px)',
+          maxHeight: 'calc(100dvh - 16px)',
           ...(modalPos ? { position: 'absolute', left: modalPos.x, top: modalPos.y } : {}),
         }}
       >
@@ -1392,6 +1556,18 @@ export function StructureEditorContent({ onClose: closeDialog }) {
                 </div>
                 )}
 
+                {!leftHidden && changesNotStored && (
+                  <div className={styles.errorBox} role="alert">
+                    This browser could not store your pending changes (its storage is full). They are kept only
+                    while this window stays open: submit them now, or remove large images, so nothing is lost.
+                  </div>
+                )}
+                {!leftHidden && CONTENT_ONLY && error && (
+                  <div className={styles.errorBox} role="alert">
+                    {error}{' '}
+                    <button type="button" style={{ marginLeft: '0.5rem', fontSize: '0.8rem', cursor: 'pointer' }} onClick={() => setError('')}>Dismiss</button>
+                  </div>
+                )}
                 {!leftHidden && (CONTENT_ONLY ? (!structure && !structureError) : loading) ? (
                   <div className={styles.stateBox}>Loading structure…</div>
                 ) : (CONTENT_ONLY ? structureError : error) ? (
@@ -1677,26 +1853,45 @@ export function StructureEditorContent({ onClose: closeDialog }) {
                     <>
                       {/* ── Tab bar ── */}
                       <div className={styles.rightPanelHeader}>
-                        <div className={styles.rightPanelTabs}>
+                        <div className={styles.rightPanelTabs} role="tablist" aria-label="Editing mode">
+                          {!rightPanel.sourceOnly && (
+                            <button
+                              className={`${styles.rightPanelTab} ${rightPanelTab === 'edit' ? styles.rightPanelTabActive : ''}`}
+                              onClick={() => selectTab('edit')}
+                              role="tab"
+                              aria-selected={rightPanelTab === 'edit'}
+                              title="Edit the page as it will look"
+                              type="button"
+                            >
+                              Visual
+                            </button>
+                          )}
                           <button
-                            className={`${styles.rightPanelTab} ${rightPanelTab === 'edit' ? styles.rightPanelTabActive : ''}`}
-                            onClick={() => setRightPanelTab('edit')}
+                            className={`${styles.rightPanelTab} ${rightPanelTab === 'source' ? styles.rightPanelTabActive : ''}`}
+                            onClick={() => selectTab('source')}
+                            role="tab"
+                            aria-selected={rightPanelTab === 'source'}
+                            title="Edit the Markdown text of the page directly"
                             type="button"
                           >
-                            Edit
+                            {rightPanel.sourceOnly ? 'Source' : 'Markdown'}
                           </button>
-                          <button
-                            className={`${styles.rightPanelTab} ${rightPanelTab === 'translate' ? styles.rightPanelTabActive : ''}`}
-                            onClick={() => setRightPanelTab('translate')}
-                            disabled={!auth}
-                            title={!auth ? 'Sign in with GitHub to contribute translations' : undefined}
-                            type="button"
-                          >
-                            Translation
-                          </button>
+                          {!rightPanel.sourceOnly && !rightPanel.path.startsWith('i18n/') && (
+                            <button
+                              className={`${styles.rightPanelTab} ${rightPanelTab === 'translate' ? styles.rightPanelTabActive : ''}`}
+                              onClick={() => selectTab('translate')}
+                              role="tab"
+                              aria-selected={rightPanelTab === 'translate'}
+                              disabled={!auth}
+                              title={!auth ? 'Sign in with GitHub to contribute translations' : undefined}
+                              type="button"
+                            >
+                              Translation
+                            </button>
+                          )}
                         </div>
                         <div className={styles.rightPanelActions}>
-                          {rightPanelTab === 'edit' ? (
+                          {rightPanelTab !== 'translate' ? (
                             <button
                               className={styles.rightPanelSaveBtn}
                               type="button"
@@ -1728,13 +1923,68 @@ export function StructureEditorContent({ onClose: closeDialog }) {
                         </div>
                       </div>
 
-                      {/* ── Edit tab ── */}
+                      {/* ── Text kept after "Start again from the latest version" ── */}
+                      {rescued[rightPanel.path] && (
+                        <div className={styles.rescuedBox} role="note">
+                          <div className={styles.rescuedHead}>
+                            <strong>Your earlier version of this page is kept here.</strong>
+                            <span>The page now starts from the newest version, with your changes that did not clash already added. Copy what you still need from your earlier version.</span>
+                          </div>
+                          <details>
+                            <summary>Show my earlier version</summary>
+                            <textarea className={styles.rescuedText} readOnly rows={8} value={rescued[rightPanel.path].text} aria-label="Your earlier version of this page" />
+                          </details>
+                          <div className={styles.rescuedActions}>
+                            <button
+                              type="button"
+                              className={clsx('button', styles.secondaryButton)}
+                              onClick={() => { try { navigator.clipboard?.writeText(rescued[rightPanel.path].text); } catch { /* use the text box */ } }}
+                            >
+                              Copy my earlier version
+                            </button>
+                            <button
+                              type="button"
+                              className={clsx('button', styles.secondaryButton)}
+                              onClick={() => setRescued(prev => { const n = { ...prev }; delete n[rightPanel.path]; return n; })}
+                            >
+                              I am done with it
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* ── Markdown (source) tab ── */}
+                      {rightPanelTab === 'source' && (
+                        <div className={styles.rightPanelBody} style={{ position: 'relative' }}>
+                          <SourceEditor
+                            key={`${rightPanel.path}-${rightPanel.version}`}
+                            value={rightPanel.source ?? ''}
+                            onChange={text => setRightPanel(prev => ({ ...prev, source: text, dirty: true }))}
+                            path={rightPanel.path}
+                            originalMd={changes[rightPanel.path]?.base ?? baseInfo.current[rightPanel.path]?.base ?? ''}
+                            jump={jump}
+                            disabled={!auth}
+                          />
+                          {!auth && (
+                            <div className={styles.editorLockOverlay}>
+                              <span className={styles.editorLockMsg}>
+                                🔒 Sign in with GitHub to edit pages
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* ── Visual tab ── */}
                       {rightPanelTab === 'edit' && (
                         <div className={styles.rightPanelBody} style={{ position: 'relative' }}>
                           <WysiwygEditor
-                            key={rightPanel.path}
+                            key={`${rightPanel.path}-${rightPanel.version || 0}`}
                             initialHtml={rightPanel.htmlContent}
                             onChange={html => setRightPanel(prev => ({ ...prev, htmlContent: html, dirty: true }))}
+                            onRequestSource={() => selectTab('source')}
+                            pagePath={rightPanel.path}
+                            referenceIds={refIdList || undefined}
                           />
                           {!auth && (
                             <div className={styles.editorLockOverlay}>
@@ -1820,6 +2070,8 @@ export function StructureEditorContent({ onClose: closeDialog }) {
                                   key={`${rightPanel.path}-${translationLang}-${translateKey}`}
                                   initialHtml={translationHtml}
                                   onChange={html => { setTranslationHtml(html); setTranslationDirty(true); }}
+                                  pagePath={rightPanel.path}
+                                  referenceIds={refIdList || undefined}
                                 />
                                 {!auth && (
                                   <div className={styles.editorLockOverlay}>
@@ -1875,47 +2127,25 @@ export function StructureEditorContent({ onClose: closeDialog }) {
           </button>
         </div>
 
-        {/* Confirm before creating the pull request */}
-        {confirmOpen && (
+        {/* Review your changes before creating the pull request */}
+        {review.state.open && (
           <div className={styles.confirmOverlay}>
-            <div className={styles.confirmPanel} role="alertdialog" aria-modal="true" aria-labelledby="confirm-pr-title" aria-describedby="confirm-pr-text">
-              <h3 id="confirm-pr-title" className={styles.confirmTitle}>Are you sure you want to create a pull request?</h3>
-              <div id="confirm-pr-text">
-                <p>
-                  {pendingList.length === 1
-                    ? 'This file will be sent for review in one pull request:'
-                    : `All ${pendingList.length} files below will be sent for review together in one pull request:`}
-                </p>
-                <ul className={`${styles.changeList} ${styles.confirmList}`}>
-                  {pendingList.map(c => (
-                    <li key={c.path} className={styles.changeItem}>
-                      <span className={`${styles.changeOp} ${c.op === 'delete' ? styles.opDelete : styles.opUpsert}`}>
-                        {c.op === 'delete' ? '–' : '+'}
-                      </span>
-                      <span className={styles.changePath} title={c.path}>{c.path.replace('docs/', '')}</span>
-                    </li>
-                  ))}
-                </ul>
-                {outdated.length > 0 && (
-                  <p className={styles.confirmWarning}>
-                    <strong>Changed on the site since you started editing:</strong> {outdated.map(p => p.replace('docs/', '')).join(', ')}.
-                    {' '}Submitting may undo that newer text. To be safe, keep editing, copy your text, undo the page with ↩, and redo your edit on the new version.
-                  </p>
-                )}
-                <p>
-                  <strong>Have you finished editing?</strong> Any change you make after this will need another, separate pull request.
-                  If you have more pages to change, choose <em>Keep editing</em>; nothing is sent yet.
-                </p>
-              </div>
-              <div className={styles.confirmActions}>
-                <button type="button" autoFocus className={clsx('button', styles.secondaryButton)} onClick={() => setConfirmOpen(false)} disabled={submitting}>
-                  Keep editing
-                </button>
-                <button type="button" className={clsx('button', styles.primaryButton)} onClick={handleSubmit} disabled={submitting || pendingList.length === 0}>
-                  {submitting ? 'Creating PR…' : "Yes, I'm done: create the pull request"}
-                </button>
-              </div>
-            </div>
+            <ReviewPanel
+              files={review.state.files}
+              loading={review.state.loading}
+              error={review.state.error}
+              notice={review.state.notice}
+              coAuthor={review.coAuthor}
+              name={authorName}
+              submitting={submitting}
+              onToggleCoAuthor={review.toggleCoAuthor}
+              onEdit={editFromReview}
+              onRestart={restartFromLatest}
+              onRemove={removeFromReview}
+              onRetry={() => rerunReview()}
+              onClose={() => { if (!submitting) review.close(); }}
+              onSubmit={handleSubmit}
+            />
           </div>
         )}
 

@@ -1,23 +1,9 @@
 import React, { useState, useEffect } from "react";
 import TOC from "@theme-original/TOC";
-import ReactDOM from "react-dom";
-import { StructureEditorContent } from "@site/src/components/StructureEditor";
+import { openContributeEditor } from "@site/src/components/ContributeHost";
 
-// The in-browser editor signs contributors in through a GitHub OAuth App, and
-// an OAuth App permits exactly ONE authorization callback URL. The editor runs
-// on the canonical playbook URL (afriplaybook.waraka.org) or localhost (device
-// flow, no callback). Any other mirror hands the contributor off to this URL
-// with a ?contribute=1 flag that auto-opens the editor there.
-const EDITOR_ORIGIN = "https://afriplaybook.waraka.org";
-const EDITOR_BASE = "";
-
-function isEditorHost() {
-  if (typeof window === "undefined") return false;
-  return (
-    window.location.origin === EDITOR_ORIGIN ||
-    window.location.hostname === "localhost"
-  );
-}
+// The editor itself is mounted once in src/theme/Root.js (ContributeHost), so it
+// survives the TOC column disappearing on narrow screens.
 
 // Adds the Contribute action (and, on template pages, a companion
 // Download-as-PDF action) to the top of the right-hand table-of-contents
@@ -35,7 +21,6 @@ function isTemplateOrRetrospective(pathname) {
 }
 
 export default function TOCWrapper(props) {
-  const [editorOpen, setEditorOpen] = useState(false);
   const [isTemplate, setIsTemplate] = useState(false);
 
   useEffect(() => {
@@ -63,26 +48,7 @@ export default function TOCWrapper(props) {
     };
   }, []);
 
-  // Arriving via a hand-off link (afriplaybook.waraka.org/…?contribute=1): open the
-  // editor automatically so the round-trip from the mirror is seamless.
-  useEffect(() => {
-    if (!isEditorHost()) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("contribute") === "1") setEditorOpen(true);
-  }, []);
-
-  const handleContribute = () => {
-    // On the editor host, open in place. On a mirror, redirect to the same
-    // chapter on afriplaybook.waraka.org, where GitHub sign-in works.
-    if (isEditorHost()) {
-      setEditorOpen(true);
-      return;
-    }
-    const qs = window.location.search
-      ? `${window.location.search}&contribute=1`
-      : "?contribute=1";
-    window.location.href = `${EDITOR_ORIGIN}${EDITOR_BASE}${window.location.pathname}${qs}`;
-  };
+  const handleContribute = () => openContributeEditor();
 
   const handlePdf = () => {
     if (typeof window === "undefined") return;
@@ -116,11 +82,6 @@ export default function TOCWrapper(props) {
         )}
       </div>
       <TOC {...props} />
-      {editorOpen && typeof window !== "undefined" &&
-        ReactDOM.createPortal(
-          <StructureEditorContent onClose={() => setEditorOpen(false)} />,
-          document.body,
-        )}
     </>
   );
 }

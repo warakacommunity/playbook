@@ -4,6 +4,7 @@ last_update:
   date: 2026-11-26
   author: Idris Abdulmumin
 ---
+
 # Cost and Resource Planning
 
 Learn how to effectively plan the resources required for dataset creation, including budgeting, timelines, and scaling strategies.

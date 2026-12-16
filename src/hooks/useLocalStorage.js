@@ -1,5 +1,10 @@
 import { useState, useEffect } from 'react';
 
+/**
+ * State persisted in localStorage. Returns [value, setValue, saveFailed]; saveFailed is true while
+ * the latest value could not be stored (browser storage full or blocked), so callers can warn
+ * that the work would be lost on reload.
+ */
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     if (typeof window === 'undefined') return initialValue;
@@ -8,6 +13,7 @@ export function useLocalStorage(key, initialValue) {
       return raw !== null ? JSON.parse(raw) : initialValue;
     } catch { return initialValue; }
   });
+  const [saveFailed, setSaveFailed] = useState(false);
 
   useEffect(() => {
     try {
@@ -16,8 +22,11 @@ export function useLocalStorage(key, initialValue) {
       } else {
         localStorage.setItem(key, JSON.stringify(value));
       }
-    } catch {}
+      setSaveFailed(false);
+    } catch {
+      setSaveFailed(true);
+    }
   }, [key, value]);
 
-  return [value, setValue];
+  return [value, setValue, saveFailed];
 }

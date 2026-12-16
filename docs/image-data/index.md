@@ -5,6 +5,7 @@ last_update:
   date: 2026-12-09
   author: Tadesse Destaw
 ---
+
 # Image Data
 
 Image data covers the vision tasks where the input is a still picture: deciding what an image shows, locating objects within it, and outlining their exact shapes. Computer vision is less language-dependent than the rest of this playbook, but it is no less African, because the questions that matter on the continent are specific to it. A survey of computer-vision research in Africa found forests, plants and agriculture to be the most prominent applications, with medical imaging also among the recurring topics. Researchers named limited access to African datasets as one of the main barriers, the same data scarcity that limits African NLP ([State of CV in Africa, 2024](../references.md#cv-africa-2024)).

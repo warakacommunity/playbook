@@ -6,6 +6,7 @@ last_update:
   date: 2026-11-26
   author: Idris Abdulmumin
 ---
+
 # Sentiment Analysis
 
 Sentiment analysis in this playbook means labelling text by the polarity of the attitude it expresses towards a subject, product, event or experience. The most common labels are positive, negative, neutral and mixed. Depending on the project, sentiment may be annotated at the document, sentence or aspect level.

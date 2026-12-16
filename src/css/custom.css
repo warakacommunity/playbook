@@ -1764,3 +1764,16 @@ main[itemtype="https://schema.org/Blog"] .blog-card:hover {
     min-width: 0;
   }
 }
+
+/* Contribute button for phones and tablets: the right-hand TOC rail (which holds
+   the desktop Contribute button) is hidden by Docusaurus below 997px. */
+.contribute-mobile {
+  display: none;
+}
+@media (max-width: 996px) {
+  .contribute-mobile {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 0.75rem;
+  }
+}

@@ -40,6 +40,31 @@ async function ghFetch(path, token, opts = {}) {
 }
 
 /**
+ * A message a contributor can act on, for an error thrown by the GitHub calls in this file.
+ * Errors without an HTTP status (fork instructions, "nothing to submit") keep their own text.
+ */
+export function describeGitHubError(e) {
+  const msg = String(e?.message || e || '');
+  const status = e?.status;
+  if (/Failed to fetch|NetworkError|Load failed|network/i.test(msg) && !status) {
+    return 'GitHub could not be reached. Check your internet connection and try again. Nothing was sent.';
+  }
+  if (!status) return msg;
+  const detail = (() => {
+    try { return JSON.parse(msg.replace(/^GitHub \d+:\s*/, '')).message || ''; } catch { return ''; }
+  })();
+  if (status === 401) return 'Your GitHub sign-in has expired. Sign out, sign in again, then try again. Your changes are still here.';
+  if ((status === 403 || status === 429) && /rate limit/i.test(msg)) {
+    return 'GitHub is limiting requests right now. Wait a few minutes and try again. Your changes are still here.';
+  }
+  if (status === 403) return `GitHub refused this request${detail ? ` ("${detail}")` : ''}. Check that you signed in with an account allowed to propose changes, then try again.`;
+  if (status === 404) return `GitHub could not find what was asked for${detail ? ` ("${detail}")` : ''}. Reload the page and try again.`;
+  if (status === 409 || status === 422) return `GitHub did not accept the change${detail ? ` ("${detail}")` : ''}. Nothing was merged; your changes are still here. Try again in a minute.`;
+  if (status >= 500) return 'GitHub is having problems right now. Try again in a few minutes. Your changes are still here.';
+  return `GitHub answered with an error (${status}${detail ? `: ${detail}` : ''}). Please try again.`;
+}
+
+/**
  * GitHub Device Flow — no client_secret required; the proxy only adds CORS headers.
  * Returns { device_code, user_code, verification_uri, expires_in, interval }.
  * Show `user_code` in the UI, then call `pollDeviceFlow` to await authorisation.
@@ -150,11 +175,16 @@ export function rawUrl(filePath) {
   return `${RAW}/${filePath}`;
 }
 
-async function ghFetchPublic(path) {
+async function ghFetchPublic(path, opts = {}) {
   const res = await fetch(`${API}${path}`, {
+    ...opts,
     headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
   });
-  if (!res.ok) throw new Error(`GitHub ${res.status}`);
+  if (!res.ok) {
+    const err = new Error(`GitHub ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
   return res.json();
 }
 
@@ -269,6 +299,68 @@ export async function fetchDocsTree(token) {
   return { files, cats };
 }
 
+/* ── Latest file versions (GitHub API, never the raw CDN) ───────────────────── */
+
+/** Decodes the API's base64 (with line breaks) into a UTF-8 string. */
+export function decodeBase64Utf8(b64) {
+  const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+const encodePath = p => String(p).split('/').map(encodeURIComponent).join('/');
+// The API answers with Cache-Control: max-age=60; a stale answer here is exactly the bug we avoid.
+const NO_STORE = { cache: 'no-store' };
+
+/** Text of a blob by its sha (immutable, so it can never be stale). */
+export async function fetchBlobText(sha, token) {
+  const path = `/repos/${OWNER}/${REPO}/git/blobs/${sha}`;
+  const blob = token ? await ghFetch(path, token) : await ghFetchPublic(path);
+  return decodeBase64Utf8(blob.content);
+}
+
+/**
+ * The current version of one file on `main`, read through the contents API:
+ * `{ text, sha }`. Throws an error with `.status = 404` when the file does not exist.
+ * Without a token the public API is used (60 requests an hour).
+ */
+export async function fetchFileWithSha(filePath, token) {
+  const path = `/repos/${OWNER}/${REPO}/contents/${encodePath(filePath)}?ref=${BASE_BRANCH}`;
+  const data = token ? await ghFetch(path, token, NO_STORE) : await ghFetchPublic(path, NO_STORE);
+  if (Array.isArray(data) || data.type !== 'file') {
+    const err = new Error(`${filePath} is not a file`);
+    err.status = 404;
+    throw err;
+  }
+  // Files over 1 MB come without inline content: read the blob instead.
+  const text = data.encoding === 'base64' && (data.content || !data.size)
+    ? decodeBase64Utf8(data.content)
+    : await fetchBlobText(data.sha, token);
+  return { text, sha: data.sha };
+}
+
+async function treeAt(repo, commitSha, token) {
+  const commit = await ghFetch(`/repos/${repo}/git/commits/${commitSha}`, token);
+  const data = await ghFetch(`/repos/${repo}/git/trees/${commit.tree.sha}?recursive=1`, token);
+  const shas = new Map();
+  for (const f of data.tree || []) if (f.type !== 'tree') shas.set(f.path, f.sha);
+  return { commitSha, treeSha: commit.tree.sha, shas };
+}
+
+/**
+ * Snapshot of `main` right now: `{ headSha, shas: Map(path -> blob sha), paths: string[] }`.
+ * Used by the review step to detect pages that changed since they were opened, and as the
+ * list of existing files for the link and sidebar checks.
+ */
+export async function fetchHeadSnapshot(token) {
+  const ref = await ghFetch(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, token, NO_STORE);
+  const t = await treeAt(`${OWNER}/${REPO}`, ref.object.sha, token);
+  return { headSha: t.commitSha, shas: t.shas, paths: [...t.shas.keys()] };
+}
+
+/* ── Pull requests ────────────────────────────────────────────────────────── */
+
 /** Thrown when the contributor has neither write access nor a fork yet. */
 function forkRequiredError(userLogin) {
   return new Error(
@@ -283,26 +375,66 @@ function forkRequiredError(userLogin) {
   );
 }
 
+/** Thrown when GitHub refuses a branch from the newest commit and the fork is too old to use safely. */
+function forkBehindError(userLogin, paths) {
+  const err = new Error(
+    `Your copy (fork) of the playbook on GitHub is out of date, so the pull request could not be created safely.\n\n` +
+    `These pages changed on the playbook since your fork was last updated: ${paths.join(', ')}.\n\n` +
+    `To fix it:\n` +
+    `1. Open https://github.com/${userLogin}/${REPO}\n` +
+    `2. Click "Sync fork", then "Update branch"\n` +
+    `3. Come back here and press Retry.\n\n` +
+    `Nothing was sent, and your changes are still here.`
+  );
+  err.code = 'fork-behind';
+  return err;
+}
+
+/**
+ * Thrown when a file changed on `main` after the contributor reviewed it (the commit would
+ * otherwise overwrite newer text). `files` = [{ path, reason: 'changed'|'exists'|'missing' }].
+ */
+export class StaleFilesError extends Error {
+  constructor(files) {
+    super(
+      `Some pages changed on GitHub while you were submitting: ${files.map(f => f.path).join(', ')}. ` +
+      'Nothing was sent. Please look at the updated review and submit again.'
+    );
+    this.name = 'StaleFilesError';
+    this.code = 'stale';
+    this.files = files;
+  }
+}
+
+/**
+ * Hard guard against overwriting newer upstream text. A change may carry `expectSha`:
+ *  - a blob sha: the file must still have exactly that sha on main,
+ *  - null: the file must not exist yet (a new page),
+ *  - undefined: not checked (images, older callers).
+ */
+function assertFresh(changes, shas) {
+  const stale = [];
+  for (const c of changes) {
+    if (c.expectSha === undefined) continue;
+    const actual = shas.get(c.path) ?? null;
+    if (actual === c.expectSha) continue;
+    stale.push({ path: c.path, reason: c.expectSha === null ? 'exists' : actual === null ? 'missing' : 'changed' });
+  }
+  if (stale.length) throw new StaleFilesError(stale);
+}
+
 /**
  * Commits every change as ONE commit on a NEW branch of `repo` ("owner/name"),
- * starting from `baseCommitSha`. Nothing is visible on GitHub until the final
- * ref call, so a failure part-way leaves no half-finished branch behind.
+ * on top of `base` (a tree snapshot from treeAt). Nothing is visible on GitHub until
+ * the final ref call, so a failure part-way leaves no half-finished branch behind.
  */
-async function commitToNewBranch({ token, repo, branch, baseCommitSha, changes, message }) {
-  const baseCommit = await ghFetch(`/repos/${repo}/git/commits/${baseCommitSha}`, token);
-
+async function commitToNewBranch({ token, repo, branch, base, changes, message }) {
   // Deleting a path that is not in the base tree is an API error, so drop those.
-  let basePaths = null;
-  if (changes.some(c => c.op === 'delete')) {
-    const base = await ghFetch(`/repos/${repo}/git/trees/${baseCommit.tree.sha}?recursive=1`, token);
-    basePaths = new Set(base.tree.map(f => f.path));
-  }
-
   // Binary images (encoding: 'base64') can't ride along as inline tree `content`
   // (the trees API treats it as UTF-8 text) — upload them as blobs and reference the sha.
   const entries = await Promise.all(
     changes
-      .filter(c => c.op !== 'delete' || basePaths.has(c.path))
+      .filter(c => c.op !== 'delete' || base.shas.has(c.path))
       .map(async c => {
         const entry = { path: c.path, mode: '100644', type: 'blob' };
         if (c.op === 'delete') return { ...entry, sha: null };
@@ -318,11 +450,11 @@ async function commitToNewBranch({ token, repo, branch, baseCommitSha, changes, 
 
   const tree = await ghFetch(`/repos/${repo}/git/trees`, token, {
     method: 'POST',
-    body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: entries }),
+    body: JSON.stringify({ base_tree: base.treeSha, tree: entries }),
   });
   const commit = await ghFetch(`/repos/${repo}/git/commits`, token, {
     method: 'POST',
-    body: JSON.stringify({ message, tree: tree.sha, parents: [baseCommitSha] }),
+    body: JSON.stringify({ message, tree: tree.sha, parents: [base.commitSha] }),
   });
   await ghFetch(`/repos/${repo}/git/refs`, token, {
     method: 'POST',
@@ -334,6 +466,17 @@ async function commitToNewBranch({ token, repo, branch, baseCommitSha, changes, 
  * Submits all `changes` as exactly one pull request: one new branch, one commit.
  * Contributors without write access get the branch on their fork; the fork's own
  * `main` is never written to, so a later submission is a clean, separate PR.
+ *
+ * Every change is `{ path, op: 'upsert'|'delete', content?, encoding?, expectSha? }` and
+ * carries the FINAL text (already merged with the latest main by the review step).
+ * The commit always sits on top of the current upstream `main` HEAD, and `expectSha` is
+ * verified against that exact tree first (StaleFilesError), so nothing newer is overwritten.
+ *
+ * Forks: GitHub may refuse a fork branch that points at the newest upstream commit (for
+ * example when upstream changed workflow files and the token has no `workflow` scope).
+ * Only then the branch starts from the fork's merge-base, and only when every submitted
+ * path is identical in that old commit and in HEAD; otherwise the contributor is asked to
+ * sync the fork, because an old base would show (or revert) other people's newer edits.
  */
 export async function createStructurePR({ token, changes, prTitle, prBody }) {
   const { login } = await ghFetch('/user', token);
@@ -360,20 +503,25 @@ export async function createStructurePR({ token, changes, prTitle, prBody }) {
 
   const branch = `contribute/edit-${Date.now().toString(36)}`;
   const commitArgs = { token, repo, branch, changes, message: prTitle };
-  const ref = await ghFetch(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, token);
+  const ref = await ghFetch(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, token, NO_STORE);
+  const head = await treeAt(`${OWNER}/${REPO}`, ref.object.sha, token);
+  assertFresh(changes, head.shas);
 
   try {
     // Forks share git objects with the main repo, so the branch can start from
     // the latest published commit even when the fork itself is out of date.
-    await commitToNewBranch({ ...commitArgs, baseCommitSha: ref.object.sha });
+    await commitToNewBranch({ ...commitArgs, base: head });
   } catch (e) {
     if (hasWriteAccess || ![403, 404, 409, 422].includes(e.status)) throw e;
-    // GitHub can refuse that (for example when newer workflow files are missing
-    // from the fork). Start from the last commit the fork shares with us instead.
     const cmp = await ghFetch(
       `/repos/${OWNER}/${REPO}/compare/${BASE_BRANCH}...${login}:${forkDefaultBranch}`, token,
     );
-    await commitToNewBranch({ ...commitArgs, baseCommitSha: cmp.merge_base_commit.sha });
+    const old = await treeAt(`${OWNER}/${REPO}`, cmp.merge_base_commit.sha, token);
+    const drift = changes
+      .filter(c => (old.shas.get(c.path) ?? null) !== (head.shas.get(c.path) ?? null))
+      .map(c => c.path);
+    if (drift.length) throw forkBehindError(login, drift);
+    await commitToNewBranch({ ...commitArgs, base: old });
   }
 
   const pr = await ghFetch(`/repos/${OWNER}/${REPO}/pulls`, token, {
@@ -390,6 +538,9 @@ export async function createStructurePR({ token, changes, prTitle, prBody }) {
 }
 
 /**
+ * LEGACY (no callers since the editors go through the review step and createStructurePR,
+ * which checks for newer upstream text and supports forks). Kept for API compatibility.
+ *
  * Opens a PR that edits a single file, plus any binary `assets` it references.
  * `assets` is an optional array of `{ path, base64 }` image files to commit
  * alongside the edited content. The edit + images land in one atomic commit

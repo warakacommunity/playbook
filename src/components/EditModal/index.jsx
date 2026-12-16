@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import { fetchRawFile, createEditPR, rawUrl } from '@site/src/utils/github';
-import { splitFrontmatter, mdToHtml, htmlToMd, extractDataUriImages, IMAGE_DIR } from '@site/src/utils/markdown';
+import { fetchRawFile, fetchFileWithSha, createStructurePR, rawUrl, describeGitHubError } from '@site/src/utils/github';
+import { splitFrontmatter, mdToHtml, htmlToMd, htmlToMdBody, joinPage, extractDataUriImages, IMAGE_DIR } from '@site/src/utils/markdown';
 import { WysiwygEditor } from '@site/src/components/WysiwygEditor';
+import ReviewPanel from '@site/src/components/StructureEditor/ReviewPanel';
+import { useReview } from '@site/src/components/StructureEditor/useReview';
+import { commitChanges, buildPrBody, reapplyOnLatest } from '@site/src/components/StructureEditor/review';
+import reviewStyles from '@site/src/components/StructureEditor/review.module.css';
 import styles from './index.module.css';
 
 export { mdToHtml, htmlToMd, WysiwygEditor };
@@ -56,6 +60,11 @@ function ModalContent({ onClose, mode, filePath, itemId, itemData, pageTitle, in
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(null);
+  // The file exactly as loaded (text + blob sha): the base of the stale-base check and merge.
+  const [original, setOriginal] = useState({ base: null, baseSha: null });
+  const [editorKey, setEditorKey] = useState(0);
+  const review = useReview();
+  const [prMeta, setPrMeta] = useState(null); // { prTitle, intro, changes } of the submission under review
 
   useEffect(() => {
     const stored = sessionStorage.getItem('gh_edit_token');
@@ -68,17 +77,26 @@ function ModalContent({ onClose, mode, filePath, itemId, itemData, pageTitle, in
         const { frontmatter: fm, content } = splitFrontmatter(initialMd);
         setFrontmatter(fm);
         setHtmlContent(mdToHtml(resolveAssetsForDisplay(content, filePath)));
+        setOriginal({ base: initialMd, baseSha: null });
+        setEditorKey(k => k + 1); // the editor reads initialHtml once: remount it with the page
         return;
       }
       setFetching(true);
       setError('');
-      fetchRawFile(filePath)
-        .then((md) => {
+      const storedToken = sessionStorage.getItem('gh_edit_token') || buildToken || null;
+      fetchFileWithSha(filePath, storedToken)
+        .catch((e) => {
+          if (e.status === 404) throw e;
+          return fetchRawFile(filePath, { cache: 'no-store' }).then(text => ({ text, sha: null }));
+        })
+        .then(({ text: md, sha }) => {
           const { frontmatter: fm, content } = splitFrontmatter(md);
           setFrontmatter(fm);
           setHtmlContent(mdToHtml(resolveAssetsForDisplay(content, filePath)));
+          setOriginal({ base: md, baseSha: sha });
+          setEditorKey(k => k + 1);
         })
-        .catch((err) => setError(`Failed to load content: ${err.message}`))
+        .catch((err) => setError(`Failed to load content: ${describeGitHubError(err)}`))
         .finally(() => setFetching(false));
     } else if (itemData) {
       setFormData({ ...itemData });
@@ -91,54 +109,92 @@ function ModalContent({ onClose, mode, filePath, itemId, itemData, pageTitle, in
     else sessionStorage.removeItem('gh_edit_token');
   };
 
+  /** Step 1: build the change and open "Review your changes" (latest version, merge, checks). */
   const handleSubmit = async () => {
     if (!token.trim()) {
       setError('A GitHub personal access token is required.');
       return;
     }
-    setSubmitting(true);
     setError('');
     try {
-      let newContent, prTitle, prBody, assets = [];
+      const changes = {};
+      let prTitle, intro;
 
       if (mode === 'markdown') {
         const dir = filePath.replace(/\/[^/]+$/, '');
         const baseName = filePath.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
         // Editor previews committed images via raw URLs — turn those back into
         // co-located images/ refs, then extract any newly-embedded base64 images.
-        let md = htmlToMd(htmlContent).split(`${rawUrl(`${dir}/${IMAGE_DIR}/`)}`).join(`${IMAGE_DIR}/`);
+        let md = htmlToMdBody(htmlContent).split(`${rawUrl(`${dir}/${IMAGE_DIR}/`)}`).join(`${IMAGE_DIR}/`);
         const extracted = extractDataUriImages(md, baseName);
         md = extracted.markdown;
-        assets = extracted.assets.map(a => ({ path: `${dir}/${IMAGE_DIR}/${a.name}`, base64: a.base64 }));
-        newContent = frontmatter + md + '\n';
+        for (const a of extracted.assets) {
+          changes[`${dir}/${IMAGE_DIR}/${a.name}`] = { op: 'upsert', content: a.base64, encoding: 'base64' };
+        }
+        changes[filePath] = { op: 'upsert', content: joinPage(frontmatter, md), ...baseFields() };
         prTitle = `Edit: ${pageTitle || filePath}`;
-        prBody = [
-          `Community-suggested edit for **${pageTitle || filePath}**.`,
-          '',
-          '_Submitted via the website editor._',
-        ].join('\n');
+        intro = `Community-suggested edit for **${pageTitle || filePath}**.`;
       } else {
-        const raw = await fetchRawFile(filePath);
+        // Card data: change the item in the newest version of the JSON file.
+        const { text: raw, sha } = await fetchFileWithSha(filePath, token);
         const arr = JSON.parse(raw);
         const idx = arr.findIndex((item) => item.id === itemId);
         if (idx === -1) throw new Error('Item not found. The data may have changed. Please refresh and try again.');
         arr[idx] = { ...arr[idx], ...formData };
-        newContent = JSON.stringify(arr, null, 2) + '\n';
+        changes[filePath] = { op: 'upsert', content: JSON.stringify(arr, null, 2) + '\n', base: raw, baseSha: sha };
         prTitle = `Edit ${mode} card: "${formData.title || formData.name || itemId}"`;
-        prBody = [
-          `Community-suggested edit for **${mode}** card \`${itemId}\`.`,
-          '',
-          '_Submitted via the website editor._',
-        ].join('\n');
+        intro = `Community-suggested edit for **${mode}** card \`${itemId}\`.`;
       }
 
-      const pr = await createEditPR({ token, filePath, newContent, prTitle, prBody, assets });
-      setSuccess(pr);
+      setPrMeta({ prTitle, intro, changes });
+      review.start(changes, { token });
     } catch (err) {
       setError(err.message);
+    }
+  };
+
+  function baseFields() {
+    if (original.base === null) return {}; // unknown original: reviewed against the latest version
+    return { base: original.base, baseSha: original.baseSha };
+  }
+
+  /** Step 2 (from the review): commit the final, merged text on top of the newest main. */
+  const handleCreatePr = async () => {
+    if (!prMeta) return;
+    const files = review.state.files;
+    const changeList = commitChanges(files);
+    if (!changeList.length) { review.close(); setError('There are no differences to send.'); return; }
+    setSubmitting(true);
+    try {
+      const body = buildPrBody(files).replace(/^Community-suggested playbook changes\./, prMeta.intro)
+        .replace('_Submitted via the Contribute editor._', '_Submitted via the website editor._');
+      const pr = await createStructurePR({ token, changes: changeList, prTitle: prMeta.prTitle, prBody: body });
+      review.close();
+      setSuccess(pr);
+    } catch (err) {
+      if (err?.code === 'stale') {
+        review.start(prMeta.changes, { token, notice: 'This page changed on GitHub while you were reviewing, so nothing was sent. Please look at the updated review.' });
+      } else {
+        review.close();
+        setError(describeGitHubError(err));
+      }
     } finally {
       setSubmitting(false);
     }
+  };
+
+  /** "Start again from the latest version": newest text with the non-clashing edits re-applied. */
+  const restartFromLatest = (file) => {
+    if (!file.latest?.exists) return;
+    review.close();
+    if (mode !== 'markdown') { setError('The card was changed on GitHub meanwhile. Close this window, reload the page and edit it again.'); return; }
+    const md = reapplyOnLatest(file);
+    const { frontmatter: fm, content } = splitFrontmatter(md);
+    setFrontmatter(fm);
+    setHtmlContent(mdToHtml(resolveAssetsForDisplay(content, filePath)));
+    setOriginal({ base: file.latest.text, baseSha: file.latest.sha });
+    setEditorKey(k => k + 1);
+    setError('The page now starts from its newest version with your changes that did not clash. Please redo the part that clashed, then submit again.');
   };
 
   const modeLabel = mode === 'markdown'
@@ -183,7 +239,7 @@ function ModalContent({ onClose, mode, filePath, itemId, itemData, pageTitle, in
                   {fetching ? (
                     <div className={styles.loadingBox}>Loading content from GitHub…</div>
                   ) : (
-                    <WysiwygEditor initialHtml={htmlContent} onChange={setHtmlContent} />
+                    <WysiwygEditor key={editorKey} initialHtml={htmlContent} onChange={setHtmlContent} />
                   )}
                 </div>
               )}
@@ -247,15 +303,31 @@ function ModalContent({ onClose, mode, filePath, itemId, itemData, pageTitle, in
                 <button
                   className={styles.submitBtn}
                   onClick={handleSubmit}
-                  disabled={submitting || fetching}
+                  disabled={submitting || fetching || review.state.open}
                   type="button"
                 >
-                  {submitting ? 'Creating pull request…' : 'Submit as Pull Request'}
+                  {submitting ? 'Creating pull request…' : 'Review and submit'}
                 </button>
               </div>
             </>
           )}
         </div>
+        {review.state.open && (
+          <div className={reviewStyles.overlay}>
+            <ReviewPanel
+              files={review.state.files}
+              loading={review.state.loading}
+              error={review.state.error}
+              notice={review.state.notice}
+              submitting={submitting}
+              onEdit={() => review.close()}
+              onRestart={restartFromLatest}
+              onRetry={() => prMeta && review.start(prMeta.changes, { token })}
+              onClose={() => { if (!submitting) review.close(); }}
+              onSubmit={handleCreatePr}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

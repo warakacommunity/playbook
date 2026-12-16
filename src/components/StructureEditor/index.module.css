@@ -1805,3 +1805,32 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+/* ── Contribute editor integration (agent E): kept text after "Start again from the latest version" ── */
+.rescuedBox {
+  margin: 0.5rem 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #b97f37;
+  border-radius: 8px;
+  background: #fdf3e1;
+  color: #2b2218;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rescuedHead { display: flex; flex-direction: column; gap: 0.15rem; }
+.rescuedText {
+  width: 100%;
+  margin-top: 0.35rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  border: 1px solid #cbbba4;
+  border-radius: 6px;
+  padding: 0.4rem;
+  background: #fffdf9;
+  color: #2b2218;
+}
+.rescuedActions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+[data-theme='dark'] .rescuedBox { background: #3a2e18; border-color: #e0b36d; color: #ece4d8; }
+[data-theme='dark'] .rescuedText { background: #1f1c18; border-color: #6b5d4b; color: #ece4d8; }

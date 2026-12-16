@@ -7,6 +7,7 @@ last_update:
   date: 2026-12-09
   author: Melat Desta Ilmeya
 ---
+
 # Image Annotation
 
 This page covers the human side of building an image dataset: **who** annotates (recruitment and well-being), **with what** (tools and model assistance), what exactly they produce (**task specification**), and how to keep labels trustworthy (**agreement** and **quality control**). It applies to [classification](./classification.md), [object detection](./object-detection.md) and [segmentation](./segmentation.md); the example task pages add what is specific to each.
