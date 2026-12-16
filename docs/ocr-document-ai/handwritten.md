@@ -11,7 +11,7 @@ last_update:
 
 *Last reviewed: 2026-07-07.*
 
-Handwritten text recognition (HTR) reads handwriting rather than print. It is harder than OCR because no two hands are alike, and it is especially valuable in Africa, where a great deal of knowledge, from personal and administrative records to centuries of scholarly manuscripts, exists only in handwriting.
+Handwritten text recognition (HTR) reads handwriting rather than print. Handwritten Text Recognition (HTR) is crucial for the digitization of historical documents in various archives ( AlKendi,2024).It is harder than OCR because no two hands are alike, and it is especially valuable in Africa, where a great deal of knowledge, from personal and administrative records to centuries of scholarly manuscripts, exists only in handwriting.
 
 :::tip[Key points]
 
@@ -25,7 +25,13 @@ Handwritten text recognition (HTR) reads handwriting rather than print. It is ha
 
 ![Handwriting varies by writer, era and region, so HTR data must cover many hands; segment lines then transcribe](images/htr-variation.svg)
 
-## What the data looks like
+![hr](images/handwritten-62fa4r1jh4.jpg)
+
+*Hand written text recongnition general pipline*
+
+adapted from ( AlKendi,2024)
+
+What the data looks like
 
 An HTR dataset pairs images of handwritten lines or pages with their transcriptions. There are two settings:
 
@@ -110,7 +116,8 @@ What slows each one down:
 <details>
 <summary>Additional references</summary>
 
-- [Kraken (Kiessling, 2019)](https://kraken.re/): the reference open engine for historical and non-Latin script HTR; `ketos` training tool is the workable path for Ajami and Ge'ez manuscripts.
+- AlKendi, W., Gechter, F., Heyberger, L. and Guyeux, C., 2024. Advancements and challenges in handwritten text recognition: A comprehensive survey. Journal of Imaging, 10(1), p.18.
+-[Kraken (Kiessling, 2019)](https://kraken.re/): the reference open engine for historical and non-Latin script HTR; `ketos` training tool is the workable path for Ajami and Ge'ez manuscripts.
 - [GOT-OCR 2.0 (Wei et al., 2024)](https://arxiv.org/abs/2409.01704): the MLLM approach useful when the HTR task requires joint reading + structured extraction.
 - [IAM Handwriting Database](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database): the standard English handwriting benchmark, on which TrOCR's handwritten models were fine-tuned and evaluated; useful for calibration.
 
