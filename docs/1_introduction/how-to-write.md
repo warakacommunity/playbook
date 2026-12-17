@@ -8,14 +8,14 @@ last_update:
 
 # How to Write a Chapter
 
-[How to Contribute](./how-to-contribute.md) covers the mechanics of making a change: editing on the site, forking, and opening a pull request. This page covers the writing itself: how to structure a page, add sections and subsections, and use the coloured callout boxes (admonitions) that make a page easy to read.
+[How to Contribute](./how-to-contribute.md) explains how to make changes to the playbook, including editing on the site, forking, and opening a pull request. This page covers the writing itself: how to structure a page, add sections and subsections, and use the colored callout boxes (admonitions) to make a page easy to read.
 
 You can write in one of **two formats**:
 
-- **Markdown**: the native format of the playbook. What you type is what gets published. Markdown is not complicated: the basics are below, and the [Markdown Guide](https://www.markdownguide.org/getting-started/) is a good place to start. Choose this if you are comfortable editing text files or using the online editor.
+- **Markdown**: the native format of the playbook. What you write is what gets published. Markdown is not complicated: the basics are covered below. The [Markdown Guide](https://www.markdownguide.org/getting-started/) is a good place to start. Choose this format if you are comfortable editing text files or using the online editor.
 - **Microsoft Word**: draft your chapter in a familiar editor, and a maintainer converts it to Markdown. Best for long chapters or for contributors who do not work with Markdown.
 
-Both produce the same published page. The rules below are written so that a Word draft and a Markdown draft turn into identical output.
+Both formats produce the same published page. The rules below are written so that a Word draft and a Markdown draft turn into identical output.
 
 :::tip[The golden rule]
 **One title, then sections.** Each page has exactly one title: a single `#` heading on the first line after the front matter (`# Speaker Diarization`). A `title:` field in the front matter is optional; if you add one, keep it identical to the `#` heading. Never type a chapter number; the sidebar shows the page's place in the playbook. Everything after the title is a section, starting at `##`. In Word, the title uses the **Title** style and sections start at **Heading 1**.
@@ -28,7 +28,7 @@ Both produce the same published page. The rules below are written so that a Word
 
 ### Sections and subsections
 
-Headings build the structure of the page and the table of contents on the right. The page title is the only `#`; every section starts one level down:
+Headings define the structure of the page and determine how the table of contents on the right is organized.  Use a single `#` for the page title ; then start sections one level below it.
 
 ```markdown
 # Page Title            ← the title, once (same as `title:` if the front matter has one)
@@ -42,17 +42,17 @@ Headings build the structure of the page and the table of contents on the right.
 
 Rules that keep pages clean:
 
-- **Use a single `#` exactly once**, for the title. Don't number it (`# 3. Data Quality`); the sidebar shows the order, and numbers break when chapters move.
+- **Use a single `#` exactly once**, for the title. Don't number it (`# 3. Data Quality`); the sidebar shows the chapter order, and numbers can become incorrect when chapters move.
 
-- **Don't skip levels.** A `##` is followed by `###`, not `####`.
-- **Keep headings short.** They become menu entries; a full sentence breaks the layout.
-- **One idea per section.** If a section runs past a screen or two, split it.
+- **Don't skip levels.** A `##` heading should be followed by a `###` heading, not`####`.
+- **Keep headings short.** They become menu entries; so avoid using full sentence.
+- **One idea per section.** If a section runs longer than a screen or two, split it.
 
 ### Citing sources
 
 Cite in the text with the author and year inside parentheses, linked to the work's entry on the [References](../references.md) page: `([Adelani et al., 2022a](../references.md#adelani-2022))`. Use the first author's surname, `et al.` for three or more authors, and a comma before the year. For two authors, name both and join them with "and" (`Fort and Sagot, 2010`). If the work is not yet on the References page, add an entry there in the same pull request.
 
-### Admonitions: the coloured callout boxes
+### Admonitions: the colored callout boxes
 
 Admonitions are the boxed callouts (like the green "golden rule" box above) that pull a reader's eye to something important. Wrap text in `:::` fences:
 
@@ -104,7 +104,7 @@ You don't need to write a whole chapter to help.
 
 ### The Key points box
 
-Every chapter page opens with one **Key points** box, placed right after its introduction paragraph. It gives a reader on a phone the page's main takeaways before they scroll:
+Every chapter page begins with one **Key points** box, placed immediately after its introduction paragraph. It gives a reader on a phone the page's main takeaways before they scroll:
 
 ```markdown
 :::tip[Key points]
@@ -115,11 +115,11 @@ Every chapter page opens with one **Key points** box, placed right after its int
 :::
 ```
 
-Use only one per page. A chapter's landing page gets one when it gives guidance of its own. Templates, the glossary, the references, case studies, section overview pages and landing pages that only list a chapter's pages do not need one.
+Use only one Key points box per page. A chapter's landing page gets one when it gives guidance of its own. Templates, the glossary, the references, case studies, section overview pages and landing pages that only list a chapter's pages do not need one.
 
 ### Other things that make a page nicer
 
-- **Code blocks**: always set the language (such as **python** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualisation:
+- **Code blocks**: always set the language (such as **python** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualization:
 
   ````markdown
   ```python title="train.py"
@@ -185,7 +185,7 @@ When the document is converted, those lines survive as-is and the playbook rende
 
 ### A few more Word tips
 
-- **Images**: paste them inline where they belong, and write a one-line caption underneath each so it can become alt text.
+- **Images**: insert them inline where they belong and write a one-line caption underneath each so it can become alt text.
 - **Links**: use Word's real hyperlinks (Insert → Link), not bare pasted URLs, so they convert correctly.
 - **Don't fake structure**: avoid manual numbering, hand-drawn boxes, or extra blank lines for spacing. Let styles do the work; the layout is applied for you on the site.
 
