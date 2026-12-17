@@ -5,12 +5,11 @@ last_update:
   date: 2026-11-29
   author: Shamsuddeen Hassan Muhammad, Martha Yifiru
 ---
-
 # Text-to-Speech
 
 **Text-to-speech (TTS)**, also called speech synthesis, is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio (acoustic waveforms). The goal of a TTS system is to map strings of letters to waveforms ([Jurafsky & Martin, 2026](../references.md#jurafsky-2026)), as Figure 1 shows.
 
-![The sentence "It is time for lunch" with an arrow pointing to its speech waveform](images/index-8ihn3b1518.png)
+![The sentence ](images/index-8ihn3b1518.png)
 
 *Figure 1. The goal of TTS: from text to waveform (adapted from [Jurafsky & Martin, 2026](../references.md#jurafsky-2026)).*
 
@@ -50,7 +49,7 @@ For African-accented English, AfroTTS trained one multi-speaker model on 136 hou
 
 The common layout, popularised by the LJSpeech dataset, is a folder of single-speaker WAV files and one metadata file linking each clip to its text. A pipe-separated file holds the original text and a normalised, spoken-form version side by side. Numbers, dates and abbreviations must be written as they are actually said before the model ever sees them:
 
-```text
+```
 # metadata.csv:  clip_id | original text | normalized (spoken) text
 yor_0001|Ó dé ní aago 8.|Ó dé ní aago mẹ́jọ.
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.
@@ -168,6 +167,8 @@ Several algorithms select the sentences (prompts) that speakers read for TTS or 
 4. Update the target speech-unit coverage and the sentence costs.
 5. Go back to step 2, and repeat until the subset is complete.
 
+Greedy sentence selection algorithm, assign costs to sentences based on binary decision, i.e. each unit in the sentence is labeled as out-of-cover or in-cover. Modified Greedy sentence selection modifies this by assigning values within the range 0-1 defined by a weighted difference of the unit to its best match found in the subset. More details can be found in (Bozkurt, 2003).
+
 ## Choosing the voice
 
 Selecting the speaker is a technical and a political decision, and the two are rarely aligned. A single-voice TTS system produces exactly one voice, and every listener will hear it as "the" way the language sounds. The choice signals which dialect, which register, which speech style, and often which gender is authoritative for the language. Involve the community in the choice; a project team decision here erodes the community's ownership of the resource.
@@ -188,7 +189,7 @@ A voice trained only on read news sounds like a newsreader, whatever it says. De
 
 Keep the tags in the metadata, next to the text:
 
-```text
+```
 # metadata.csv:  clip_id | original text | normalized (spoken) text | speech_type | style | emotion
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|read|conversational|neutral
 ```
@@ -242,9 +243,13 @@ A TTS corpus needs cleaner audio than an ASR corpus. Ask for a quiet background,
 
 ## Evaluation
 
-TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean_opinion_score): listeners rate samples for naturalness, usually on a 1 to 5 scale. Intelligibility tests then check whether listeners can actually understand the output.
+TTS quality is judged based on two criteria: quality and intelligibility. Quality deals with naturalness, fluency and clarity of the synthesized speech while intelligibility is related with whether a human listener can correctly interpret the words and meaning of the synthesized speech. 
 
-Objective measures such as Mel-Cepstral Distortion exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md).
+ TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean<em>opinion</em>score): listeners rate samples for naturalness, usually on a 1 to 5 scale. If we compare two TTS systems, AB test can be used. In this case same sentence is synthesized by two TTS  systems and the human listener chooses which of the two he/she likes better. While human evaluation is reliable, it requires significant time and resources. As a result, machine learning models, such as MOSNet (Lo et al., 2019), that predict subjective ratings can be developed. 
+
+Intelligibility tests  check whether listeners can actually understand the output. Example includes Diagnostic Rhyme Test (DRT), which tests the intelligibility of initial consonants of words that vary only with an initial consonants such as dense/tense. The test might also be based on the intelligibility of initial and final consonants of words, for example, went, sent, bent, dent and so on.
+
+Objective measures such as Mel-Cepstral Distortion (MDC) exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md). Word Error Rate (WER) can also be used as an objective measure to evaluate intelligibility by transcribing TTS output with an Automatic Speech Recognition (ASR) and comparing it with the original text. 
 
 Because MOS is collected from listeners, the listening test is an annotation task in its own right. The design below plays a synthesised clip and asks for two things: a naturalness rating, and the sentence the listener heard. The typed sentence catches a voice that sounds smooth but is hard to understand.
 
@@ -266,7 +271,7 @@ The typed-back sentence gives a second, objective signal. Compare it to the inte
 Alongside MOS, run one or more of the automatic proxies during development, remembering that they are proxies, not verdicts:
 
 - **[UTMOS](https://arxiv.org/abs/2204.02152)** and **[NISQA](https://arxiv.org/abs/2104.09494)** predict naturalness MOS. Useful for tracking training progress; not a substitute for human MOS at release.
-- **CER round-trip**: synthesise a held-out test set, transcribe with an ASR (per the [ASR chapter](../asr/index.md)), compute CER against the reference text. A low CER means the voice is intelligible enough for an ASR to read it; a rising CER during training means intelligibility is degrading.
+- **WER** and or **CER round-trip**: synthesise a held-out test set, transcribe with an ASR (per the [ASR chapter](../asr/index.md)), compute CER against the reference text. A low CER means the voice is intelligible enough for an ASR to read it; a rising CER during training means intelligibility is degrading.
 - **Speaker-similarity metrics**: for projects that clone a specific voice, or projects that need to verify a model does NOT clone one, ECAPA-TDNN or x-vector cosine similarity between reference and synthesised audio provides a signal on voice identity.
 
 ## Deployment realities
