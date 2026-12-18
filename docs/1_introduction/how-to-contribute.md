@@ -8,7 +8,7 @@ last_update:
 
 # How to Contribute
 
-You do not need to be a researcher: volunteers, students, community organisers and professionals all contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
+You do not need to be a researcher to contribute to this playbook. Volunteers, students, community organizers and professionals are all welcome to contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
 
 :::tip[Key points]
 
@@ -22,18 +22,18 @@ You do not need to be a researcher: volunteers, students, community organisers a
 
 ## Ways to contribute
 
-- **Fix or improve a page**: correct an error, clarify a sentence, add a missing reference.
-- **Write a chapter or section**: fill a gap the playbook does not yet cover.
-- **Share a case study**: what you did on a real project, including what went wrong.
-- **Add an example**: a real, verifiable dataset or paper that illustrates a point.
-- **Translate a page**: into Hausa, Amharic, Swahili, French, Portuguese, or another language.
+- **Fix or improve a page**: correct an error, clarify a sentence, or add a missing reference.
+- **Write a chapter or section**: address a topic or gap the playbook does not yet cover.
+- **Share a case study**: describe your experience with a real project, including what went wrong.
+- **Add an example**: share a real, verifiable dataset or paper that illustrates a point.
+- **Translate a page**: translate content into Hausa, Amharic, Swahili, French, Portuguese, or another language.
 - **Open a discussion**: ask a question or challenge an approach. Disagreement makes the guide better.
 
 Everything lives in one repository: [github.com/warakacommunity/playbook](https://github.com/warakacommunity/playbook).
 
 ## Pick the path that fits your change
 
-There are three ways to make a change, from the quickest to the most hands-on. Choose by how big your change is, not by how experienced you are.
+There are three ways to contribute, from the quickest to the most hands-on that require working with the repository locally. Choose the path based on the extent of the changes you want to make, not by how experienced you are.
 
 | If you want to… | Use… | Needs |
 |------|------|-------|
@@ -50,7 +50,7 @@ Best for fixing typos, rewording sentences, or adding links, on one page or seve
 1. Open the **[online editor](/?contribute=1)**.
 2. Sign in with GitHub when prompted. One click authorises you securely on GitHub, so nothing is ever typed into this site. This lets us credit your work and open the change under your name.
 3. Click **✎** next to a page, make your edit, and click **Save to changes**. The page is added to the **Pending changes** list.
-4. Repeat step 3 for every other page you want to change. If you move to another page without saving, your edit is added to the list for you.
+4. Repeat step 3 for every other page you want to change. If you move to another page without saving, the editor automatically adds your changes to the list for you.
 5. When you have finished **all** your edits, click **Submit as one PR** (the button also shows how many files are waiting).
 6. The editor lists every changed file and asks if you are sure. Choose **Keep editing** if you want to change more. If you are done, choose **Yes, I'm done: create the pull request**.
 
@@ -87,7 +87,7 @@ Best for a small change to a single file when you would rather work on GitHub di
 
 ## Path 3: Fork and pull request (for chapters and larger changes)
 
-Best for adding a new chapter or making large changes that you want to preview before submitting. This needs [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) on your computer. Even if you are new to git, you can follow these steps.
+Best for adding a new chapter or making large changes that you want to preview before submitting. This path requires [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) installed on your computer. Even if you are new to git, you can follow these steps.
 
 ### Step 1: Open an issue first
 
@@ -175,16 +175,16 @@ A maintainer will review it, suggest any changes, and merge it once it is ready.
 
 ## Writing guidelines
 
-A few things every contribution should follow:
+Every contribution should follow these guidelines:
 
-- **Write plainly.** Short sentences, active voice, one idea per paragraph. Explain jargon the first time you use it.
-- **Cite real sources.** Every claim and example must point to a real, verifiable paper, dataset, or project, never an invented or unchecked citation.
+- **Write plainly.** Use short sentences, active voice, and one idea per paragraph. Explain jargon the first time you use it.
+- **Cite real sources.** Every claim and example must point to a real, verifiable paper, dataset, or project. Do not include invented or unchecked citation.
 
-For how to structure a page, add sections and subsections, and use the coloured callout boxes (in **Markdown or Word**), see [How to Write a Chapter](./how-to-write.md). For the full style rules and deeper repository details, see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md).
+For guidance on structure a page, adding sections and subsections, and use the coloured callout boxes (in **Markdown or Word**), see [How to Write a Chapter](./how-to-write.md). For the full style rules and deeper repository details, see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md).
 
 ## Translating a page
 
-Translations are community-maintained. Use the language switcher in the top-right of the navbar to see which languages exist, and see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md) for how the translation files are organised.
+Translations are maintained by the community. Use the language switcher in the top-right of the navbar to see which languages exist, and see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md) for how the translation files are organized.
 
 ## Get help
 
@@ -192,4 +192,4 @@ Translations are community-maintained. Use the language switcher in the top-righ
 - **Chat with the community:** [Discord](https://discord.gg/ChNPHV2PPS)
 - **Found a bug:** [open an issue](https://github.com/warakacommunity/playbook/issues/new)
 
-See everyone who has contributed so far on the [Contributors](./contributors.mdx) page.
+See the people who have contributed so far on the [Contributors](./contributors.mdx) page.
