@@ -162,6 +162,10 @@ Alemohammad, H., & Booth, K. *LandCoverNet: A global benchmark land cover classi
 
 *Khaya* (mobile translation app for African languages). Algorine Inc. and Ghana NLP. App Store listing; the description lists "Submit improved translation corrections and recommendations directly from the app." [apps.apple.com/us/app/khaya/id1549294522](https://apps.apple.com/us/app/khaya/id1549294522) (accessed 24 November 2026)
 
+### AlKendi, W., et al. (2024) {#alkendi-2024}
+
+AlKendi, W., Gechter, F., Heyberger, L., & Guyeux, C. *Advancements and Challenges in Handwritten Text Recognition: A Comprehensive Survey.* Journal of Imaging, 10(1), 18. Surveys HTR methods and datasets and describes the general pipeline of preprocessing, segmentation, feature extraction, recognition and post-processing. (DOI: [10.3390/jimaging10010018](https://doi.org/10.3390/jimaging10010018))
+
 ### Amazon Mechanical Turk (2026) {#mturk-closure-2026}
 
 *Amazon Mechanical Turk closure notice.* Amazon Web Services, 2026. The MTurk home page states that Amazon Mechanical Turk permanently closed on 30 September 2026 and is no longer available. [www.mturk.com](https://www.mturk.com/) (accessed 24 November 2026)
