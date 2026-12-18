@@ -8,7 +8,7 @@ last_update:
 
 # How to Write a Chapter
 
-[How to Contribute](./how-to-contribute.md) explains how to make changes to the playbook, including editing on the site, forking, and opening a pull request. This page covers the writing itself: how to structure a page, add sections and subsections, and use the colored callout boxes (admonitions) to make a page easy to read.
+[How to Contribute](./how-to-contribute.md) explains how to make changes to the playbook, including editing on the site, forking, and opening a pull request. This page covers the writing itself: how to structure a page, add sections and subsections, and use the coloured callout boxes (admonitions) that make a page easy to read.
 
 You can write in one of **two formats**:
 
@@ -28,7 +28,7 @@ Both formats produce the same published page. The rules below are written so tha
 
 ### Sections and subsections
 
-Headings define the structure of the page and determine how the table of contents on the right is organized.  Use a single `#` for the page title ; then start sections one level below it.
+Headings define the structure of the page and determine how the table of contents on the right is organised. Use a single `#` for the page title, then start sections one level below it:
 
 ```markdown
 # Page Title            ← the title, once (same as `title:` if the front matter has one)
@@ -44,15 +44,15 @@ Rules that keep pages clean:
 
 - **Use a single `#` exactly once**, for the title. Don't number it (`# 3. Data Quality`); the sidebar shows the chapter order, and numbers can become incorrect when chapters move.
 
-- **Don't skip levels.** A `##` heading should be followed by a `###` heading, not`####`.
-- **Keep headings short.** They become menu entries; so avoid using full sentence.
+- **Don't skip levels.** A `##` heading should be followed by a `###` heading, not `####`.
+- **Keep headings short.** They become menu entries, so avoid full sentences.
 - **One idea per section.** If a section runs longer than a screen or two, split it.
 
 ### Citing sources
 
 Cite in the text with the author and year inside parentheses, linked to the work's entry on the [References](../references.md) page: `([Adelani et al., 2022a](../references.md#adelani-2022))`. Use the first author's surname, `et al.` for three or more authors, and a comma before the year. For two authors, name both and join them with "and" (`Fort and Sagot, 2010`). If the work is not yet on the References page, add an entry there in the same pull request.
 
-### Admonitions: the colored callout boxes
+### Admonitions: the coloured callout boxes
 
 Admonitions are the boxed callouts (like the green "golden rule" box above) that pull a reader's eye to something important. Wrap text in `:::` fences:
 
@@ -119,7 +119,7 @@ Use only one Key points box per page. A chapter's landing page gets one when it 
 
 ### Other things that make a page nicer
 
-- **Code blocks**: always set the language (such as **python** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualization:
+- **Code blocks**: always set the language (such as **python** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualisation:
 
   ````markdown
   ```python title="train.py"

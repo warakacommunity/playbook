@@ -8,7 +8,7 @@ last_update:
 
 # How to Contribute
 
-You do not need to be a researcher to contribute to this playbook. Volunteers, students, community organizers and professionals are all welcome to contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
+You do not need to be a researcher to contribute to this playbook. Volunteers, students, community organisers and professionals are all welcome to contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
 
 :::tip[Key points]
 
@@ -33,7 +33,7 @@ Everything lives in one repository: [github.com/warakacommunity/playbook](https:
 
 ## Pick the path that fits your change
 
-There are three ways to contribute, from the quickest to the most hands-on that require working with the repository locally. Choose the path based on the extent of the changes you want to make, not by how experienced you are.
+There are three ways to contribute, from the quickest to the most hands-on, which requires working with the repository on your own computer. Choose by how big your change is, not by how experienced you are.
 
 | If you want to… | Use… | Needs |
 |------|------|-------|
@@ -178,13 +178,13 @@ A maintainer will review it, suggest any changes, and merge it once it is ready.
 Every contribution should follow these guidelines:
 
 - **Write plainly.** Use short sentences, active voice, and one idea per paragraph. Explain jargon the first time you use it.
-- **Cite real sources.** Every claim and example must point to a real, verifiable paper, dataset, or project. Do not include invented or unchecked citation.
+- **Cite real sources.** Every claim and example must point to a real, verifiable paper, dataset, or project. Never include an invented or unchecked citation.
 
-For guidance on structure a page, adding sections and subsections, and use the coloured callout boxes (in **Markdown or Word**), see [How to Write a Chapter](./how-to-write.md). For the full style rules and deeper repository details, see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md).
+For guidance on structuring a page, adding sections and subsections, and using the coloured callout boxes (in **Markdown or Word**), see [How to Write a Chapter](./how-to-write.md). For the full style rules and deeper repository details, see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md).
 
 ## Translating a page
 
-Translations are maintained by the community. Use the language switcher in the top-right of the navbar to see which languages exist, and see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md) for how the translation files are organized.
+Translations are maintained by the community. Use the language switcher in the top-right of the navbar to see which languages exist, and see [CONTRIBUTING.md](https://github.com/warakacommunity/playbook/blob/main/CONTRIBUTING.md) for how the translation files are organised.
 
 ## Get help
 
