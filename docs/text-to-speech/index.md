@@ -5,11 +5,12 @@ last_update:
   date: 2026-11-29
   author: Shamsuddeen Hassan Muhammad, Martha Yifiru
 ---
+
 # Text-to-Speech
 
 **Text-to-speech (TTS)**, also called speech synthesis, is the reverse of automatic speech recognition (ASR): it turns written text into spoken audio (acoustic waveforms). The goal of a TTS system is to map strings of letters to waveforms ([Jurafsky & Martin, 2026](../references.md#jurafsky-2026)), as Figure 1 shows.
 
-![The sentence ](images/index-8ihn3b1518.png)
+![The sentence "It is time for lunch" with an arrow pointing to its speech waveform](images/index-8ihn3b1518.png)
 
 *Figure 1. The goal of TTS: from text to waveform (adapted from [Jurafsky & Martin, 2026](../references.md#jurafsky-2026)).*
 
@@ -49,7 +50,7 @@ For African-accented English, AfroTTS trained one multi-speaker model on 136 hou
 
 The common layout, popularised by the LJSpeech dataset, is a folder of single-speaker WAV files and one metadata file linking each clip to its text. A pipe-separated file holds the original text and a normalised, spoken-form version side by side. Numbers, dates and abbreviations must be written as they are actually said before the model ever sees them:
 
-```
+```text
 # metadata.csv:  clip_id | original text | normalized (spoken) text
 yor_0001|Ó dé ní aago 8.|Ó dé ní aago mẹ́jọ.
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.
@@ -106,7 +107,7 @@ This is also the place for language-specific pre-processing. In Amharic, for exa
 
 ### Text normalisation
 
-Once the text is clean, normalise it. Text normalisation (TN) converts non-standard and ambiguous written words (NSWs) into standard words that match the spoken form (Islam et al., 2024). It includes:
+Once the text is clean, normalise it. Text normalisation (TN) converts non-standard and ambiguous written words (NSWs) into standard words that match the spoken form ([Islam et al., 2024](../references.md#islam-2024)). It includes:
 
 - expanding abbreviations (AU as "African Union");
 - writing numbers as words (4 as "four", $50 as "fifty dollars", not "dollars five zero");
@@ -115,12 +116,12 @@ Once the text is clean, normalise it. Text normalisation (TN) converts non-stand
 
 In general, text normalisation removes ambiguity and inconsistency from the written form. It usually takes three steps: **tokenisation** identifies the potential non-standard words; **classification** labels them as abbreviations, acronyms, numbers (cardinal, ordinal, date, time, PIN code, telephone number and so on); and **expansion** converts each into standard words according to its class.
 
-Text normalisation can be rule-based, neural or hybrid. Rule-based approaches model the regular linguistic rules of the language with regular expressions or finite-state machines. Neural approaches treat normalisation as a translation task. Hybrid approaches use neural networks constrained by linguistic rules (Zhang, 2023). Large language models are now also used for text normalisation (Wong et al., 2025).
+Text normalisation can be rule-based, neural or hybrid. Rule-based approaches model the regular linguistic rules of the language with regular expressions or finite-state machines. Neural approaches treat normalisation as a translation task. Hybrid approaches use neural networks constrained by linguistic rules ([Zhang, 2023](../references.md#zhang-2023)). Large language models are now also used for text normalisation ([Wong et al., 2025](../references.md#wong-2025)).
 
 Tools for text normalisation include:
 
-- **NeMo text processing** from NVIDIA, which does both text normalisation and inverse text normalisation. It is strongest for English but has been adapted to other languages (Zhang et al., 2021; Bakhturina et al., 2022).
-- **Sparrowhawk**, an open-source implementation of Google's Kestrel text normalisation system for TTS (Ebden, 2015).
+- **NeMo text processing** from NVIDIA, which does both text normalisation and inverse text normalisation. It is strongest for English but has been adapted to other languages ([Zhang et al., 2021](../references.md#zhang-2021); [Bakhturina et al., 2022](../references.md#bakhturina-2022)).
+- **Sparrowhawk**, an open-source implementation of Google's Kestrel text normalisation system for TTS ([Ebden & Sproat, 2015](../references.md#ebden-2015)).
 - The text-processing layer of **Coqui TTS**.
 
 TTS models learn to pronounce whatever is written; garbage in, garbage out is literal here. Text normalisation is the step where an incoming prompt is rewritten so that what the model sees is exactly what should be spoken.
@@ -155,11 +156,11 @@ A pronunciation dictionary may not contain every word in the text corpus. For th
 
 ### Sentence selection algorithms
 
-Several algorithms select the sentences (prompts) that speakers read for TTS or ASR data. The quality of sentence selection affects the quality of the resulting TTS system (Taubert et al., 2022). The algorithms can be random, greedy or modified greedy.
+Several algorithms select the sentences (prompts) that speakers read for TTS or ASR data. The quality of sentence selection affects the quality of the resulting TTS system ([Taubert et al., 2022](../references.md#taubert-2022)). The algorithms can be random, greedy or modified greedy.
 
 **Random selection** draws prompts at random from a large collection of sentences. It is not optimal: the selected sentences may not cover all the units of the language, and a TTS system trained on them may produce speech that is hard to understand.
 
-**Greedy and modified greedy selection** are based instead on coverage of speech units. Greedy selection is iterative: it picks, from a large set of sentences, the smallest number of sentences that cover the largest number of speech units (phones, triphones, syllables and so on). It works as follows (Bozkurt et al., 2003):
+**Greedy and modified greedy selection** are based instead on coverage of speech units. Greedy selection is iterative: it picks, from a large set of sentences, the smallest number of sentences that cover the largest number of speech units (phones, triphones, syllables and so on). It works as follows ([Bozkurt et al., 2003](../references.md#bozkurt-2003)):
 
 1. Assign a cost to each sentence according to the number of covered and not-yet-covered speech units it contains.
 2. Select the most useful sentence (the one that covers the most speech units).
@@ -167,7 +168,7 @@ Several algorithms select the sentences (prompts) that speakers read for TTS or 
 4. Update the target speech-unit coverage and the sentence costs.
 5. Go back to step 2, and repeat until the subset is complete.
 
-Greedy sentence selection algorithm, assign costs to sentences based on binary decision, i.e. each unit in the sentence is labeled as out-of-cover or in-cover. Modified Greedy sentence selection modifies this by assigning values within the range 0-1 defined by a weighted difference of the unit to its best match found in the subset. More details can be found in (Bozkurt, 2003).
+Greedy selection scores each unit in a sentence with a binary decision: the unit is either already covered or not yet covered. Modified greedy selection replaces this with a value between 0 and 1, a weighted difference between the unit and its best match in the subset selected so far ([Bozkurt et al., 2003](../references.md#bozkurt-2003)).
 
 ## Choosing the voice
 
@@ -189,7 +190,7 @@ A voice trained only on read news sounds like a newsreader, whatever it says. De
 
 Keep the tags in the metadata, next to the text:
 
-```
+```text
 # metadata.csv:  clip_id | original text | normalized (spoken) text | speech_type | style | emotion
 yor_0002|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|Ẹ kú àárọ̀, ẹ jọ̀wọ́ jókòó.|read|conversational|neutral
 ```
@@ -243,13 +244,13 @@ A TTS corpus needs cleaner audio than an ASR corpus. Ask for a quiet background,
 
 ## Evaluation
 
-TTS quality is judged based on two criteria: quality and intelligibility. Quality deals with naturalness, fluency and clarity of the synthesized speech while intelligibility is related with whether a human listener can correctly interpret the words and meaning of the synthesized speech. 
+TTS output is judged on two criteria: quality and intelligibility. Quality covers the naturalness, fluency and clarity of the synthesised speech. Intelligibility is whether a listener can correctly understand the words and meaning of what was said.
 
- TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean<em>opinion</em>score): listeners rate samples for naturalness, usually on a 1 to 5 scale. If we compare two TTS systems, AB test can be used. In this case same sentence is synthesized by two TTS  systems and the human listener chooses which of the two he/she likes better. While human evaluation is reliable, it requires significant time and resources. As a result, machine learning models, such as MOSNet (Lo et al., 2019), that predict subjective ratings can be developed. 
+TTS quality is judged mostly by people. The standard measure is the [Mean Opinion Score (MOS)](https://en.wikipedia.org/wiki/Mean_opinion_score): listeners rate samples for naturalness, usually on a 1 to 5 scale. To compare two TTS systems, use an A/B test: both systems synthesise the same sentence, and the listener chooses the one they prefer. Human evaluation is reliable but takes significant time and resources, so models that predict listeners' ratings, such as MOSNet ([Lo et al., 2019](../references.md#lo-2019)), are also used.
 
-Intelligibility tests  check whether listeners can actually understand the output. Example includes Diagnostic Rhyme Test (DRT), which tests the intelligibility of initial consonants of words that vary only with an initial consonants such as dense/tense. The test might also be based on the intelligibility of initial and final consonants of words, for example, went, sent, bent, dent and so on.
+Intelligibility tests check whether listeners can actually understand the output. The Diagnostic Rhyme Test (DRT), for example, tests initial consonants with pairs of words that differ only in that consonant, such as *dense* and *tense*. Other tests cover initial and final consonants, with word sets such as *went, sent, bent, dent*.
 
-Objective measures such as Mel-Cepstral Distortion (MDC) exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md). Word Error Rate (WER) can also be used as an objective measure to evaluate intelligibility by transcribing TTS output with an Automatic Speech Recognition (ASR) and comparing it with the original text. 
+Objective measures such as Mel-Cepstral Distortion (MCD) exist and help track progress during development. They correlate only loosely with what a human ear hears, so native-speaker listening tests remain the real measure of a voice. For how to design those tests (anchored rating scales, A/B comparisons, and the controls that keep judgements honest), see [Human Evaluation Designs](../3_annotation-design/human-evaluation-designs.md). Word Error Rate (WER) can also measure intelligibility objectively: transcribe the TTS output with an automatic speech recognition (ASR) system and compare the transcript with the original text.
 
 Because MOS is collected from listeners, the listening test is an annotation task in its own right. The design below plays a synthesised clip and asks for two things: a naturalness rating, and the sentence the listener heard. The typed sentence catches a voice that sounds smooth but is hard to understand.
 
@@ -271,7 +272,7 @@ The typed-back sentence gives a second, objective signal. Compare it to the inte
 Alongside MOS, run one or more of the automatic proxies during development, remembering that they are proxies, not verdicts:
 
 - **[UTMOS](https://arxiv.org/abs/2204.02152)** and **[NISQA](https://arxiv.org/abs/2104.09494)** predict naturalness MOS. Useful for tracking training progress; not a substitute for human MOS at release.
-- **WER** and or **CER round-trip**: synthesise a held-out test set, transcribe with an ASR (per the [ASR chapter](../asr/index.md)), compute CER against the reference text. A low CER means the voice is intelligible enough for an ASR to read it; a rising CER during training means intelligibility is degrading.
+- **WER or CER round-trip**: synthesise a held-out test set, transcribe with an ASR (per the [ASR chapter](../asr/index.md)), compute CER against the reference text. A low CER means the voice is intelligible enough for an ASR to read it; a rising CER during training means intelligibility is degrading.
 - **Speaker-similarity metrics**: for projects that clone a specific voice, or projects that need to verify a model does NOT clone one, ECAPA-TDNN or x-vector cosine similarity between reference and synthesised audio provides a signal on voice identity.
 
 ## Deployment realities
