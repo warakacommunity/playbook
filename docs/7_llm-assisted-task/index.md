@@ -2,7 +2,7 @@
 ready: true
 title: LLM-Assisted Data
 last_update:
-  date: 2026-12-15
+  date: 2026-12-18
   author: Shamsuddeen Hassan Muhammad
 ---
 
@@ -23,6 +23,10 @@ Pages in this chapter:
 - [Quality assurance and validation](./quality-assurance-and-validation.md): checking synthetic data and LLM labels before use.
 - [Bias, representation and privacy](./bias-and-privacy.md): cultural skew, personal data and leakage.
 - [Documentation, disclosure and risk](./documentation-and-risk.md): what to record, what to disclose, and what can go wrong.
+- [Working in African languages](./african-language-guidance.md): what changes for low-resource languages.
+- [Worked example](./worked-example.md): one small project from start to finish.
+- [Checklists and templates](./checklists.md): short lists to run before each stage.
+- [Open challenges](./open-challenges.md): questions the field has not settled.
 
 :::tip[Key points]
 
