@@ -196,6 +196,10 @@ const sidebars = {
         'llm-assisted-task/quality-assurance-and-validation',
         'llm-assisted-task/bias-and-privacy',
         'llm-assisted-task/documentation-and-risk',
+        'llm-assisted-task/african-language-guidance',
+        'llm-assisted-task/worked-example',
+        'llm-assisted-task/checklists',
+        'llm-assisted-task/open-challenges',
       ]),
     ]),
 
