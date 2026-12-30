@@ -11,7 +11,7 @@ import DecisionTree from '@site/src/components/DecisionTree/DecisionTree';
 
 # Licensing decision tree
 
-A licence can only grant what the people in the data agreed to and what the sources you built on allow. This tree walks those two constraints first, then the community's wishes, and ends at a licence, a restricted or split release, or a step you must take before releasing anything. Work through it before the [project charter](../templates/project-charter.md) is signed, and again before release, because consent terms and source data often change during a project. The reasoning behind each licence is in [Data Governance](../data-governance/index.md); the practical notes on each type are in [Licensing](../6_documentation/licensing.md).
+A licence can only grant what the people in the data agreed to and what the sources you built on allow. This tree walks through those two constraints first, then the community's wishes, and ends at a licence, a restricted or split release, or a step you must take before releasing anything. Work through it before the [project charter](../templates/project-charter.md) is signed, and again before release, because consent terms and source data often change during a project. The reasoning behind each licence is in [Data Governance](../data-governance/index.md); the practical notes on each type are in [Licensing](../6_documentation/licensing.md).
 
 :::tip[Key points]
 

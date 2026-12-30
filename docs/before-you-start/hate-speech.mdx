@@ -33,7 +33,7 @@ This task is different from the others in this chapter in three ways:
 
 Search Hugging Face, Lanfrica, or the ACL Anthology for hate speech in a major African language and you will find many small datasets, each with its own labels and guidelines. The one that brings most of them together is:
 
-- **AfriHate** ([Muhammad et al., 2025a](../references.md#afrihate-2025)): tweets in 15 languages. Algerian Arabic, Amharic, Hausa, Igbo, Kinyarwanda, Moroccan Arabic, Nigerian Pidgin, Oromo, Somali, Swahili, Tigrinya, Twi, isiXhosa, Yorùbá, and isiZulu. Each tweet is labelled hate, abusive, or normal, and hateful tweets also carry a target (ethnicity, politics, gender, disability, religion, or other).
+- **AfriHate** ([Muhammad et al., 2025a](../references.md#afrihate-2025)): tweets in 15 languages. Algerian Arabic, Amharic, Hausa, Igbo, Kinyarwanda, Moroccan Arabic, Nigerian Pidgin, Oromo, Somali, Swahili, Tigrinya, Twi, isiXhosa, Yorùbá, and isiZulu. Each tweet is labeled hate, abusive, or normal, and hateful tweets also carry a target (ethnicity, politics, gender, disability, religion, or other).
 
 The data is on the [Hugging Face Hub](https://huggingface.co/datasets/afrihate/afrihate). The [GitHub repository](https://github.com/AfriHate/AfriHate) lists the language coordinators, who are good people to contact.
 
@@ -43,8 +43,8 @@ You will also find datasets for **nearby tasks** that look useful: emotion data 
 
 - **Licence.** The Hugging Face card lists Apache 2.0, which allows commercial use. The text is tweets, so also check whether the platform's terms affect what you plan to do.
 - **Access.** Gated. You must log in to Hugging Face and agree to share your contact details before you can download it.
-- **Fit.** Twitter/X posts from 2012 to 2023 ([Muhammad et al., 2025a](../references.md#afrihate-2025)). Comments on other platforms, radio call-ins, WhatsApp messages, or forums look different. Hate speech also changes fast: new slurs, codewords, and spellings appear all the time, so older data misses them.
-- **Script.** Mostly Latin script. Amharic and Tigrinya are in Ethiopic script, Algerian Arabic is in Arabic script, and Moroccan Arabic appears in both Arabic and Latin script.
+- **Fit.** Twitter/X posts from 2012 to 2023 ([Muhammad et al., 2025a](../references.md#afrihate-2025)). Comments on other platforms, radio call-ins, WhatsApp messages, or forums look different. Hate speech also changes fast: new slurs, codewords, and spellings appear constantly, so older data misses them.
+- **Script.** Mostly Latin script. Amharic and Tigrinya use Ethiopic script, Algerian Arabic uses Arabic script, and Moroccan Arabic appears in both Arabic and Latin script.
 - **Code-switching.** African-language hate speech often mixes in English, French, or Arabic, and the AfriHate authors note that code-mixing made even identifying the language of a tweet hard ([Muhammad et al., 2025a](../references.md#afrihate-2025)). The offensive part can sit exactly where the switch happens. Check how much of your target text mixes languages, and include such text in your evaluation.
 - **Labels.** Hate, abusive, and normal, plus a target for hateful tweets. What counts as hate is specific to a culture, a region, and a time: a word that is neutral in one place can carry a history of violence in another. Read the paper's definitions before assuming they match yours. Do not import a label scheme from an English corpus without consulting the affected communities.
 - **Splits.** Fixed splits. Each test set has at least 100 examples of each class, so the rare hate class can be measured ([Muhammad et al., 2025a](../references.md#afrihate-2025)). Real content is mostly not hate, so also report results per class with the number of examples, not just one overall score.
@@ -54,7 +54,7 @@ You will also find datasets for **nearby tasks** that look useful: emotion data 
 
 ## Step 3: Reuse, extend, or build
 
-Find the row that matches your situation, then follow it across. The first question is whether your language is covered by AfriHate.
+Find the row that matches your situation, then follow it across. First, ask whether your language is covered by AfriHate.
 
 <div className="decision-table">
 

@@ -33,11 +33,11 @@ News sites, blogs, forums, encyclopedias. Reachable by scraping or, where availa
 
 ### Institutional and government archives
 
-Court records, parliamentary proceedings, census documents, ministry publications. Often higher-quality and more consistently in the target language than open-web text, especially where governments publish in several official or regional languages. The NCHLT text corpora for ten South African languages, for example, were sourced mostly from government websites and documents, because other data providers were reluctant to have their data released openly without limitations ([Eiselen and Puttkammer, 2014](../references.md#eiselen-puttkammer-2014)). Access is usually slower (requests, sometimes fees) but the resulting text tends to need less cleaning.
+Court records, parliamentary proceedings, census documents, ministry publications. Often higher-quality and more consistently in the target language than open-web text, especially where governments publish in several official or regional languages. The NCHLT text corpora for ten South African languages, for example, were sourced mostly from government websites and documents because other data providers were reluctant to release their data openly without limitations ([Eiselen and Puttkammer, 2014](../references.md#eiselen-puttkammer-2014)). Access is usually slower (requests, sometimes fees), but the resulting text tends to need less cleaning.
 
 ### Community and oral sources
 
-Interviews, recorded proverbs, folktales, radio call-in shows, community meetings: sources that exist because people are talking, not because someone wrote something down. This is often the *only* viable source for languages without a strong written tradition, and it's where the playbook's core principle bites hardest: this data cannot be collected well by people outside the language community ([Nekoto et al., 2020](../references.md#nekoto-2020); [Bird, 2020](../references.md#bird-2020)). Recruit speakers and collectors through the community's own networks, such as language associations, community leaders and local radio.
+Interviews, recorded proverbs, folktales, radio call-in shows, community meetings: sources that exist because people are talking, not because someone wrote something down. This is often the *only* viable source for languages without a strong written tradition, and it's where the playbook's core principle bites hardest: people outside the language community cannot collect this data well ([Nekoto et al., 2020](../references.md#nekoto-2020); [Bird, 2020](../references.md#bird-2020)). Recruit speakers and collectors through the community's own networks, such as language associations, community leaders and local radio.
 
 ### Broadcast and media archives
 
@@ -45,11 +45,11 @@ Radio and television archives, where accessible, sit between "scraped from the o
 
 ### Existing datasets and corpora
 
-Don't discount work that's already been done. Datasets like AfriSenti for sentiment ([Muhammad et al., 2023a](../references.md#muhammad-2023)), or community-translated parallel data such as MAFAND-MT ([Adelani et al., 2022b](../references.md#mafand-2022)), exist precisely so the next project doesn't have to start from zero for a given language or task. Catalogues such as [Lanfrica](https://lanfrica.com/) help you find them. Always check the license and intended use before reusing or redistributing.
+Don't discount work that's already been done. Datasets like AfriSenti for sentiment ([Muhammad et al., 2023a](../references.md#muhammad-2023)) or community-translated parallel data such as MAFAND-MT ([Adelani et al., 2022b](../references.md#mafand-2022)) exist so the next project doesn't have to start from zero for a given language or task. Catalogs such as [Lanfrica](https://lanfrica.com/) help you find them. Always check the license and intended use before reusing or redistributing.
 
 ### Religious and literary texts
 
-Bible translations, hymnals, and similar texts (distributed through corpora like JW300 or the BibleNLP eBible corpus) cover an unusually large number of low-resource languages, often more than any other parallel-text source: JW300 covered over 300 languages ([Agić and Vulić, 2019](../references.md#agic-2019)) and the eBible corpus covers 833 ([Akerman et al., 2023](../references.md#ebible-2023)). They're genuinely useful, especially as a bootstrap, but come with a well-documented register problem: religious text is formal, archaic, and topically narrow, and translation models trained on JW300 and the Bible do not generalise well to domains such as news and everyday conversation ([MENYO-20k, 2021](../references.md#menyo-2021)). Treat it as a starting point, not a representative sample or the sole corpus: a model trained only on religious text is locked into one narrow, formal domain.
+Bible translations, hymnals, and similar texts (distributed through corpora like JW300 or the BibleNLP eBible corpus) cover an unusually large number of low-resource languages, often more than any other parallel-text source: JW300 covered over 300 languages ([Agić and Vulić, 2019](../references.md#agic-2019)) and the eBible corpus covers 833 ([Akerman et al., 2023](../references.md#ebible-2023)). They're genuinely useful, especially as a bootstrap, but come with a well-documented register problem: religious text is formal, archaic, and topically narrow, and translation models trained on JW300 and the Bible do not generalize well to domains such as news and everyday conversation ([MENYO-20k, 2021](../references.md#menyo-2021)). Treat it as a starting point, not a representative sample or the sole corpus: a model trained only on religious text is locked into one narrow, formal domain.
 
 Check the rights, too. JW300 is no longer a safe option: the copyright notice on its source website bars text and data mining, a request for permission was refused, and Masakhane stopped using it ([Cashdan, 2025](../references.md#cashdan-2025)).
 
@@ -73,6 +73,6 @@ No single source is "best" in the abstract; the right choice depends on the moda
 
 ## Further reading
 
-- [Lanfrica](../references.md#lanfrica): a catalogue of African language datasets, models and papers, the first place to check whether a source already exists.
+- [Lanfrica](../references.md#lanfrica): a catalog of African language datasets, models and papers, the first place to check whether a source already exists.
 - [Mozilla Common Voice (n.d.)](../references.md#mozilla-cv-playbook-text): the Common Voice community playbook page on text, on how to find and clear openly licensed sentences for recording campaigns.
 - [Lanfrica (n.d.)](../references.md#lanfrica-licensing): why unclear licences leave many African datasets unusable.

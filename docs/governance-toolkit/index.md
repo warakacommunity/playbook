@@ -44,7 +44,7 @@ The documents were cross-checked so that the rules they share agree. Where the d
 
 ## What the toolkit is not
 
-It is not legal advice. Every template carries a disclaimer for a reason: data protection, employment, and copyright law differ by country, and several of the questions the toolkit raises have no settled answer in many African jurisdictions. Use the documents to arrive at a well-reasoned draft, then have someone qualified in the relevant country read it.
+It is not legal advice. Every template carries a disclaimer for a reason: data protection, employment, and copyright law differ by country, and several of the questions the toolkit raises have no settled answer in many African jurisdictions. Use the documents to produce a well-reasoned draft, then have someone qualified in the relevant country review it.
 
 It is also not a substitute for the conversation with the community. The templates carry opinionated defaults, following the playbook's [editorial rule for templates](../templates/index.md#editorial-rules-for-templates), so that a project starts from a good position rather than a blank page. The community's answer overrides the default every time.
 

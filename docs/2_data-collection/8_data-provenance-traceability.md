@@ -40,22 +40,22 @@ The gap is real in practice. An audit of more than 1,800 text datasets found lic
 
 ### Transformation logs
 
-- **Preprocessing steps** – Record cleaning, normalisation, and filtering operations  
-- **Annotation processes** – Track labelling methods and guidelines used, including any model that pre-labelled items or chose which items to label (see [Record what the model did](../3_annotation-design/model-assisted-annotation.md#record-what-the-model-did))
+- **Preprocessing steps** – Record cleaning, normalization, and filtering operations
+- **Annotation processes** – Track labeling methods and guidelines used, including any model that pre-labeled items or chose which items to label (see [Record what the model did](../3_annotation-design/model-assisted-annotation.md#record-what-the-model-did))
 - **Modifications** – Log any changes made to the data after collection  
 - **Audit trails** – Maintain records for reproducibility and verification  
 
-Record the annotation tool, spreadsheet or script used for labelling, with its version, alongside each batch. If the tool is updated mid-project, the batch record shows which labels were made under which version and configuration.
+Record the annotation tool, spreadsheet or script used for labeling, with its version, alongside each batch. If the tool is updated mid-project, the batch record shows which labels were made under which version and configuration.
 
 ### Label-level change history
 
-Lock or version submitted labels rather than silently overwriting them. Keep who created, changed or deleted each label and when, so every released label can be traced through review and correction. On sensitive projects, do not let annotators hard-delete submitted work; route corrections through an authorised reviewer. For field audio, lock the submitted recording and its label because the recording may be impossible to repeat. The [agri-advisory reviewer chain](../agri-advisory/diagnosis-labelling.md#what-the-data-looks-like) is a worked example: each action on a label is appended, never overwritten.
+Lock or version submitted labels rather than silently overwriting them. Keep who created, changed or deleted each label and when, so every released label can be traced through review and correction. On sensitive projects, do not let annotators hard-delete submitted work; route corrections through an authorized reviewer. For field audio, lock the submitted recording and its label because the recording may be impossible to repeat. The [agri-advisory reviewer chain](../agri-advisory/diagnosis-labelling.md#what-the-data-looks-like) is a worked example: each action on a label is appended, never overwritten.
 
-This history supports accountability, but it must not prevent an authorised withdrawal or erasure. Apply those requests to active data and future exports, and record the action without publishing the person's identity or reason. Data already released publicly cannot be recalled: retracted datasets have kept circulating through copies and derived datasets, often without their documentation ([Peng et al., 2021](../references.md#peng-2021); [Luccioni et al., 2022](../references.md#luccioni-2022)); see [Withdrawal](../legal-consent/index.md#withdrawal). Governance events such as role and policy changes belong in the separate [accountability log](../data-governance/index.md#keep-an-accountability-log).
+This history supports accountability, but it must not prevent an authorized withdrawal or erasure. Apply those requests to active data and future exports, and record the action without publishing the person's identity or reason. Data already released publicly cannot be recalled: retracted datasets have kept circulating through copies and derived datasets, often without their documentation ([Peng et al., 2021](../references.md#peng-2021); [Luccioni et al., 2022](../references.md#luccioni-2022)); see [Withdrawal](../legal-consent/index.md#withdrawal). Governance events such as role and policy changes belong in the separate [accountability log](../data-governance/index.md#keep-an-accountability-log).
 
 ## A dataset card you can version
 
-Per-record provenance, like the fields the collectors and cleaner attach to each line, answers "where did this row come from". A dataset card answers the same question for the dataset as a whole, in a single file that lives in the repository next to the data and changes with it. Writing it as YAML keeps it readable, diff-friendly in version control, and parseable by tooling. This format follows the spirit of the documentation standards covered in [Documentation](../6_documentation/documentation.md), such as datasheets ([Gebru et al., 2021](../references.md#gebru-2021)), data statements ([Bender and Friedman, 2018](../references.md#bender-friedman-2018)) and Data Cards ([Pushkarna et al., 2022](../references.md#pushkarna-2022)), kept short enough to actually maintain.
+Per-record provenance, like the fields the collectors and cleaner attach to each line, answers "where did this row come from?" A dataset card answers the same question for the dataset as a whole, in a single file that lives in the repository next to the data and changes with it. Writing it as YAML keeps it readable, diff-friendly in version control, and parseable by tooling. This format follows the spirit of the documentation standards covered in [Documentation](../6_documentation/documentation.md), such as datasheets ([Gebru et al., 2021](../references.md#gebru-2021)), data statements ([Bender and Friedman, 2018](../references.md#bender-friedman-2018)), and Data Cards ([Pushkarna et al., 2022](../references.md#pushkarna-2022)), and keeps it short enough to maintain.
 
 ```yaml
 # dataset-card.yaml
@@ -103,7 +103,7 @@ Two fields here earn their place specifically for African-language work. Recordi
 
 ## A transformation log that travels with the data
 
-The dataset card records the current state. A transformation log records the history, one appended line each time the data changes, so that a released version can always be traced back through every step that produced it. Appending to a JSONL log is enough, and it costs nothing to keep:
+The dataset card records the current state. A transformation log records the history, appending one line each time the data changes, so a released version can always be traced back through every step that produced it. Appending to a JSONL log is enough, and it costs nothing to keep:
 
 ```json
 {"version": "1.0.0", "date": "2026-02-16", "action": "initial-collection", "records": 24901, "by": "A. Bello", "notes": "raw scrape + wikipedia pull"}

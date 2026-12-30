@@ -9,7 +9,7 @@ last_update:
 
 # Collaboration and Shared Tasks
 
-Beyond standing communities, African NLP advances through organised collaboration: shared tasks, benchmarks, workshops and open challenges that pool effort towards a common goal. No single group can cover hundreds of languages, so these are how scattered work becomes shared infrastructure.
+Beyond standing communities, African NLP advances through organized collaboration: shared tasks, benchmarks, workshops and open challenges that pool effort towards a common goal. No single group can cover hundreds of languages, so these are how scattered work becomes shared infrastructure.
 
 :::tip[Key points]
 
@@ -23,7 +23,7 @@ Beyond standing communities, African NLP advances through organised collaboratio
 
 ## Shared tasks and benchmarks
 
-A shared task sets a common problem, a common dataset and a common way of scoring, then invites everyone to take part. Many teams build data and models for the same goal at once, and the field gets a benchmark to measure progress against afterwards.
+A shared task sets a common problem, a common dataset and a common way of scoring, then invites everyone to take part. Many teams build data and models for the same goal at once, and the field gets a benchmark to measure progress against afterward.
 
 African NLP has used this pattern often and well:
 
@@ -39,7 +39,7 @@ Workshops and challenges are where the community gathers, plans and recruits:
 
 - **The AfricaNLP workshop**, held each year alongside a major conference, is a main venue for new African-language work.
 - **The Deep Learning Indaba and its IndabaX events** build the skills and relationships that make collaboration possible ([Deep Learning Indaba](../references.md#deep-learning-indaba)).
-- **Open data challenges** turn this energy towards data directly. Zindi competitions and the AI4D African Language Dataset Challenge rewarded the creation of open datasets that did not exist before ([Siminyu et al., 2021](../references.md#siminyu-2021)).
+- **Open data challenges** turn this energy directly toward data. Zindi competitions and the AI4D African Language Dataset Challenge rewarded the creation of open datasets that did not exist before ([Siminyu et al., 2021](../references.md#siminyu-2021)).
 - **Dataset calls** continue the pattern. The Deep Learning Indaba 2026 call for African datasets invited text, audio, video and other data in areas such as language and culture, health and agriculture ([Deep Learning Indaba, 2026](../references.md#indaba-datasets-2026)).
 
 If you are starting out, joining one of these is often a better first move than working alone, because the community will help you build something that lasts.

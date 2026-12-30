@@ -12,7 +12,7 @@ last_update:
 
 *Worked example. Last reviewed: 2026-07-07.*
 
-This page applies the [four steps from Before You Start](./index.md) to named entity recognition (NER): finding people, organisations, places, and dates in text. It uses **MasakhaNER** as the example because it is the best-documented NER effort for African languages. If your language is not mentioned here, go back to [Step 1](./index.md#step-1-search-for-prior-work) and search.
+This page applies the [four steps from Before You Start](./index.md) to named entity recognition (NER): finding people, organizations, places, and dates in text. It uses **MasakhaNER** as the example because it is the best-documented NER effort for African languages. If your language is not mentioned here, go back to [Step 1](./index.md#step-1-search-for-prior-work) and search.
 
 :::tip[Key points]
 
@@ -26,14 +26,14 @@ This page applies the [four steps from Before You Start](./index.md) to named en
 
 ## Step 1: What a search turns up
 
-Search Hugging Face, Lanfrica, or the ACL Anthology for NER in almost any major African language and you will quickly reach two datasets:
+Search Hugging Face, Lanfrica, or the ACL Anthology for NER in almost any major African language, and you will quickly reach two datasets:
 
 - **MasakhaNER 2** ([Adelani et al., 2022a](../references.md#adelani-2022)): 20 languages. Bambara, Chichewa, chiShona, Ewe, Fon, Ghomala, Hausa, Igbo, isiXhosa, isiZulu, Kinyarwanda, Kiswahili, Luganda, Luo, Mossi, Nigerian Pidgin, Setswana, Twi, Wolof, and Yorùbá.
 - **MasakhaNER 1** ([Adelani et al., 2021](../references.md#adelani-2021)): the first 10 languages. Version 2 covers most of them, but version 1 is still the one to use for **Amharic**, which version 2 does not include. Its paper also explains how the annotation process was designed.
 
 The data is on the [Hugging Face Hub](https://huggingface.co/datasets/masakhane/masakhaner2), and the [GitHub repository](https://github.com/masakhane-io/masakhane-ner) has the annotation guidelines and evaluation scripts.
 
-You will also find **automatically labelled ("silver") NER data** that covers many more languages, such as WikiAnn, built by projecting labels from Wikipedia links rather than by human annotators ([Pan et al., 2017](../references.md#wikiann-2017)). It is tempting because of its coverage. Step 2 is where you find out whether its quality is good enough for your purpose.
+You will also find **automatically labeled ("silver") NER data** that covers many more languages, such as WikiAnn, built by projecting labels from Wikipedia links rather than by human annotators ([Pan et al., 2017](../references.md#wikiann-2017)). It is tempting because of its coverage. Step 2 is where you find out whether its quality is good enough for your purpose.
 
 ## Step 2: Judging MasakhaNER 2 against the checklist
 
@@ -42,15 +42,15 @@ You will also find **automatically labelled ("silver") NER data** that covers ma
 - **Fit.** News text from local news sources ([Adelani et al., 2022a](../references.md#adelani-2022)). Social media, government documents, or speech transcripts look different, so expect lower accuracy on them.
 - **Script.** Latin script only. Hausa Ajami, Arabic-script Wolof, and Ge'ez-script languages are not covered.
 - **Code-switching.** The sentences are monolingual. Real text often mixes languages within a sentence (Hausa–English, Swahili–English, French–Wolof). If yours does, expect results to be worse than the published numbers.
-- **Labels.** Person, organisation, location, and date ([Adelani et al., 2022a](../references.md#adelani-2022)). "Organisation" may not match what your use case means by it, so read the guidelines before assuming the label set fits.
+- **Labels.** Person, organization, location, and date ([Adelani et al., 2022a](../references.md#adelani-2022)). "Organization" may not match what your use case means by it, so read the guidelines before assuming the label set fits.
 - **Splits.** Fixed train, development, and test splits, so results are comparable across papers.
 - **Guidelines.** Released. Even if your language is not covered, the guidelines are the best starting point for writing your own.
-- **Quality.** Each language was annotated by three native speakers, supervised by a language coordinator ([Adelani et al., 2022a](../references.md#adelani-2022)). The papers describe the process in detail.
+- **Quality.** Three native speakers annotated each language, supervised by a language coordinator ([Adelani et al., 2022a](../references.md#adelani-2022)). The papers describe the process in detail.
 - **Diacritics.** In Yorùbá, Igbo, and several other languages, tone marks carry meaning. The MasakhaNER 2 team had native speakers add missing diacritics to Yorùbá text before annotation ([Adelani et al., 2022a](../references.md#adelani-2022)). Check that your text processing keeps them, or entity boundaries will shift and results will look worse than they are.
 
 ## Step 3: Reuse, extend, or build
 
-Find the row that matches your situation, then follow it across. The first question is whether your language is covered by MasakhaNER 2.
+Find the row that matches your situation, then follow it across. The first question is whether MasakhaNER2 covers your language.
 
 <div className="decision-table">
 
@@ -65,11 +65,11 @@ Find the row that matches your situation, then follow it across. The first quest
 
 ## Step 4: Learning from the people who built it
 
-MasakhaNER was built by volunteer researchers and native-speaker annotators across Africa. Their way of organising the work is worth studying before you design your own project.
+MasakhaNER was built by volunteer researchers and native-speaker annotators across Africa. Their way of organizing the work is worth studying before you design your own project.
 
 **Read first:**
 
-- The **[MasakhaNER case study](../case-studies/masakhaner.md)** in this playbook: how the project was organised and what the team learned.
+- The **[MasakhaNER case study](../case-studies/masakhaner.md)** in this playbook: how the project was organized and what the team learned.
 - The **MasakhaNER 2 paper** ([Adelani et al., 2022a](../references.md#adelani-2022)): the 20-language dataset and its analysis.
 - The **MasakhaNER 1 paper** ([Adelani et al., 2021](../references.md#adelani-2021)): how the annotation process was designed.
 - The **participatory research paper** ([Nekoto et al., 2020](../references.md#nekoto-2020)): the Masakhane way of working that MasakhaNER grew out of.

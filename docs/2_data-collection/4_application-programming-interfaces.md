@@ -53,7 +53,7 @@ This isn't a story about one platform behaving badly. It's the generic risk of a
 
 ## A worked example: pulling from a Wikimedia API
 
-Of the categories above, the Wikimedia APIs are the safest to learn on: they are built for reuse, cover many African languages, and are run by the non-profit Wikimedia Foundation. The example below pulls article extracts from a language edition of Wikipedia, archives each raw response exactly as received, and records provenance for each article. For full-article extracts the API returns one page per request, so the script asks for one title at a time and pauses between requests. Swap `lang` for any Wikipedia language code, such as `yo` (Yorùbá), `sw` (Swahili), `ha` (Hausa), or `am` (Amharic).
+Of the categories above, the Wikimedia APIs are the safest to learn on: they are built for reuse, cover many African languages, and are run by the non-profit Wikimedia Foundation. The example below pulls article extracts from a language edition of Wikipedia, archives each raw response exactly as received, and records provenance for each article. For full-article extracts, the API returns one page per request, so the script asks for one title at a time and pauses between requests. Swap `lang` for any Wikipedia language code, such as `yo` (Yorùbá), `sw` (Swahili), `ha` (Hausa), or `am` (Amharic).
 
 ```python
 import json
@@ -111,9 +111,9 @@ if __name__ == "__main__":
             time.sleep(1)               # one request at a time, with a pause
 ```
 
-The order of operations matters here. The raw response is written to disk before anything is extracted from it, so that if the schema turns out to differ from what was expected, or access changes later, the original pull is preserved and the parsing can be redone offline. Each record carries its license (`CC BY-SA 4.0` for Wikipedia text, which means downstream reuse must attribute and share alike; Wikipedia text is also available under the GFDL), the exact endpoint, and the pull time ([Wikimedia Foundation, 2023](../references.md#wikimedia-terms-2023)).
+The order of operations matters here. The raw response is written to disk before anything is extracted from it, so if the schema differs from what was expected, or access changes later, the original pull is preserved, and parsing can be redone offline. Each record carries its license (`CC BY-SA 4.0` for Wikipedia text, which means downstream reuse must attribute and share alike; Wikipedia text is also available under the GFDL), the exact endpoint, and the pull time ([Wikimedia Foundation, 2023](../references.md#wikimedia-terms-2023)).
 
-That is the provenance discipline from [Data Provenance and Traceability](./data-provenance-traceability) applied at the point of collection, where it is cheap, rather than reconstructed afterwards, where it is often impossible. The script also sends a `User-Agent` with contact details: Wikimedia asks every script to identify itself this way and may block clients that use a generic or empty one ([Wikimedia Foundation, n.d.](../references.md#wikimedia-user-agent-policy)).
+That is the provenance discipline from [Data Provenance and Traceability](./data-provenance-traceability) applied at the point of collection, where it is cheap, rather than reconstructed afterward, where it is often impossible. The script also sends a `User-Agent` with contact details: Wikimedia asks every script to identify itself this way and may block clients that use a generic or empty one ([Wikimedia Foundation, n.d.](../references.md#wikimedia-user-agent-policy)).
 
 ## The bigger pattern
 

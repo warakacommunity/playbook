@@ -32,7 +32,7 @@ Datasets directly influence the behavior of language AI systems. Poor handling o
 - **Annotation bias** – Monitor inconsistencies across annotators  
 - **Mitigation strategies** – Apply re-sampling, re-weighting, or guideline refinement  
 
-Annotation bias is well documented. Models trained on crowdsourced data can learn the habits of a few prolific annotators rather than the task, so keep the annotators of your test set separate from those of your training set ([Geva et al., 2019](../references.md#geva-2019)). In widely used hate speech datasets, markers of African American English correlated with offensive labels, models trained on that data flagged such tweets as offensive at up to twice the rate of others, and telling annotators about the dialect made them less likely to label a tweet offensive ([Sap et al., 2019](../references.md#sap-2019)). The same risk applies to dialects and varieties of African languages, so recruit annotators who know the varieties in your data.
+Annotation bias is well documented. Models trained on crowdsourced data can learn the habits of a few prolific annotators rather than the task, so keep the annotators of your test set separate from those of your training set ([Geva et al., 2019](../references.md#geva-2019)). In widely used hate speech datasets, markers of African American English correlated with offensive labels; models trained on that data flagged such tweets as offensive at up to twice the rate of others, and telling annotators about the dialect made them less likely to label a tweet offensive ([Sap et al., 2019](../references.md#sap-2019)). The same risk applies to dialects and varieties of African languages, so recruit annotators who know the varieties in your data.
 
 ### PII detection and removal
 
@@ -46,11 +46,11 @@ Check that any automated detector has been tested on your language before you re
 ### Anonymisation strategies {#anonymization-strategies}
 
 - **De-identification** – Remove or replace identifiable information  
-- **Pseudonymisation** – Substitute identifiers with artificial labels, for the annotators as well as the people in the data: see [Personally identifiable information](../data-governance/index.md#personally-identifiable-information) for pseudonymizing annotator IDs in exports.
+- **Pseudonymization** – Substitute identifiers with artificial labels, for the annotators as well as the people in the data: see [Personally identifiable information](../data-governance/index.md#personally-identifiable-information) for pseudonymizing annotator IDs in exports.
 - **Aggregation** – Present data in grouped form to prevent re-identification  
-- **Risk assessment** – Evaluate re-identification risks after anonymisation  
+- **Risk assessment** – Evaluate re-identification risks after anonymization
 
-Pseudonymised data is still personal data in law: under the GDPR, data that can be linked back to a person with additional information remains personal data, and only data that no longer identifies anyone falls outside the regulation ([European Union, 2016](../references.md#gdpr-2016)). Re-identification is also easier than it looks: one study estimated that 99.98% of Americans would be correctly re-identified in any dataset using 15 demographic attributes ([Rocher et al., 2019](../references.md#rocher-2019)). Treat removing names as a first step, not as anonymization.
+Pseudonymized data is still personal data in law: under the GDPR, data that can be linked back to a person with additional information remains personal data, and only data that no longer identifies anyone falls outside the regulation ([European Union, 2016](../references.md#gdpr-2016)). Re-identification is also easier than it looks: one study estimated that 99.98% of Americans would be correctly re-identified in any dataset using 15 demographic attributes ([Rocher et al., 2019](../references.md#rocher-2019)). Treat removing names as a first step, not as anonymization.
 
 ### Sensitive attribute and content handling
 
@@ -77,10 +77,10 @@ Report results per subgroup, not only overall. Disaggregated evaluation of comme
 - **Transparency practices** – Share collection, processing, and annotation details  
 - **Governance policies** – Define rules for dataset usage and distribution  
 
-Established templates cover most of this: datasheets ([Gebru et al., 2021](../references.md#gebru-2021)), data statements for NLP ([Bender and Friedman, 2018](../references.md#bender-friedman-2018)) and Data Cards ([Pushkarna et al., 2022](../references.md#pushkarna-2022)). For governance, the CARE principles set out a community's authority over data about it ([Carroll et al., 2020](../references.md#carroll-2020)), and the BigScience project describes a distributed governance structure for language data ([Jernite et al., 2022](../references.md#jernite-2022)). See [Data governance](../data-governance/index.md) for how to apply them.
+Established templates cover most of this: datasheets ([Gebru et al., 2021](../references.md#gebru-2021)), data statements for NLP ([Bender and Friedman, 2018](../references.md#bender-friedman-2018)) and Data Cards ([Pushkarna et al., 2022](../references.md#pushkarna-2022)). For governance, the CARE principles outline a community's authority over its data ([Carroll et al., 2020](../references.md#carroll-2020)), and the BigScience project describes a distributed governance structure for language data ([Jernite et al., 2022](../references.md#jernite-2022)). See [Data governance](../data-governance/index.md) for how to apply them.
 
 ## Further reading
 
 - [Nekoto et al., 2020](../references.md#nekoto-2020): how Masakhane involved native speakers as co-creators of data and models.
-- [Bird, 2020](../references.md#bird-2020): centring the communities whose languages are at stake rather than treating them as data sources.
+- [Bird, 2020](../references.md#bird-2020): centering the communities whose languages are at stake rather than treating them as data sources.
 - [Peng et al., 2021](../references.md#peng-2021): why released datasets need ongoing stewardship to limit harm.

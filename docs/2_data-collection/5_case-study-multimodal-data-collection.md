@@ -13,7 +13,7 @@ A worked example of what happens when a collection plan has to satisfy two modal
 
 ## The task
 
-ArtELingo-28 is a benchmark built to study how people from different cultures respond emotionally to the same piece of visual art, across 28 languages. For every image, annotators in many languages independently chose the dominant emotion the artwork evoked, from a fixed set of eight (or chose "something else"), and wrote a short caption explaining why. The result is roughly 200,000 annotations over 2,000 WikiArt images (around 140 annotations per image across the 25 languages added in this release; the other three languages come from the earlier ArtELingo), making it possible to compare, image by image, whether annotators in two different languages read the same painting the same way ([Mohamed et al., 2024](../references.md#artelingo28-2024)).
+ArtELingo-28 is a benchmark built to study how people from different cultures respond emotionally to the same piece of visual art, across 28 languages. For each image, annotators in many languages independently chose the dominant emotion the artwork evoked from a fixed set of eight (or chose "something else") and wrote a short caption explaining why. The result is roughly 200,000 annotations over 2,000 WikiArt images (around 140 annotations per image across the 25 languages added in this release; the other three languages come from the earlier ArtELingo), making it possible to compare, image by image, whether annotators in two different languages read the same painting the same way ([Mohamed et al., 2024](../references.md#artelingo28-2024)).
 
 This is a genuinely multimodal collection problem: the image layer and the text layer come from completely different places, are governed by different rules, and have to be collected in a way that keeps them aligned.
 
@@ -25,9 +25,9 @@ Reusing existing images instead of collecting new ones doesn't remove the licens
 
 ## Decision 2: cross-cultural comparison sets a constraint before annotation starts
 
-The entire scientific premise, that you can compare how different language communities respond to "the same" artwork, depends on every language annotating the same underlying image set. That sounds obvious, but it has to be designed into the collection plan from day one.
+The entire scientific premise, that you can compare how different language communities respond to "the same" artwork, depends on every language annotating the same underlying image set. That sounds obvious, but it must be built into the collection plan from day one.
 
-If a future, larger version of this kind of project draws its images from sources with looser licensing rather than a fixed, pre-cleared set, it has to confirm that image availability is consistent across every language's split *before* annotation begins, not after. A test set that's accidentally missing a handful of images in one language's annotation batch quietly breaks the comparison the whole project is built to support.
+If a future, larger version of this kind of project draws its images from sources with looser licensing rather than a fixed, pre-cleared set, it must confirm consistent image availability across every language's split *before* annotation begins, not after. A test set that's accidentally missing a handful of images in one language's annotation batch quietly breaks the comparison the whole project is built to support.
 
 This is a collection-stage decision masquerading as an annotation-stage problem. By the time annotators are working, it's too late to fix cheaply.
 

@@ -34,7 +34,7 @@ The people whose language it is should have the final say over how their data is
 - AI4D's African Language Program, which built open datasets through community challenges and short research fellowships ([Siminyu et al., 2021](../references.md#siminyu-2021));
 - large speech corpora such as NaijaVoices, recorded by community members rather than scraped ([Emezue et al., 2025](../references.md#emezue-2025)).
 
-It also reflects a wider call to decolonise language technology by centring the communities whose languages are at stake, instead of treating them as data sources ([Bird, 2020](../references.md#bird-2020)).
+It also reflects a wider call to decolonize language technology by centering the communities whose languages are at stake, instead of treating them as data sources ([Bird, 2020](../references.md#bird-2020)).
 
 Self-determination is not a single veto at release. It shapes every earlier choice: what gets collected, from whom, on what terms, and who may use the result.
 
@@ -79,7 +79,7 @@ This is not optional for the recording-based collection common in African-langua
 
 NaijaVoices shows what good practice looks like. To build an 1,800-hour Igbo, Hausa, and Yorùbá speech corpus from more than 5,000 voice donors, it trained community facilitators in the ethics of data collection and informed consent. Those facilitators explained the project, its purpose, and the intended use of the data to each contributor before any recording began ([Emezue et al., 2025](../references.md#emezue-2025)).
 
-Settle informed consent, fair compensation, and clear data-rights terms together, at the point of collection. The Esethu Framework is one example: it paid its isiXhosa contributors a fair rate, and its licence keeps ownership of the data with the community while setting written terms for research and commercial use ([Esethu Framework, 2025](../references.md#esethu-2025)). Adding consent afterwards is usually impossible, which makes this an early decision rather than a late one.
+Settle informed consent, fair compensation, and clear data-rights terms together, at the point of collection. The Esethu Framework is one example: it paid its isiXhosa contributors a fair rate, and its licence keeps ownership of the data with the community while setting written terms for research and commercial use ([Esethu Framework, 2025](../references.md#esethu-2025)). Adding consent afterward is usually impossible, so this is an early decision rather than a late one.
 
 ### Rights over sourced and contributed data
 
@@ -104,7 +104,7 @@ Software licences such as MIT or Apache-2.0 are not built for data, and a code l
 
 ### African and community licences
 
-Fully open CC licences assume the goal is maximum reuse. For low-resource African data, maximum reuse often means a well-funded foreign lab can take the corpus, train on it, and give nothing back to the speakers. A newer class of community-centred licences exists to close that gap, and the most developed of them is African.
+Fully open CC licences assume the goal is maximum reuse. For low-resource African data, maximum reuse often means a well-funded foreign lab can take the corpus, train on it, and give nothing back to the speakers. A newer class of community-centered licences exists to close that gap, and the most developed of them is African.
 
 The Nwulite Obodo Open Data License (NOODL) takes its name from the Igbo for "raising, reviving, and building the community," and it was written to address the inequitable openness that standard licences impose on African dataset creators ([NOODL, 2025](../references.md#noodl-2025)). Its central idea is to set terms by who the reuser is. Users in Africa and other developing nations may reuse the data freely on a share-alike basis and distribute adaptations within the region. Users outside those regions accept the same share-alike terms and must also return royalties or other benefits to the African dataset owners. Openness becomes reciprocal rather than a one-way export.
 
@@ -118,7 +118,7 @@ Whatever licence you pick, require attribution and record provenance: where the 
 
 ### Personally identifiable information
 
-African-language collection routinely captures personal data: names and places in text, and, unavoidably, voices in audio and faces in images, which identify a person directly. Collect as little as the task needs, anonymise where you can by masking names and stripping metadata, and never treat a recorded voice as anonymous. Where identifiable data is essential, it has to rest on explicit, informed consent, and the consent terms must travel with the data. For images and video, [Visual privacy](../image-data/visual-privacy.md) covers what in a frame can identify someone, how to strip file metadata, and where blurring fails.
+African-language collection routinely captures personal data: names and places in text, and, unavoidably, voices in audio and faces in images, which identify a person directly. Collect as little as the task needs, anonymize where you can by masking names and stripping metadata, and never treat a recorded voice as anonymous. Where identifiable data is essential, it has to rest on explicit, informed consent, and the consent terms must travel with the data. For images and video, [Visual privacy](../image-data/visual-privacy.md) covers what in a frame can identify someone, how to strip file metadata, and where blurring fails.
 
 The people who label the data need protecting too. An export from an annotation tool usually records who made each label, often as a name, an email address, or an account ID. Released as they are, these fields show which person called a post hateful, and in hate-speech, political, or religious data that can put an annotator at risk. Replace them with pseudonyms before the data leaves the team:
 
@@ -127,7 +127,7 @@ The people who label the data need protecting too. An export from an annotation 
 - **Stable across versions.** Keep the same key for every version of a dataset (v1.0, v1.1, and so on). Changing the key changes every pseudonym and breaks comparisons between versions; it is the project ID in the hash, not a new key, that keeps pseudonyms different across datasets.
 - **Reversible only on purpose.** If no one should ever be able to re-identify an annotator, keep no table that maps pseudonyms to people, and remember that the key itself works like a mapping for anyone who also holds the list of account IDs. If you do need to trace labels back, for example to answer a withdrawal request or investigate a quality issue, keep the mapping and the key under access control, separate from the released data.
 
-Pseudonyms are not anonymity on their own. In a small team, extra fields such as an annotator's region, dialect, or gender can single a person out, so release only the annotator attributes the dataset really needs. Crediting annotators by name in the [dataset card](../templates/dataset-card.md) (see [Benefit-sharing and credit](#benefit-sharing-and-credit)) is compatible with this, as long as the list of names cannot be joined to the labels. Keep internal administrative and working-hours records out of the public release. Decide all of this in the [ethics review](#a-lightweight-ethics-review) before annotation starts, and record in the dataset card which annotator fields were pseudonymised and how.
+Pseudonyms are not anonymity on their own. In a small team, extra fields such as an annotator's region, dialect, or gender can single a person out, so release only the annotator attributes the dataset really needs. Crediting annotators by name in the [dataset card](../templates/dataset-card.md) (see [Benefit-sharing and credit](#benefit-sharing-and-credit)) is compatible with this, as long as the list of names cannot be joined to the labels. Keep internal administrative and working-hours records out of the public release. Decide all of this in the [ethics review](#a-lightweight-ethics-review) before annotation starts, and record in the dataset card which annotator fields were pseudonymized and how.
 
 ### Data about your annotators
 
@@ -157,7 +157,7 @@ Data has to be kept safe while people are working on it, not only when it is rel
 | Personal data that must be worked on offline (for example, field speech in low-connectivity areas) | First check that the consent terms and the applicable law allow data on devices (see [Decide whether data may live on devices](../2_data-collection/10_offline-field-operations.md#decide-whether-data-may-live-on-devices)). If they do: encrypt local copies; let each annotator keep the data on one device only; delete downloaded data after a set period, once the annotator's work has synced. |
 | Low-risk demos and practice items for training annotators | Ordinary precautions are usually enough. |
 
-Some precautions apply whatever the risk level:
+Some precautions apply regardless of the risk level:
 
 - Use full-disk encryption on field laptops and phones.
 - On shared or internet-café machines, make sure the annotator syncs their work and local data is cleared when they log out.
@@ -195,7 +195,7 @@ Never put passwords, tokens or other secrets in the log. Keep it only as long as
 
 ### Make the rules enforceable
 
-Some rules should hold for every project in an organisation or community, rather than be left to each project lead. For example:
+Some rules should hold for every project in an organization or community, rather than be left to each project lead. For example:
 
 - no export or public release without a licence and a consent text;
 - exports only by named people;
@@ -227,11 +227,11 @@ Plan now for the re-use requests that will come later, for example:
 - a foreign university wants to remix it into a larger multilingual release;
 - a government asks for a filtered version.
 
-Before any such request arrives, name the decision body and its process (for example majority vote, unanimous consent, and consultation timelines) in the release documentation. After release, the community keeps the decision rights while a named steward carries out the day-to-day duties; [Who owns the long tail](../9_dataset-lifecycle/maintenance.md#who-owns-the-long-tail) explains that split and how to plan for succession.
+Before any such request arrives, name the decision body and its process (for example, majority vote, unanimous consent, and consultation timelines) in the release documentation. After release, the community keeps the decision rights while a named steward carries out the day-to-day duties; [Who owns the long tail](../9_dataset-lifecycle/maintenance.md#who-owns-the-long-tail) explains that split and how to plan for succession.
 
 ### Benefit-sharing and credit
 
-Governance is hollow if value only flows outward. Benefit-sharing means the gains from a dataset, whether recognition, compensation, capacity, tools, or a share of downstream value, return to the contributors and their community. This is the organising idea behind the Kaitiakitanga License's principle that benefit flows to the source, the Esethu framework's reinvestment of licensing revenue into the dataset and local jobs, and NaijaVoices' "data farming" model, a reciprocal relationship in which the communities that provide the data are engaged in, and benefit from, its collection ([Te Hiku Media](../references.md#tehiku-kaitiakitanga); [Esethu Framework, 2025](../references.md#esethu-2025); [Emezue et al., 2025](../references.md#emezue-2025)). At a minimum, credit the annotators, speakers, and communities by name in datasheets and publications. They are co-creators, and naming them is the cheapest benefit-sharing there is.
+Governance is hollow if value only flows outward. Benefit-sharing means the gains from a dataset, whether recognition, compensation, capacity, tools, or a share of downstream value, return to the contributors and their community. This is the organizing idea behind the Kaitiakitanga License's principle that benefit flows to the source, the Esethu framework's reinvestment of licensing revenue into the dataset and local jobs, and NaijaVoices' "data farming" model, a reciprocal relationship in which the communities that provide the data are engaged in, and benefit from, its collection ([Te Hiku Media](../references.md#tehiku-kaitiakitanga); [Esethu Framework, 2025](../references.md#esethu-2025); [Emezue et al., 2025](../references.md#emezue-2025)). At a minimum, credit the annotators, speakers, and communities by name in datasheets and publications. They are co-creators, and naming them is the cheapest form of benefit-sharing.
 
 :::note[How this connects]
 Governance decisions made here set the terms for everything downstream: what you may [collect](../2_data-collection/1_data-modalities.md), how you run [annotation](../3_annotation-design/annotation-task-design.md), and what you record in [Documentation](../6_documentation/documentation.md). Get governance right early and the rest of the project stands on solid ground.

@@ -31,7 +31,7 @@ This page is about the operations side: decisions, rules and checks for the proj
 
 ### Decide whether data may live on devices
 
-Offline work means data sits on a contributor's phone or laptop, sometimes for days. Decide this per project, not per tool. For public text such as news sentences this is usually fine. For recordings of identifiable people, health information, or anything your consent forms limit, check that the consent wording and the data-protection law that applies allow storage on personal devices, and what happens if a phone is lost or shared ([Legal, consent, and community IP](../legal-consent/index.md#consent)). If contributor-owned devices are prohibited but offline storage is allowed, use secured project-owned devices. If offline storage itself is prohibited, the project must be online-only. Where device storage is allowed, apply the controls in [Securing data during annotation](../data-governance/index.md#securing-data-during-annotation).
+Offline work means data sits on a contributor's phone or laptop, sometimes for days. Decide this per project, not per tool. For public text such as news sentences, this is usually fine. For recordings of identifiable people, health information, or anything your consent forms limit, check that the consent wording and the applicable data-protection law allow storage on personal devices, and what happens if a phone is lost or shared ([Legal, consent, and community IP](../legal-consent/index.md#consent)). If contributor-owned devices are prohibited but offline storage is allowed, use secured project-owned devices. If offline storage itself is prohibited, the project must be online-only. Where device storage is allowed, apply the controls in [Securing data during annotation](../data-governance/index.md#securing-data-during-annotation).
 
 ### Survey the devices you will rely on
 
@@ -50,12 +50,12 @@ Ask every contributor a few short questions at enrolment, and keep the answers w
 Some steps need a connection and should never be left until the contributor is in the field:
 
 - **Sign-in and enrolment.** Create accounts, sign in on the device, and confirm that a later launch works with the network off.
-- **Contributor consent.** Complete contributor or account consent during a connected session, and record or scan it. Consent from field participants, such as farmers or speakers, is different: capture their written or oral consent on the device while offline and synchronise it with the data it covers; see [Quality, consent and release](../agri-advisory/quality-consent-release.md) for one way to do this.
+- **Contributor consent.** Complete contributor or account consent during a connected session, and record or scan it. Consent from field participants, such as farmers or speakers, is different: capture their written or oral consent on the device while offline and synchronize it with the data it covers; see [Quality, consent and release](../agri-advisory/quality-consent-release.md) for one way to do this.
 - **Work packets.** Download the items, the guidelines, the label set and any media each person will need, and check that they open with the network off. A packet should be small enough to download over the connection the contributor actually has.
 
 ## Sync without losing work
 
-Work done offline waits in a queue on the device and is sent when a connection returns. Two rules matter for operations:
+Offline work waits in a queue on the device and is sent when a connection returns. Two rules matter for operations:
 
 - **Every item of work carries an ID made on the device** (see [the local-first pattern](../deployment/offline.md#what-local-first-means-in-practice)), so a phone that retries a send never creates duplicate annotations.
 - **Work the server refuses is kept, not dropped.** The server may reject a send because the project was closed, the item was removed, or a field is invalid. The device should hold that work and show it to the contributor or a coordinator, who can retry it, fix it, or discard it on purpose. Losing a day's work to a bad sync is the fastest way to lose a field team.
@@ -69,7 +69,7 @@ A conflict happens when the same item is changed on two devices, or on a device 
 A common simple policy is *last writer wins*: whichever copy arrives last replaces the other. That is simple, but it throws away one person's work without telling anyone. Avoid it for annotation. Use one of two safer policies:
 
 - **One item, one person, one device.** While an item is assigned to someone working offline, nobody else may edit it. This prevents most conflicts, and it suits field collection, where each collector owns their own captures.
-- **Hold conflicts for a person to resolve.** When both copies changed, keep both and show them side by side to the annotator or a reviewer, who picks one, keeps both, or merges them. Some local-first sync systems work this way: they keep both conflicting values and leave the choice to the application or the user ([Kleppmann et al., 2019](../references.md#kleppmann-2019)).
+- **Hold conflicts for a person to resolve.** When both copies change, keep both and show them side by side to the annotator or a reviewer, who picks one, keeps both, or merges them. Some local-first sync systems work this way: they keep both conflicting values and leave the choice to the application or the user ([Kleppmann et al., 2019](../references.md#kleppmann-2019)).
 
 Whichever you choose, log every resolved conflict with who resolved it and how.
 
@@ -77,15 +77,15 @@ Whichever you choose, log every resolved conflict with who resolved it and how.
 
 Offline work can arrive after the item already has the number of annotations it needed, because other people submitted first. Decide in advance what happens:
 
-- **Honour work that was validly assigned.** If the item was assigned to the contributor before it filled up, accept the submission. Extra annotations are rarely wasted: they can feed [agreement checks](../3_annotation-design/workflow-adjudication.md#use-multiple-annotators-per-item) or adjudication.
+- **Honor work that was validly assigned.** If the item was assigned to the contributor before it filled up, accept the submission. Extra annotations are rarely wasted: they can feed [agreement checks](../3_annotation-design/workflow-adjudication.md#use-multiple-annotators-per-item) or adjudication.
 - **Do not reject work for lateness alone.** Reject late work only if it was never assigned, and tell the contributor why.
 
 ## Manage device storage
 
 Phones fill up, and when they do, the system or the browser may delete stored data to make room. Browser-based tools are especially exposed:
 
-- Under storage pressure, a browser can delete all of a site's stored data at once, which can include work that has not been sent ([MDN Web Docs, 2026a](../references.md#mdn-storage-quotas)).
-- Safari can also delete a site's stored data if the site has not been used for seven days of browser use ([MDN Web Docs, 2026a](../references.md#mdn-storage-quotas)).
+- Under storage pressure, a browser can delete all of a site's stored data at once, including work that has not been sent ([MDN Web Docs, 2026a](../references.md#mdn-storage-quotas)).
+- Safari can also delete a site's stored data if the site hasn't been used for seven days ([MDN Web Docs, 2026a](../references.md#mdn-storage-quotas)).
 
 Ask contributors to open the tool and sync at least weekly. If your tool is browser-based, check that it asks the browser for persistent storage, which exempts it from eviction under storage pressure ([MDN Web Docs, 2026a](../references.md#mdn-storage-quotas)). Three habits protect unsent work:
 
@@ -117,7 +117,7 @@ Before you scale, run part of the pilot with the network off, and include these 
 
 ## Budget for connectivity
 
-Include data bundles or airtime for every contributor who works on their own phone, and enough for the initial work-packet downloads, which are the largest. Set a check-in schedule (for example weekly, at a place with a connection) where coordinators sync devices, hand out new packets and answer questions. Internet shutdowns and power cuts happen, so leave slack in the timeline ([Project Management](../project-management/index.md#7-manage-risks)).
+Include data bundles or airtime for every contributor who works on their own phone, and enough for the initial work-packet downloads, which are the largest. Set a check-in schedule (for example, weekly, at a place with a connection) where coordinators sync devices, hand out new packets and answer questions. Internet shutdowns and power cuts happen, so leave slack in the timeline ([Project Management](../project-management/index.md#7-manage-risks)).
 
 ## A worked example
 

@@ -25,7 +25,7 @@ The Masakhane community captures this spirit in its name, which means "we build 
 
 ## The communities and what they do
 
-The ecosystem has a recognisable shape. The list below is not exhaustive, and it grows every year.
+The ecosystem has a recognizable shape. The list below is not exhaustive, and it grows every year.
 
 | Group | Role |
 |---|---|
@@ -41,8 +41,8 @@ The ecosystem has a recognisable shape. The list below is not exhaustive, and it
 
 Good African-language datasets increasingly come from partnerships across academia, industry and communities. Each partner brings something different:
 
-- **University centres** bring linguistic depth and continuity. Examples include the Data Science for Social Impact group at the University of Pretoria, the Maseno Centre for Applied AI in Kenya, and SADiLaR, South Africa's national language-resource infrastructure.
-- **Companies and funders** bring scale and money. African Next Voices paired local centres with Gates Foundation funding to record thousands of hours of speech ([African Next Voices, 2025](../references.md#african-next-voices)), and Lacuna Fund supports dataset creation across the continent ([Lacuna Fund, n.d.](../references.md#lacuna-fund)).
+- **University centers** bring linguistic depth and continuity. Examples include the Data Science for Social Impact group at the University of Pretoria, the Maseno Center for Applied AI in Kenya, and SADiLaR, South Africa's national language-resource infrastructure.
+- **Companies and funders** bring scale and money. African Next Voices paired local centers with Gates Foundation funding to record thousands of hours of speech ([African Next Voices, 2025](../references.md#african-next-voices)), and Lacuna Fund supports dataset creation across the continent ([Lacuna Fund, n.d.](../references.md#lacuna-fund)).
 
 The healthiest partnerships keep the community in control of the data, even when the money comes from outside. This is the central argument of the [data governance](../data-governance/index.md) chapter.
 
@@ -71,5 +71,5 @@ Recognition should make participation more visible and rewarding without turning
 
 - Publish personal totals without consent.
 - Frame monitoring as motivation, or use rankings to pressure people into faster work.
-- Send pushy re-engagement messages or penalise people for taking a break.
+- Send pushy re-engagement messages or penalize people for taking a break.
 - Make public comparisons that expose contributors with low volumes or those working on sensitive material.

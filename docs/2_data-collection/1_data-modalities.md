@@ -44,7 +44,7 @@ Text is the most common starting point, and the one with the most existing tooli
 - Only a small fraction of the world's languages have the resources that current language technology relies on ([Joshi et al., 2020](../references.md#joshi-2020)).
 - An audit of 205 web-crawled corpora found systematic problems in the lower-resource ones: at least 15 contained no usable text, a significant share had less than half acceptable sentences, and many were mislabelled or used ambiguous language codes ([Kreutzer et al., 2022](../references.md#kreutzer-2022)).
 
-Both studies are discussed in the [Introduction](../1_introduction/introduction.md). Text "exists", in the sense that you can find files containing it. Whether it exists in a form worth training on is a separate, harder question.
+Both studies are discussed in the [Introduction](../1_introduction/introduction.md). Text "exists" in the sense that you can find files containing it. Whether it exists in a form worth training on is a separate, harder question.
 
 ### Speech and audio
 
@@ -56,11 +56,11 @@ Image data splits into two different collection problems depending on whether yo
 
 ### Video
 
-Combines the cost structure of audio (recording, consent) with the storage and bandwidth cost of images, multiplied by time. Video is rarely collected for its own sake in low-resource-language work; it usually appears bundled with another goal: sign language corpora (for example Bible translations signed in African sign languages; [Gueuwou et al., 2023](../references.md#jwsign-2023); [AfriSign, 2025](../references.md#afrisign-2025)), instructional content, or as source material from which audio and frames are later extracted.
+Combines the cost structure of audio (recording, consent) with the storage and bandwidth cost of images, multiplied by time. Video is rarely collected for its own sake in low-resource-language work; it usually appears bundled with another goal: sign language corpora (for example, Bible translations signed in African sign languages; [Gueuwou et al., 2023](../references.md#jwsign-2023); [AfriSign, 2025](../references.md#afrisign-2025)), instructional content, or as source material from which audio and frames are later extracted.
 
 ### Multimodal data
 
-Strictly speaking this isn't a separate modality but a *combination*: paired text-image, audio-video, or image-caption data, collected so the modalities can be analyzed together or against each other. The collection problem here compounds: you need both modalities to exist for the same underlying item, often from different sources, and you need to track which pairs go together. The [case study](./case-study-multimodal-data-collection) later in this chapter walks through exactly this problem for a 28-language image-caption-emotion dataset.
+Strictly speaking, this isn't a separate modality but a *combination*: paired text-image, audio-video, or image-caption data, collected so the modalities can be analyzed together or against each other. The collection problem here compounds: you need both modalities to exist for the same underlying item, often from different sources, and you need to track which pairs go together. The [case study](./case-study-multimodal-data-collection) later in this chapter walks through exactly this problem for a 28-language image-caption-emotion dataset.
 
 ### The modalities at a glance
 
