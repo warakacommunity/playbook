@@ -40,7 +40,7 @@ You will also find **copies of the same data** uploaded by other accounts, and s
 - **Licence.** Check the copy you use. The main Hugging Face card says CC BY 4.0, but other copies on the Hub, including the NaijaSenti card, are tagged CC BY-NC-SA (non-commercial, share-alike). If you are building a product, confirm the licence with the authors first.
 - **Access.** Openly downloadable from Hugging Face and GitHub.
 - **Fit.** Twitter/X text only. It is short, informal, and full of abbreviations and hashtags. Customer service transcripts, health surveys, formal writing, or long comments look very different. Always build an evaluation set from your own target domain.
-- **Culture.** What reads as negative in one culture can read as neutral or even polite in another, and the meaning of an expression can shift over time: the AfriSenti team notes a Twi expression that was once an insult but is now used playfully ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Indirect criticism can easily be labelled neutral by annotators from outside the culture. Read the paper's annotation section before writing your own guidelines.
+- **Culture.** What reads as negative in one culture can read as neutral or even polite in another, and an expression's meaning can shift over time: the AfriSenti team notes a Twi expression that was once an insult but is now used playfully ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Indirect criticism can easily be labeled neutral by annotators from outside the culture. Read the paper's annotation section before writing your own guidelines.
 - **Code-switching.** Normal, not an edge case. Tweets in the covered languages often mix in English, French, Arabic, or a regional lingua franca. In NaijaSenti, 43% of Igbo, 23% of Hausa, and 19% of Yorùbá tweets were code-mixed ([Muhammad et al., 2022](../references.md#naijasenti-2022)). Your data will likely mix languages too.
 - **Script.** Amharic and Tigrinya are in Ge'ez script. Algerian and Moroccan Arabic tweets may appear in Arabic or Latin script. Check that your text processing handles both.
 - **Labels.** Three classes: positive, negative, neutral. Neutral is often the hardest class. Sarcasm, mixed feelings, indirect expression, and plain facts can all end up there unless the guidelines say otherwise. NaijaSenti used separate mixed and indeterminate labels during annotation, and the AfriSenti teams discarded many sarcastic tweets that annotators could not agree on ([Muhammad et al., 2022](../references.md#naijasenti-2022); [Muhammad et al., 2023a](../references.md#muhammad-2023)). For a list of sentence types that are hard to label, see [Mohammad (2016)](../references.md#mohammad-2016). Report results per class, not only an overall score (see [core principles](../1_introduction/core-principles.md)).
@@ -48,12 +48,12 @@ You will also find **copies of the same data** uploaded by other accounts, and s
 - **Splits.** Fixed train, development, and test splits for every language, so results are comparable across papers. The test sets have been public since 2023.
 - **Guidelines.** Partial. The repository has a guidelines file for Algerian Arabic only. The paper describes the annotation process for each language.
 - **Quality.** Annotated by native speakers. Individual annotator labels are released for several languages, so you can measure agreement yourself.
-- **Privacy.** The tweets were anonymised: user mentions were replaced with `@user` and URLs were removed ([Muhammad et al., 2023a](../references.md#muhammad-2023)). If you collect new social media data, do the same, and check the platform's terms before you redistribute it.
-- **Transfer.** Sentiment depends on culture-specific words and idioms, so do not assume it transfers between languages as well as more structural tasks may. In the AfriSenti zero-shot experiments, the source languages that transferred best depended on the target: Hausa or Amharic for Oromo, and Hausa or Yorùbá for Tigrinya ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Measure transfer before you rely on it.
+- **Privacy.** The tweets were anonymized: user mentions were replaced with `@user` and URLs were removed ([Muhammad et al., 2023a](../references.md#muhammad-2023)). If you collect new social media data, do the same, and check the platform's terms before you redistribute it.
+- **Transfer.** Sentiment depends on culture-specific words and idioms, so do not assume it transfers between languages as well as more structural tasks may. In the AfriSenti zero-shot experiments, the best-performing source languages depended on the target: Hausa or Amharic for Oromo, and Hausa or Yorùbá for Tigrinya ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Measure transfer before you rely on it.
 
 ## Step 3: Reuse, extend, or build
 
-Find the row that matches your situation, then follow it across. The first question is whether your language is covered by AfriSenti or NaijaSenti.
+Find the row that matches your situation, then follow it across. First, ask whether your language is covered by AfriSenti or NaijaSenti.
 
 <div className="decision-table">
 
@@ -73,7 +73,7 @@ AfriSenti was built by native-speaker researchers and annotators in many African
 **Read first:**
 
 - The **AfriSenti paper** ([Muhammad et al., 2023a](../references.md#muhammad-2023)): the 14-language dataset, especially the section on the challenges of curating each language.
-- The **NaijaSenti paper** ([Muhammad et al., 2022](../references.md#naijasenti-2022)): how tweets in four Nigerian languages were collected, filtered, and labelled.
+- The **NaijaSenti paper** ([Muhammad et al., 2022](../references.md#naijasenti-2022)): how tweets in four Nigerian languages were collected, filtered, and labeled.
 - The **participatory research paper** ([Nekoto et al., 2020](../references.md#nekoto-2020)): the Masakhane way of working that AfriSenti follows.
 
 **Questions to ask the authors:**
@@ -84,7 +84,7 @@ AfriSenti was built by native-speaker researchers and annotators in many African
 
 ## Further reading
 
-- [Quality at a glance](../references.md#kreutzer-2022) (Kreutzer et al., 2022): an audit of web-crawled low-resource data. Read it before you trust scraped or automatically labelled sentiment data.
+- [Quality at a glance](../references.md#kreutzer-2022) (Kreutzer et al., 2022): an audit of web-crawled low-resource data. Read it before you trust scraped or automatically labeled sentiment data.
 - [A practical guide to sentiment annotation](../references.md#mohammad-2016) (Mohammad, 2016): the sentence types annotators find hardest to label, and question wording that helps.
 - [Two contrasting data annotation paradigms](../references.md#rottger-2022) (Röttger et al., 2022): whether your guidelines should capture annotators' different views or enforce one standard. Decide this before you write your neutral rules.
 

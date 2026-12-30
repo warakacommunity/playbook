@@ -12,11 +12,11 @@ last_update:
 A model can do part of the annotation work before or while a person does the rest. For example:
 
 - a tagger proposes part-of-speech tags;
-- a speech recogniser drafts a transcript;
+- a speech recognizer drafts a transcript;
 - a diarization pipeline proposes speaker turns;
 - a segmentation model turns a click into a mask.
 
-The annotator then corrects the draft instead of starting from an empty form. Done carefully, this saves effort where the model is already good and keeps human attention for the hard cases. Done carelessly, it fills a dataset with the model's own mistakes, now carrying a human's approval.
+The annotator then corrects the draft instead of starting from scratch. Done carefully, this saves effort where the model is already good and keeps human attention for the hard cases. Done carelessly, it fills a dataset with the model's own mistakes, now carrying a human's approval.
 
 This page covers help from any kind of model: a small model you trained on your own seed data, a pretrained speech or vision model, or a large language model (LLM). It explains how drafts reach annotators, how to store and retire them, how to choose which items people label next, and how to record what the model did. The LLM-specific parts (prompting, keeping output inside the label set, and when not to use an LLM at all) are in [LLM-Assisted Data](../7_llm-assisted-task/index.md).
 
@@ -43,14 +43,14 @@ Interactive suggestions only help if they are fast enough that the annotator doe
 
 In both modes, plan for the model failing. Before you rely on a setup, check what happens when the model is down or returns nothing:
 
-- an item with no draft should still be labelled from scratch, not skipped or blocked;
+- an item with no draft should still be labeled from scratch, not skipped or blocked;
 - an annotator waiting for a suggestion that never comes should be able to carry on by hand.
 
 A model outage should cost you the speed-up, never the annotation session.
 
 For annotators who work offline or on unreliable connections, compute drafts before the batch goes to their devices and do not rely on interactive suggestions. For offline work in general, see [Offline field operations](../2_data-collection/10_offline-field-operations.md).
 
-## Start from a small hand-labelled seed
+## Start from a small hand-labeled seed
 
 If no usable model exists for your language and task, do not wait for one. Label a small seed set by hand, train a model on it, and use that model to draft the rest for annotators to correct. MasakhaPOS used this seed-then-correct approach ([Dione et al., 2023](../references.md#masakhapos-2023)); see [Part-of-Speech Tagging](../sequence-labelling/pos.md#annotation).
 
@@ -62,8 +62,8 @@ A model's output is a proposal, not an annotation. Keep that distinction in how 
 
 - **Store drafts separately from human annotations.** A draft and the human annotation made from it are two records. Keeping both lets you see later what the model proposed and what the person changed.
 - **Tag every draft with the model and its version.** A draft without a version cannot be traced, retired or compared with a newer model.
-- **Retire stale drafts after a model change.** When you retrain or swap the model, delete or regenerate the drafts the old version made on items no one has annotated yet. Otherwise annotators work from a mix of model versions, which makes batches harder to compare and reproduce and leaves stale suggestions in the queue. Human annotations already made keep their record of the version they started from.
-- **Keep gold, evaluation and test sets human-only.** Items used as gold checks, items used to measure agreement, and the test set should be labelled from scratch with no draft shown. A test set corrected from model drafts is biased towards that model, and every model you later evaluate on it inherits the bias.
+- **Retire stale drafts after a model change.** When you retrain or swap the model, delete or regenerate the drafts the old version made on items no one has annotated yet. Otherwise, annotators work across model versions, making batches harder to compare and reproduce and leaving stale suggestions in the queue. Human annotations already made keep their record of the version they started from.
+- **Keep gold, evaluation and test sets human-only.** Items used as gold checks, items used to measure agreement, and the test set should be labeled from scratch with no draft shown. A test set corrected from model drafts is biased towards that model, and every model you later evaluate on it inherits the bias.
 
 ### Review drafts without rubber-stamping
 
@@ -117,14 +117,14 @@ Drawing is the slowest part of vision annotation, so this is where model help sa
 
 ### Click-to-mask
 
-A promptable segmentation model of the Segment Anything (SAM) family returns a mask when the annotator clicks on an object or draws a box around it. The annotator adds clicks inside the object or outside it to fix the mask, then touches up the edges with a brush or eraser. In the first stage of building the SAM dataset, annotators worked this way, and the average time per mask fell from 34 to 14 seconds as the model was retrained on their corrections. In the next stage the model's confident masks were filled in automatically and annotators labelled only the objects it had missed; the time per mask went back up to 34 seconds, because those objects were harder ([Kirillov et al., 2023](../references.md#kirillov-2023)).
+A promptable segmentation model of the Segment Anything (SAM) family returns a mask when the annotator clicks on an object or draws a box around it. The annotator adds clicks inside the object or outside it to fix the mask, then touches up the edges with a brush or eraser. In the first stage of building the SAM dataset, annotators worked this way, and the average time per mask fell from 34 to 14 seconds as the model was retrained on their corrections. In the next stage, the model's confident masks were filled in automatically and annotators labeled only the objects it had missed; the time per mask went back up to 34 seconds, because those objects were harder ([Kirillov et al., 2023](../references.md#kirillov-2023)).
 
 The lesson for your project is that a speed-up measured on easy, prominent objects does not carry over to the leftovers. Pilot on your own images and time the masks that need the most correction, not the average. Then write down what a reviewer must check on every model-drawn mask:
 
 - edges follow your guideline's boundary rule, not the model's idea of where the object ends;
 - holes, thin parts and fine structures (stems, leaf tips, wires, fingers) are present;
 - two touching objects have not been merged into one mask, and one object has not been split in two;
-- the mask does not leak into shadow, background or a neighbouring object of similar colour.
+- the mask does not leak into shadow, background or a neighboring object of similar color.
 
 These models are trained mostly on everyday photos. Expect weaker drafts on medical, satellite and other unusual imagery; see [Segmentation](../image-data/segmentation.md#known-limitations-to-watch-for). For very large images, prompt the model on tiles rather than the whole image; see [Tiling with overlap](../image-data/large-imagery.md#tiling-with-overlap).
 
@@ -142,7 +142,7 @@ When annotators do draw boxes from scratch, for the blind slice or for objects t
 
 ### Auto-tracking in video
 
-In video, the annotator draws or confirms an object in one frame and a tracking or mask-propagation model carries it through the frames that follow. Where it drifts, the annotator corrects that frame and propagates again. In the data engine for SAM 2, labelling with the image model on every frame took 37.8 seconds per frame; adding mask propagation brought this to 7.4 seconds, and the full video model to 4.5 seconds. Annotators still edited about 19% of frames in each tracked object, and a separate group of annotators checked every tracked object, sending back any that did not follow the target correctly through all frames ([Ravi et al., 2024](../references.md#ravi-2024)).
+In video, the annotator draws or confirms an object in one frame, and a tracking or mask-propagation model carries it through the following frames. Where it drifts, the annotator corrects that frame and propagates again. In the data engine for SAM 2, labeling with the image model on every frame took 37.8 seconds per frame; adding mask propagation brought this to 7.4 seconds, and the full video model to 4.5 seconds. Annotators still edited about 19% of frames in each tracked object, and a separate group of annotators checked every tracked object, sending back any that did not follow the target correctly through all frames ([Ravi et al., 2024](../references.md#ravi-2024)).
 
 Trackers fail in predictable places: occlusion, objects crossing each other, an object leaving and re-entering the frame, fast motion, motion blur and shot cuts. These are where identities get swapped, which a frame-by-frame look can miss. Review each track by playing it through from entry to exit, check frames at a fixed interval and at every entry, exit and occlusion, and follow the identity rules in [Tracking objects across frames](../sign-language-video/video.md#tracking-objects-across-frames). Cut long videos into chunks at shot boundaries before propagating, so that a track does not jump across a cut; see [Long video](../sign-language-video/long-video.md#shot-boundaries-and-keyframes). Video annotation needs skilled annotators and strong quality control even without a model ([Vondrick et al., 2013](../references.md#vondrick-2013)), and auto-tracking does not remove that need.
 
@@ -153,7 +153,7 @@ A batch where nearly every draft was accepted can mean a good model or annotator
 1. **Compare against a blind slice.** Have a random sample of items labelled from scratch by annotators who do not see the draft, as described in [Treat drafts as drafts](#treat-drafts-as-drafts). Match the regions in the corrected drafts to the scratch regions, using the one-to-one pairing in [Agreement when an image has many objects](../image-data/object-detection.md#agreement-when-an-image-has-many-objects), and count what the corrected version missed, added wrongly or placed differently. This is the only measure of what review let through.
 2. **Measure correction rates.** For every region, record whether the draft was accepted unchanged, adjusted, deleted, or added by the annotator because the model missed it. For adjusted regions, also record how far the final region moved from the draft, as the IoU between them. Report these per class, per annotator, per batch and per model version.
 3. **Review a sample of accepted drafts.** Reviewers tend to look at what changed. Send a random sample of drafts accepted unchanged to review as well, with extra weight on small objects, rare classes and low-confidence drafts.
-4. **Plant known errors.** Mix in a few drafts with errors you made on purpose, such as a shifted box, a removed object or a wrong class, and count how many annotators catch. In a study of crowdworkers checking pre-filled values extracted from report tables, errors such as confused digits were corrected 82% of the time, but errors that could only be spotted by knowing the annotation rules were handled correctly only 31% of the time, and annotators who were sceptical of AI were more accurate ([Beck et al., 2025](../references.md#beck-2025)). Plant errors of both kinds, tell annotators that such checks exist, and remove planted items before release.
+4. **Plant known errors.** Mix in a few drafts with errors you made on purpose, such as a shifted box, a removed object or a wrong class, and count how many annotators catch. In a study of crowdworkers checking pre-filled values extracted from report tables, errors such as confused digits were corrected 82% of the time, but errors that could only be spotted by knowing the annotation rules were handled correctly only 31% of the time, and annotators who were skeptical of AI were more accurate ([Beck et al., 2025](../references.md#beck-2025)). Plant errors of both kinds, tell annotators that such checks exist, and remove planted items before release.
 
 Read the correction rates as signals, not as accuracy. Very low adjustment and addition rates from one annotator, compared with others on the same kind of data, suggest rubber-stamping; check that annotator's work against the blind slice. Additions near zero while the blind slice keeps finding missed objects mean annotators are anchored to the draft. A rate that changes sharply after a model update tells you to re-measure the blind slice. Pre-annotation pulls annotators towards the model's choices ([Fort and Sagot, 2010](../references.md#fort-sagot-2010)), and in vision this pull is easy to miss: a boundary that is close enough looks right, so the model's edge becomes the dataset's edge.
 
@@ -210,7 +210,7 @@ Model assistance sends your data to wherever the model runs. Before you connect 
 The same practice appears throughout the playbook. Each bullet gives the modality-specific point and links to the task page for the rest:
 
 - **Sequence labelling.** Seed, then correct predicted tags: [Part-of-Speech Tagging](../sequence-labelling/pos.md#annotation) and the [shared pipeline](../sequence-labelling/index.md#the-shared-pipeline).
-- **Transcription.** Where a usable recogniser exists, pre-fill each segment with its draft for correction. This is faster, but it anchors transcribers the same way post-editing machine translation does, so transcribe an audit sample from scratch and record for each transcript whether it was written from scratch or post-edited. For transcription conventions, see [ASR](../asr/index.md#distinctive-annotation-transcription-is-the-hard-part); for post-editing translations, see [Machine Translation](../machine-translation/index.md#annotate-translations).
+- **Transcription.** Where a usable recognizer exists, pre-fill each segment with its draft for correction. This is faster, but it anchors transcribers the same way post-editing machine translation does, so transcribe an audit sample from scratch and record for each transcript whether it was written from scratch or post-edited. For transcription conventions, see [ASR](../asr/index.md#distinctive-annotation-transcription-is-the-hard-part); for post-editing translations, see [Machine Translation](../machine-translation/index.md#annotate-translations).
 - **Speaker turns.** Correct a pretrained pipeline's output: [Speaker Diarization](../speaker-diarization/index.md#starting-from-a-pretrained-pipeline).
 - **Automated audio checks.** Models used to screen recordings rather than to draft labels: [Audio quality control](../asr/audio-quality-control.md#tier-2-model-based-checks-optional). These models are often weak on African languages, so route clips that fail to a human rather than rejecting them.
 - **Images and video.** Click-to-mask, detector pre-labels and auto-tracking are covered [above](#images-and-video-masks-boxes-and-tracks); the models themselves are listed in [Segmentation](../image-data/segmentation.md#the-2026-modelling-landscape) and [Object detection](../image-data/object-detection.md#the-2026-modelling-landscape).

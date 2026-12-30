@@ -31,7 +31,7 @@ Dataset creation can be resource-intensive. Good planning helps you use time, bu
 - **Tooling costs** – Include platforms, storage, and infrastructure  
 - **Quality control costs** – Account for validation and review processes  
 
-The expert-or-crowd choice drives much of the budget. On five English tasks, non-expert crowd annotations agreed well with expert gold labels at a fraction of the usual cost ([Snow et al., 2008](../references.md#snow-2008)), but those tasks were chosen to be easy for non-experts. For African languages the pool of fluent, literate annotators on general crowd platforms may be small, so budget for recruiting and training native speakers where the task needs them. If you use a crowdsourcing marketplace, budget for its service fee, which some platforms charge on top of what workers are paid ([Prolific, 2026a](../references.md#prolific-pricing-2026)), and for running your own language screening test; see [Crowdsourcing platforms](../11_text-classification/annotation.md#crowdsourcing-platforms).
+The expert-or-crowd choice drives much of the budget. On five English tasks, non-expert crowd annotations agreed well with expert gold labels at a fraction of the usual cost ([Snow et al., 2008](../references.md#snow-2008)), but those tasks were chosen to be easy for non-experts. For African languages, the pool of fluent, literate annotators on general crowd platforms may be small, so budget to recruit and train native speakers where the task needs them. If you use a crowdsourcing marketplace, budget for its service fee, which some platforms charge on top of what workers are paid ([Prolific, 2026a](../references.md#prolific-pricing-2026)), and for running your own language screening test; see [Crowdsourcing platforms](../11_text-classification/annotation.md#crowdsourcing-platforms).
 
 ### Time estimation
 
@@ -55,11 +55,11 @@ The expert-or-crowd choice drives much of the budget. On five English tasks, non
 - **Parallel workflows** – Distribute tasks across multiple annotators  
 - **Quality vs scale balance** – Maintain data quality while increasing size  
 
-Pre-annotation with a model is a common way to cut annotation time, but measure its effect in your pilot: in a controlled study it made annotators faster and could raise quality, yet it also pulled their labels towards the pre-annotation ([Fort and Sagot, 2010](../references.md#fort-sagot-2010)).
+Pre-annotation with a model is a common way to cut annotation time, but measure its effect in your pilot: in a controlled study, it made annotators faster and could raise quality, yet it also pulled their labels towards the pre-annotation ([Fort and Sagot, 2010](../references.md#fort-sagot-2010)).
 
 ## Further reading
 
 - [Sabou et al., 2014](../references.md#sabou-2014): best-practice guidelines for planning and running crowdsourced corpus annotation.
 - [Snow et al., 2008](../references.md#snow-2008): an early, widely cited comparison of crowd and expert annotation quality and cost.
 - [Sambasivan et al., 2021](../references.md#sambasivan-2021): why skimping on data work causes costly problems later, with practitioners in East and West Africa among those interviewed.
-- [Lacuna Fund](../references.md#lacuna-fund): a funder of labelled datasets for low-resource contexts, useful when you plan a budget and look for support.
+- [Lacuna Fund](../references.md#lacuna-fund): a funder of labeled datasets for low-resource contexts, useful when you plan a budget and look for support.

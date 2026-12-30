@@ -30,7 +30,7 @@ Mistakes made before collection are the most expensive, because every later step
 
 **Write down the goal and how you will know you are finished.** "A 5,000-sentence Yorùbá sentiment dataset, three annotators per item, inter-annotator agreement above 0.6, released under CC BY 4.0 by December" is a goal you can plan against. "Improve Yorùbá NLP" is not. A concrete goal sets the scale, the budget, and the stopping point, and it stops the project from growing until it runs out of money or volunteers.
 
-**Name the language precisely:** the language, script, regional variety, and register. Swahili collected from Tanzanian news is not interchangeable with Kenyan social-media Swahili, and a model trained on one will underperform on the other. One language done well is usually better than three done badly. Multi-language projects are possible, but they are coordination problems first: MasakhaNER 2 reached 20 languages by running each language as its own sub-team under a shared protocol ([Adelani et al., 2022a](../references.md#adelani-2022)).
+**Name the language precisely:** the language, script, regional variety, and register. Swahili collected from Tanzanian news is not interchangeable with Kenyan social-media Swahili, and a model trained on one will underperform on the other. One language done well usually beats three done badly. Multi-language projects are possible, but they are coordination problems first: MasakhaNER 2 reached 20 languages by running each language as its own sub-team under a shared protocol ([Adelani et al., 2022a](../references.md#adelani-2022)).
 
 **Decide scale, modality, and task together**, because they trade off against each other: how much data, in what form (text, speech, or images), and with what labels. Size the project to the team and budget you have. A small, clean, well-documented dataset is worth more than a large, noisy one, and quality problems are worst in large web-crawled collections for low-resource languages ([Kreutzer et al., 2022](../references.md#kreutzer-2022)).
 
@@ -52,7 +52,7 @@ The [Legal, consent, and community IP](../legal-consent/index.md) and [Data Gove
 
 ## 3. Plan the work
 
-**Build the timeline backwards** from your release date, through the stages that must happen in order: guidelines, pilot, revision, main annotation, quality control, documentation, and release.
+**Build the timeline backward** from your release date, through the stages that must happen in order: guidelines, pilot, revision, main annotation, quality control, documentation, and release.
 
 **Run a pilot first.** Schedule a pilot of 50 to 200 items, and a go/no-go decision with criteria agreed in advance, before you commit the full budget. The annotation rate you measure in the pilot (items per hour) feeds the rest of the timeline. [Pilot the design, then decide whether to scale](../3_annotation-design/training_guidlines.md#pilot-then-iterate-the-design) explains how to run it and what to decide.
 
@@ -82,19 +82,19 @@ Then add time for review and adjudication, and for coordination. For example, 5,
 
 **Plan for how money actually moves:**
 
-- Grant money often passes through a university or organisation, and payments can take weeks or months to reach annotators. Agree on a payment process with your finance office before work starts.
+- Grant money often passes through a university or organization, and payments can take weeks or months to reach annotators. Agree on a payment process with your finance office before work starts.
 - Exchange rates change. If the grant is in dollars or euros but you pay in local currency, check the budget against the current rate before each payment round.
 - Keep a record of every payment. Funders will ask for it, and it protects you and the annotators.
 - Check the tax rules that apply to payments in each country.
 
 **Pay contributors in other countries step by step.** When contributors live in more than one country, settle the route before work starts and follow the same steps in every payment round:
 
-1. **Choose the route.** Decide whether a partner institution in each country pays its own contributors locally, or the lead institution pays across borders. Paying locally avoids international transfer rules but needs a written agreement with the partner and time in its finance process. Paying across borders keeps control in one place but adds fees and checks, and it is not always possible: in a 2024 survey of mobile money providers, just over half reported regulation that allows outbound international transfers, and about two-thirds regulation that allows inbound ones ([Raithatha and Storchi, 2025](../references.md#gsma-sotir-2025)). Some countries also require extra identity checks for international transactions ([Kipkemboi et al., 2019](../references.md#kipkemboi-2019)).
+1. **Choose the route.** Decide whether a partner institution in each country pays its own contributors locally, or the lead institution pays across borders. Paying locally avoids international transfer rules but needs a written agreement with the partner and time in its finance process. Paying across borders keeps control in one place but adds fees and checks, and it is not always possible: in a 2024 survey of mobile money providers, just over half reported regulation that allows outbound international transfers, and about two-thirds reported regulation that allows inbound ones ([Raithatha and Storchi, 2025](../references.md#gsma-sotir-2025)). Some countries also require extra identity checks for international transactions ([Kipkemboi et al., 2019](../references.md#kipkemboi-2019)).
 2. **Collect and check payout details.** Ask each contributor for the account or mobile money number, the country, and the name the account is registered under. Check that this name matches the name on their agreement. Mobile money accounts are registered to the holder's identity under know-your-customer (KYC) rules ([Kipkemboi et al., 2019](../references.md#kipkemboi-2019)), so a payment to someone else's account breaks the link between the contributor and your payment record. Store payout details as personal data.
 3. **Send a small test transfer** to each new payout account, and ask the contributor to confirm that it arrived before you send the first full payment.
 4. **Pay for accepted work on a published schedule.** Tie each payment round to work that has passed review, use the same cut-off date for everyone, and publish the dates in advance. Write the schedule into the [annotator contract](../templates/annotator-contract.md).
 5. **Keep proof of every payment.** Record the date, amount, currency, exchange rate, fees and the provider's transaction reference, and link each payment to the work it pays for. Funders will ask for this.
-6. **Budget for fees, limits and taxes.** The cost of an international transfer has two parts, the transfer fee and the exchange-rate margin, and it varies by corridor and by type of provider. In the second quarter of 2024, sending the equivalent of \$200 to Sub-Saharan Africa cost 8.37% of the amount on average, and banks were the most expensive type of provider ([World Bank, 2024](../references.md#rpw-2024)). Mobile money accounts often have per-transaction, daily and monthly limits, and lower-tier accounts may be limited to domestic transfers ([Kipkemboi et al., 2019](../references.md#kipkemboi-2019)). Central banks change these limits, and some governments tax mobile money transactions ([Raithatha and Storchi, 2025](../references.md#gsma-sotir-2025)). Check the current fees, limits and taxes for each country before each round, and agree in advance what to do when a payment exceeds a limit.
+6. **Budget for fees, limits and taxes.** The cost of an international transfer has two parts, the transfer fee and the exchange-rate margin, and it varies by corridor and by type of provider. In the second quarter of 2024, sending the equivalent of \$200 to Sub-Saharan Africa cost 8.37% of the amount on average, and banks were the most expensive provider type ([World Bank, 2024](../references.md#rpw-2024)). Mobile money accounts often have per-transaction, daily, and monthly limits, and lower-tier accounts may be limited to domestic transfers ([Kipkemboi et al., 2019](../references.md#kipkemboi-2019)). Central banks change these limits, and some governments tax mobile money transactions ([Raithatha and Storchi, 2025](../references.md#gsma-sotir-2025)). Check the current fees, limits and taxes for each country before each round, and agree in advance what to do when a payment exceeds a limit.
 
 **If rates must change mid-project**, usually because the local currency has moved, treat it as a change to each contributor's agreement:
 
@@ -125,9 +125,9 @@ Most projects have more roles than people, so one person often holds several rol
 
 Keep annotation and review separate, even if people rotate between them. Reviewing your own work hides the errors you most need to catch. A language lead for each language, rather than one central team labelling everything, is what let Masakhane projects work across many languages at once ([Nekoto et al., 2020](../references.md#nekoto-2020)). Give each person only the access their role needs, and review and revoke it as described in [Who has access](../data-governance/index.md#who-has-access).
 
-**Recruit early.** Finding fluent native speakers is often the hardest constraint, especially for smaller languages. Give recruitment its own timeline and owner. Good places to look include university language and linguistics departments, community organisations, and existing research communities such as [Masakhane](https://www.masakhane.io/). Use a staged funnel:
+**Recruit early.** Finding fluent native speakers is often the hardest constraint, especially for smaller languages. Give recruitment its own timeline and owner. Good places to look include university language and linguistics departments, community organizations, and existing research communities such as [Masakhane](https://www.masakhane.io/). Use a staged funnel:
 
-1. **Call.** Combine open calls with invitations through community networks. Ask only for the language, variety, region and device information needed to plan the work.
+1. **Call.** Combine open calls with invitations through community networks. Ask only for the language, variety, region, and device information needed to plan the work.
 2. **Screen.** Check language and task readiness with a short, reviewed exercise.
 3. **Onboard.** Train everyone on the guidelines before the pilot, and keep a reserve pool for dropouts.
 
@@ -143,7 +143,7 @@ Keep annotation and review separate, even if people rotate between them. Reviewi
 
 See [Inclusive and Bias-Aware Annotation](../3_annotation-design/inclusive-bias-aware.md) and [Community Ecosystems](../10_community-collaboration/community-ecosystem.md).
 
-**Recruit through field facilitators when you collect in communities.** Community collection, especially of speech, can recruit people in groups rather than one by one: a teacher brings a class, a community organiser brings neighbours, a cooperative officer brings members. NaijaVoices recruited its more than 5,000 voice donors through trained community facilitators ([Emezue et al., 2025](../references.md#emezue-2025)). Whatever else facilitators do in your project, define the role and keep its powers narrow:
+**Recruit through field facilitators when you collect in communities.** Community collection, especially of speech, can recruit people in groups rather than one by one: a teacher brings a class, a community organizer brings neighbors, a cooperative officer brings members. NaijaVoices recruited its more than 5,000 voice donors through trained community facilitators ([Emezue et al., 2025](../references.md#emezue-2025)). Whatever else facilitators do in your project, define the role and keep its powers narrow:
 
 - **Appoint facilitators; nobody becomes one by declaring it.** A facilitator is neither the language lead, who decides what is correct, nor the project lead.
 - **Give them only what they need.** A facilitator follows their own group's progress, and nothing else: no control over the project, no access to other groups, and no power over the guidelines or the data.
@@ -182,7 +182,7 @@ Write decisions down, because few people are online at the same time. If contrib
 - Watch open flags and rejection rates, and add reviewers where the backlog is growing.
 - Keep these measures separate rather than combining them into one readiness score; [Report readiness as separate measures](../4_data-quality/index.md#report-readiness-as-separate-measures) lists what to report.
 
-**Per annotator**, watch skip rate, time per item and label distribution. A sudden shift is a prompt to investigate, not proof of drift or misconduct. Count days in one fixed time zone, such as UTC, so daily figures do not shift between reports.
+**Per annotator**, watch skip rate, time per item and label distribution. A sudden shift prompts investigation, not proof of drift or misconduct. Count days in one fixed time zone, such as UTC, so daily figures do not shift between reports.
 
 The [agri-advisory Monday report](../agri-advisory/quality-consent-release.md#the-monday-report) is a worked monitoring example. Keep recognition and personal goals separate from this monitoring; see [Motivate without surveillance](../10_community-collaboration/community-ecosystem.md#motivate-without-surveillance).
 

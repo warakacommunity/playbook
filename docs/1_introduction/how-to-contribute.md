@@ -8,7 +8,7 @@ last_update:
 
 # How to Contribute
 
-You do not need to be a researcher to contribute to this playbook. Volunteers, students, community organisers and professionals are all welcome to contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
+You do not need to be an expert or a researcher to contribute to this playbook. Volunteers, students, community organizers, and professionals are all welcome to contribute. You also do not need to write a whole chapter. Fixing a typo, sharing what worked on a real project, or translating a page all count. This page walks you through every way to contribute, from a one-line fix to a full chapter, step by step.
 
 :::tip[Key points]
 
@@ -48,7 +48,7 @@ There are three ways to contribute, from the quickest to the most hands-on, whic
 Best for fixing typos, rewording sentences, or adding links, on one page or several. You never leave the browser.
 
 1. Open the **[online editor](/?contribute=1)**.
-2. Sign in with GitHub when prompted. One click authorises you securely on GitHub, so nothing is ever typed into this site. This lets us credit your work and open the change under your name.
+2. Sign in with GitHub when prompted. One authorizes you securely on GitHub, so nothing is ever typed into this site. This lets us credit your work and open the change under your name.
 3. Click **✎** next to a page, make your edit, and click **Save to changes**. The page is added to the **Pending changes** list.
 4. Repeat step 3 for every other page you want to change. If you move to another page without saving, the editor automatically adds your changes to the list for you.
 5. When you have finished **all** your edits, click **Submit as one PR** (the button also shows how many files are waiting).
@@ -87,7 +87,7 @@ Best for a small change to a single file when you would rather work on GitHub di
 
 ## Path 3: Fork and pull request (for chapters and larger changes)
 
-Best for adding a new chapter or making large changes that you want to preview before submitting. This path requires [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) installed on your computer. Even if you are new to git, you can follow these steps.
+Best for adding a new chapter or making large changes that you want to preview before submitting. This path requires [git](https://git-scm.com/) and [Node.js 22](https://nodejs.org/) to be installed on your computer. Even if you are new to git, you can follow these steps.
 
 ### Step 1: Open an issue first
 

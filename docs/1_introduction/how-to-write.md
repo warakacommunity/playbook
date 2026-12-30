@@ -28,7 +28,7 @@ Both formats produce the same published page. The rules below are written so tha
 
 ### Sections and subsections
 
-Headings define the structure of the page and determine how the table of contents on the right is organised. Use a single `#` for the page title, then start sections one level below it:
+Headings define the structure of the page and determine how the table of contents on the right is organized. Use a single `#` for the page title, then start sections one level below it:
 
 ```markdown
 # Page Title            ← the title, once (same as `title:` if the front matter has one)
@@ -115,11 +115,11 @@ Every chapter page begins with one **Key points** box, placed immediately after 
 :::
 ```
 
-Use only one Key points box per page. A chapter's landing page gets one when it gives guidance of its own. Templates, the glossary, the references, case studies, section overview pages and landing pages that only list a chapter's pages do not need one.
+Use only one Key points box per page. A chapter's landing page gets one when it gives guidance of its own. Templates, the glossary, the references, case studies, section overview pages, and landing pages that only list a chapter's pages do not need one.
 
 ### Other things that make a page nicer
 
-- **Code blocks**: always set the language (such as **python** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualisation:
+- **Code blocks**: always set the language (such as P**ython** or **bash**) so it gets highlighted, and add a title if helpful. This matters most in technical chapters, such as those on data cleaning or visualization:
 
   ````markdown
   ```python title="train.py"
@@ -146,7 +146,7 @@ Use only one Key points box per page. A chapter's landing page gets one when it 
   ```
 
 - **Tables**: keep them narrow. Most contributors read on a phone, and wide tables break the layout.
-- **No em-dashes**: don't use the long dash. Use a colon, a comma, parentheses or a new sentence instead.
+- **No em-dashes**: don't use the long dash. Use a colon, a comma, parentheses, or a new sentence instead.
 
 ---
 
@@ -181,13 +181,13 @@ You don't need to write a whole chapter to help.
 :::
 ```
 
-When the document is converted, those lines survive as-is and the playbook renders them as a real coloured box. Keep a blank paragraph before and after the fences, exactly as in Markdown.
+When the document is converted, those lines survive as-is, and the playbook renders them as a real coloured box. Keep a blank paragraph before and after the fences, exactly as in Markdown.
 
 ### A few more Word tips
 
 - **Images**: insert them inline where they belong and write a one-line caption underneath each so it can become alt text.
 - **Links**: use Word's real hyperlinks (Insert → Link), not bare pasted URLs, so they convert correctly.
-- **Don't fake structure**: avoid manual numbering, hand-drawn boxes, or extra blank lines for spacing. Let styles do the work; the layout is applied for you on the site.
+- **Don't fake structure**: avoid manual numbering, hand-drawn boxes, or extra blank lines for spacing. Let styles do the work; the site applies the layout for you.
 
 ---
 

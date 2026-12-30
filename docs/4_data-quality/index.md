@@ -38,7 +38,7 @@ All three compare the agreement you observed with the agreement you would expect
 
 This section covers how to choose the metric, compute it and read it honestly. The basic Cohen and Fleiss code, with checks against textbook answers, is below. Code for ordinal and multi-label tasks is in [Ordinal and continuous scales](../11_text-classification/annotation.md#ordinal-and-continuous-scales) and the sections after it.
 
-On an ordered scale, such as emotion intensity from 0 to 3, give partial credit for near misses with ordinal alpha or weighted kappa, and say which weighting you used. [Ordinal and continuous scales](../11_text-classification/annotation.md#ordinal-and-continuous-scales) has the options and code.
+On an ordered scale, such as emotion intensity from 0 to 3, give partial credit for near misses with ordinal alpha or weighted kappa, and say which weighting you used. [Ordinal and continuous scales](../11_text-classification/annotation.md#ordinal-and-continuous-scales) have the options and code.
 
 ### How to read the score
 
@@ -62,7 +62,7 @@ African datasets show the full range in practice:
 - The Thiomi multimodal corpus kept Fleiss' kappa above 0.82 ([Thiomi Dataset, 2026](../references.md#thiomi-2026)).
 - AfriHate reported Randolph's kappa between 0.46 and 0.81 across its hate-speech datasets ([Muhammad et al., 2025a](../references.md#afrihate-2025)).
 
-Lower numbers are not automatically a failure. On genuinely subjective tasks they can reflect real differences in interpretation rather than sloppiness ([Plank, 2022](../references.md#plank-2022)).
+Lower numbers don't automatically indicate failure. On genuinely subjective tasks, they can reflect real differences in interpretation rather than sloppiness ([Plank, 2022](../references.md#plank-2022)).
 
 ### Compute agreement from an export
 
@@ -195,7 +195,7 @@ assert round(fleiss_kappa(table, method="fleiss"), 3) == 0.210
 
 Fix these conventions before comparing batches or languages, and publish them with the score:
 
-- **Include only independent human annotations.** Leave out model drafts, gold checks, cancelled work and skips.
+- **Include only independent human annotations.** Leave out model drafts, gold checks, canceled work and skips.
 - **Blanks.** The loader treats an empty result as no label. If blank is a real answer in your task, give it an explicit label instead, and state whether two blanks count as agreement.
 - **One-sided skips.** State whether a skip by one annotator removes that pair-item or counts as disagreement.
 - **Pairs with no shared items.** State how they are handled. The example above drops skipped and blank annotations and reports pairs without overlap as unscorable.
@@ -219,7 +219,7 @@ When you publish agreement, report:
 
 1. The number of annotators per item.
 2. The guideline and its version.
-3. How final labels were aggregated, for example majority vote.
+3. How final labels were aggregated, for example, majority vote.
 4. The coefficient, its variant or weighting, and the number of items behind each score.
 5. Observed and per-class agreement, and the class distribution.
 6. The adjudication process used to resolve disagreements.
@@ -361,7 +361,7 @@ Each finding points to an action. A contested label or a large off-diagonal cell
 
 Look at outliers by hand before you act. An annotator who disagrees with the majority may be a speaker of a minority dialect with a legitimately different reading of the text, and removing them would erase that view from the data. The [Workflow and Adjudication](../3_annotation-design/workflow-adjudication.md#resolve-disagreement-but-read-it-first) page explains how to tell interpretive variation from error.
 
-When you have many annotators per item and no gold set, a statistical model can estimate how competent each annotator is from the labels alone. MACE is a widely used example: it learns, without gold labels, which annotators are trustworthy and what the most likely correct label is, and it can take a few control items into account when you have them ([Hovy et al., 2013](../references.md#hovy-2013)). Treat its estimates as one more signal to read, not as a verdict on a person.
+When you have many annotators per item and no gold set, a statistical model can estimate each annotator's competence from the labels alone. MACE is a widely used example: it learns, without gold labels, which annotators are trustworthy and what the most likely correct label is, and it can take a few control items into account when you have them ([Hovy et al., 2013](../references.md#hovy-2013)). Treat its estimates as one more signal to read, not as a verdict on a person.
 
 ## Use gold data and control checks
 
@@ -382,7 +382,7 @@ When an applicant is someone you do not know, for example through an open call (
 - how often reviewers accepted it;
 - how they scored on gold items.
 
-Quote a rate only when it rests on enough items. Below the minimum you set, say "insufficient data" and show the raw counts: three accepted items out of three should not be shown as a 100% acceptance rate. Leave out unresolved disputes, which are one-sided, and departures after a project changed its pay, which say more about the project than the person. Share a person's track record outside your project only with their consent, and without naming the organisations they worked for, since that can itself be sensitive.
+Quote a rate only when it rests on enough items. Below the minimum you set, say "insufficient data" and show the raw counts: three accepted items out of three should not be shown as a 100% acceptance rate. Leave out unresolved disputes, which are one-sided, and departures after a project changed its pay, which say more about the project than the person. Share a person's track record outside your project only with their consent, and without naming the organizations they worked for, since that can itself be sensitive.
 
 ### Score against gold per class
 
@@ -390,7 +390,7 @@ Score each annotator against gold with per-class precision, recall and F1, and r
 
 Keep the gold pool fresh:
 
-- **Replenish it regularly.** Items become less useful once annotators have seen or memorised them.
+- **Replenish it regularly.** Items become less useful once annotators have seen or memorized them.
 - **Record where gold came from.** When an adjudicated item becomes gold, record its source item, adjudicator, decision and guideline version.
 - **Never score people against their own labels.** If a gold item was derived from someone's label, score them on an independent adjudication or another item instead.
 
@@ -417,7 +417,7 @@ Remove someone only after a person, not an automated rule, has reviewed the case
 
 **Keep a record.** Save each evaluation with the threshold that was in force at the time. If you later change the floor, you can still explain every past decision.
 
-**Explain without leaking gold.** An annotator who is warned should be able to see what they got wrong. Show the errors, but never reveal gold items that are still in use. Any gold item you show to an annotator is now known, so retire it from the gold set.
+**Explain without leaking gold.** A warned annotator should be able to see what they got wrong. Show the errors, but never reveal gold items that are still in use. Any gold item you show to an annotator is now known, so retire it from the gold set.
 
 **Know when not to automate.** With a small team, a coordinator who reads everyone's work weekly is faster and fairer than automatic rules. On subjective tasks, such as sentiment, emotion or hate speech, disagreement with a gold label may be a valid reading rather than an error (see [Diagnose where disagreement comes from](#diagnose-where-disagreement-comes-from)), so a low score there should start a conversation, not a pause.
 
@@ -453,7 +453,7 @@ Quality assurance is a loop, not a checkpoint:
 - Re-calibrate when annotators drift apart.
 - Include confirmed and false-alarm outcomes from automated flags, so the checks improve as well as the annotations.
 
-Drift is real and measurable, and a single end-of-project agreement score can hide it. In a Setswana sentiment corpus, overall agreement looked healthy at κ = 0.76, yet items labelled within a minute of each other reached κ = 0.98 while items labelled more than a day apart fell to κ = 0.65, a clear sign that annotators slowly diverged across the eight batches of the project ([Abdulmumin et al., 2026](../references.md#abdulmumin-2026)). The reason to monitor continuously is economic as well as statistical: data problems compound downstream and are often noticed late, so a problem caught early costs far less than one found at release, when it has already spread through the dataset ([Sambasivan et al., 2021](../references.md#sambasivan-2021)).
+Drift is real and measurable, and a single end-of-project agreement score can hide it. In a Setswana sentiment corpus, overall agreement looked healthy at κ = 0.76, yet items labelled within a minute of each other reached κ = 0.98 while items labelled more than a day apart fell to κ = 0.65, a clear sign that annotators slowly diverged across the eight batches of the project ([Abdulmumin et al., 2026](../references.md#abdulmumin-2026)). Monitoring continuously is both economic and statistical: data problems compound downstream and are often noticed late, so a problem caught early costs far less than one found at release, when it has already spread through the dataset ([Sambasivan et al., 2021](../references.md#sambasivan-2021)).
 
 Keep questions and answers where they can be found again. A group chat is good for quick announcements, but questions get lost in its history. Where your tool allows it, attach each question or comment to the item, and to the specific span, box or field where useful; otherwise keep a shared log that records the item ID. Annotators can ask for clarification or explain a borderline call, and reviewers answer in the same place. Track open questions and close each one only once it has an answer.
 
@@ -473,7 +473,7 @@ Do not collapse readiness into one score. Report each of these on its own:
 
 Keep "not yet scored" distinct from zero.
 
-For a categorical field with $k$ planned categories and observed proportions $p_i$, normalised Shannon entropy is:
+For a categorical field with $k$ planned categories and observed proportions $p_i$, normalized Shannon entropy is:
 
 $$
 H_{\mathrm{norm}} = \frac{-\sum_{i=1}^{k} p_i \log p_i}{\log k}

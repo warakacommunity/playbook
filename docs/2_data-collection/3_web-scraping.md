@@ -23,9 +23,9 @@ Learn what web scraping is actually good for, where it falls short for African l
 
 ## What scraping is, and what it isn't
 
-Web scraping means programmatically extracting content from web pages, as opposed to using a platform's official API (the next section), or requesting a bulk export from an institution. It's attractive because it's cheap to start and doesn't require anyone's permission to begin (though, as below, that doesn't mean permission isn't needed). It's the most common entry point into data collection for exactly that reason.
+Web scraping means programmatically extracting content from web pages, rather than using a platform's official API (the next section) or requesting a bulk export from an institution. It's attractive because it's cheap to start and doesn't require anyone's permission to begin (though, as below, that doesn't mean permission isn't needed). It's the most common entry point into data collection for exactly that reason.
 
-It's also, by itself, the weakest tool in this chapter for the playbook's core problem. As the [Introduction](../1_introduction/introduction.md) lays out, when Kreutzer et al. audited the large multilingual web crawls most NLP pipelines are built on, they found that for many low-resource languages a large share of the supposedly in-language text was of unacceptable quality, mislabelled, or not in the target language at all, and that some corpora contained no usable text ([Kreutzer et al., 2022](../references.md#kreutzer-2022)). Scraping more of the web doesn't fix that; it just collects more of the same noise faster. Scraping is a method for reaching a source that already has volume and quality. It cannot manufacture either where they don't exist.
+It's also, by itself, the weakest tool in this chapter for the playbook's core problem. As the [Introduction](../1_introduction/introduction.md) lays out, when Kreutzer et al. audited the large multilingual web crawls most NLP pipelines are built on, they found that for many low-resource languages a large share of the supposedly in-language text was of unacceptable quality, mislabelled, or not in the target language at all, and that some corpora contained no usable text ([Kreutzer et al., 2022](../references.md#kreutzer-2022)). Scraping more of the web doesn't fix that; it just collects more of the same noise faster. Scraping is a method for reaching sources that already have volume and quality. It cannot manufacture either where they don't exist.
 
 ## The access landscape keeps shifting
 
@@ -38,20 +38,20 @@ None of this makes scraping impossible, but it means:
 
 - A scraping plan written today may not work the same way in a year. Budget time to re-check access periodically through a project, not just at the start.
 - `robots.txt` and a site's terms of service aren't just etiquette; they're the basis on which a site operator, or a court, will judge whether your collection was legitimate. Read and respect them.
-- A site that explicitly blocks crawling is signalling something about how it wants its content used. Treat that as a reason to look elsewhere rather than a technical obstacle to route around.
+- A site that explicitly blocks crawling is signaling something about how it wants its content used. Treat that as a reason to look elsewhere rather than a technical obstacle to route around.
 
 ## A framework for deciding whether and how to scrape
 
 Brown et al. lay out a four-part framework for research scraping, covering legal, ethical, institutional and scientific considerations, that maps directly onto the questions a contributor to this playbook should ask before starting ([Brown et al., 2024](../references.md#brown-2024)):
 
 - **Legal**: Does the site's terms of service prohibit automated access? Is the content copyrighted, and would your intended redistribution plan need a license or fall under an exception?
-- **Ethical**: Did the people who created this content have any reasonable expectation about how it would be used? Scraping a government gazette is different from scraping a personal blog or a forum where people were writing for a small, known audience.
+- **Ethical**: Did the people who created this content have any reasonable expectation about how it would be used? Scraping a government gazette differs from scraping a personal blog or a forum where people wrote for a small, known audience.
 - **Institutional**: Does your institution's ethics review process (IRB or equivalent) need to sign off, especially if the content could identify a person?
 - **Scientific**: Will the resulting sample be representative of what you actually need, or just of what was easiest to scrape? A crawl biased toward formal news sites will under-represent the everyday, conversational register most NLP tasks actually need.
 
 ## Practical guidance
 
-- **Respect `robots.txt` and rate limits.** Aggressive crawling can get your IP blocked, and for a site already wary of AI scraping, it confirms exactly the behavior they were trying to keep out. Note that `robots.txt` (standardised by the IETF in 2022 as RFC 9309) states a site's crawling preferences; it is not a form of access authorization, so following it does not by itself make a collection lawful ([Koster et al., 2022](../references.md#rfc9309-2022)).
+- **Respect `robots.txt` and rate limits.** Aggressive crawling can get your IP blocked, and for a site already wary of AI scraping, it confirms exactly the behavior they were trying to keep out. Note that `robots.txt` (standardized by the IETF in 2022 as RFC 9309) states a site's crawling preferences; it is not a form of access authorization, so following it does not by itself make a collection lawful ([Koster et al., 2022](../references.md#rfc9309-2022)).
 - **Prefer official archives and bulk-export options over scraping live pages**, where they exist. They're more stable, less likely to break your pipeline mid-collection, and easier to defend later as a collection method.
 - **Document everything as you go**: the exact URL pattern, the date of collection, the scraper version, and any filtering applied. This becomes the backbone of [Data Provenance and Traceability](./data-provenance-traceability). Provenance is much harder to reconstruct after the fact than to log at the time.
 - **Don't scrape behind logins or around anti-bot measures.** In the United States, for example, accessing password-protected pages without authorization can fall under computer-misuse law, and courts are less willing to accept scraping of content protected by technical safeguards ([Brown et al., 2024](../references.md#brown-2024)). It is also hard to justify to an ethics review board, regardless of the research value.

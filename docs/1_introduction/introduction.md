@@ -37,7 +37,7 @@ Most African languages have no annotated corpus, no benchmark and no tools, even
 
 When a language has no data, the instinct is to go and scrape more of it: crawl a wider slice of the web and trust that coverage will follow. For African languages, that instinct fails.
 
-The web does not contain much African-language text, and what it contains is thin and noisy. An audit of the large multilingual crawls everyone trains on found that for many low-resource languages a large share of the data was mislabelled, machine-translated, or not language at all ([Kreutzer et al., 2022](../references.md#kreutzer-2022)). At the tail, quality collapses along with quantity.
+The web does not contain much African-language text, and what it contains is thin and noisy. An audit of the large multilingual crawls everyone trains on found that for many low-resource languages a large share of the data was machine-translated or not in the target language at all ([Kreutzer et al., 2022](../references.md#kreutzer-2022)). At the tail, quality collapses along with quantity.
 
 ### Build it with the people who speak it
 

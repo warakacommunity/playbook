@@ -22,7 +22,7 @@ Annotation is a human judgment, and human judgments carry the background of the 
 
 ## Why annotator background shapes the data
 
-An annotator reads every item through their own language variety, region, gender, age, and lived experience. For a factual task that influence is small. For the subjective tasks that dominate African-language work, such as sentiment, offensiveness, emotion, and sarcasm, it is decisive:
+An annotator reads every item through their own language variety, region, gender, age, and lived experience. For a factual task, that influence is small. For the subjective tasks that dominate African-language work, such as sentiment, offensiveness, emotion, and sarcasm, it is decisive:
 
 - A phrase that is ordinary in one community can read as an insult in another.
 - A tone that one generation hears as respectful another hears as cold.
@@ -39,7 +39,7 @@ A diverse pool helps only if its members' labels actually reach the dataset, so 
 
 ## Record annotator context, with consent
 
-Where it is ethical and consented, record basic, pseudonymised information about each annotator, such as language background, region, and relevant expertise. This metadata serves two purposes:
+Where it is ethical and consented, record basic, pseudonymized information about each annotator, such as language background, region, and relevant expertise. This metadata serves two purposes:
 
 - **Detecting bias.** It lets you check after the fact whether labels split along demographic lines, so you detect bias rather than guess at it.
 - **Keeping different readings.** It makes a perspectivist approach possible, that is, keeping and studying the different readings of an item instead of forcing one answer. You can do this only if you know whose reading each label is.
@@ -50,6 +50,6 @@ Ask background questions once, after consent and before the first item, and link
 
 ## Build awareness, and involve the community
 
-Train annotators to notice their own cultural and personal biases, using paired examples of biased and even-handed labelling. Reinforce that the goal is to apply the guideline consistently, not to impose a personal verdict. Bias-awareness is not a one-off slide. It is a habit kept alive through calibration and feedback.
+Train annotators to notice their own cultural and personal biases, using paired examples of biased and even-handed labeling. Reinforce that the goal is to apply the guideline consistently, not to impose a personal verdict. Bias-awareness is not a one-off slide. It is a habit kept alive through calibration and feedback.
 
 Underneath all of this sits community participation: engaging the communities whose language is being annotated, drawing on native-speaker knowledge, and respecting community norms. This is both a quality practice and an ethical one, and it follows directly from the principle that a community should hold authority over data about it ([Carroll et al., 2020](../references.md#carroll-2020)). Inclusive annotation and good governance are the same commitment seen from two angles.

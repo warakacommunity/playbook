@@ -22,13 +22,13 @@ A handful of beliefs run through every chapter of this playbook. They are the re
 
 ## Build with speakers, not just for them
 
-The people who speak a language know what is correct, what sounds natural, and what is offensive. They belong at the centre of dataset work, not at the end of a pipeline as cheap labellers.
+The people who speak a language know what is correct, what sounds natural, and what is offensive. They belong at the center of dataset work, not at the end of a pipeline as cheap labelers.
 
-The participatory model that this playbook grows out of treats native speakers as co-creators ([Nekoto et al., 2020](../references.md#nekoto-2020)), and it is the approach we recommend throughout. Bird makes the wider case for centring the communities whose languages are at stake rather than treating them as sources of data ([Bird, 2020](../references.md#bird-2020)).
+The participatory model this playbook draws on treats native speakers as co-creators ([Nekoto et al., 2020](../references.md#nekoto-2020)), and it is the approach we recommend throughout. Bird makes the broader case for centering the communities whose languages are at stake rather than treating them as data sources ([Bird, 2020](../references.md#bird-2020)).
 
 ## Consent and ownership come first
 
-Data comes from people, and those people keep a stake in it. Ask for informed consent before anyone contributes, be honest about how the data will be used, and make sure the community stays the owner of what it helps create. The CARE Principles for Indigenous Data Governance set out the same idea as collective benefit and the community's authority to control its data ([Carroll et al., 2020](../references.md#carroll-2020)). Ownership is not a box to tick at release. It shapes every decision, from what you collect to who you let use it.
+Data comes from people, and those people keep a stake in it. Ask for informed consent before anyone contributes, be honest about how the data will be used, and ensure the community remains the owner of what it helps create. The CARE Principles for Indigenous Data Governance reflect the same idea: collective benefit and the community's authority to control its data ([Carroll et al., 2020](../references.md#carroll-2020)). Ownership is not a box to tick at release. It shapes every decision, from what you collect to who you let use it.
 
 ## Quality over scale
 
@@ -58,7 +58,7 @@ These principles do not always pull in the same direction. Scale competes with q
 ## Further reading
 
 - [Nekoto et al. (2020)](../references.md#nekoto-2020): the participatory approach to African-language machine translation that this playbook builds on.
-- [Bird (2020)](../references.md#bird-2020): why language technology should centre the communities whose languages it uses.
+- [Bird (2020)](../references.md#bird-2020): why language technology should center the communities whose languages it uses.
 - [Carroll et al. (2020)](../references.md#carroll-2020): the CARE Principles for Indigenous Data Governance.
 - [Wilkinson et al. (2016)](../references.md#wilkinson-2016): the FAIR principles for making data findable and reusable.
 - [Gebru et al. (2021)](../references.md#gebru-2021): Datasheets for Datasets, a standard set of documentation questions.

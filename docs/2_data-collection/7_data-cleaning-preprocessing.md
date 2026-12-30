@@ -160,7 +160,7 @@ if __name__ == "__main__":
     clean("raw_hausa.jsonl", "clean_hausa.jsonl", expected_lang="hau")
 ```
 
-The duplicate check here is exact-match, which is enough for most collection runs. When near-duplicates are a concern, for example the same news wire republished across several sites with minor edits, reach for MinHash with a library such as `datasketch` rather than comparing every pair, which does not scale. The printed report is not an afterthought: a cleaning step that silently drops most of its input is usually a sign of a wrong language code or a bad threshold, and you only notice if the counts are in front of you.
+The duplicate check here is exact-match, which is enough for most collection runs. When near-duplicates are a concern, for example, the same news wire republished across several sites with minor edits, reach for MinHash with a library such as `datasketch` rather than comparing every pair, which does not scale. The printed report is not an afterthought: a cleaning step that silently drops most of its input usually signals a wrong language code or a bad threshold, and you only notice if the counts are in front of you.
 
 ## A note on the cleaned format
 
@@ -176,4 +176,4 @@ Keeping cleaned data as JSONL, one record per line, is the most practical defaul
 }
 ```
 
-CSV is a reasonable alternative for purely tabular data with no embedded newlines, but it handles multi-line text and commas-in-text poorly, and the diacritics common in African orthographies are more reliably preserved in UTF-8 JSON than in spreadsheets that may re-encode on save. Whatever the format, write it as UTF-8 and never let a tool silently downgrade the encoding.
+CSV is a reasonable alternative for purely tabular data with no embedded newlines, but it handles multi-line text and commas in text poorly, and the diacritics common in African orthographies are more reliably preserved in UTF-8 JSON than in spreadsheets that may re-encode on save. Whatever the format, write it as UTF-8 and never let a tool silently downgrade the encoding.
