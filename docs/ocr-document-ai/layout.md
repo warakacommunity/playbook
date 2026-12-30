@@ -11,7 +11,7 @@ last_update:
 
 *Last reviewed: 2026-07-07.*
 
-Layout and document understanding recovers the structure of a document, not just its text: which parts are titles, paragraphs, columns, tables, and figures, and how they relate. It is what turns a flat OCR transcript into something usable, and it matters most for the complex documents African digitisation actually deals with, such as multi-column newspapers, government forms, and archival records.
+Text and distinct visual components are frequently combined in documents, and the material is dispersed among multiple geographical places. Accurate semantic extraction depends on correctly comprehending complicated layouts, including headers, footers, tables, graphics, and multi-column text(Wang et al., 2025).Layout and document understanding recovers the structure of a document, not just its text: this parts are titles, paragraphs, columns, tables, and figures, and how they relate. It is what turns a flat OCR transcript into something usable, and it matters most for the complex documents African digitisation actually deals with, such as multi-column newspapers, government forms, and archival records.
 
 :::tip[Key points]
 
