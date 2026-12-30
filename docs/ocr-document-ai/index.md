@@ -16,7 +16,7 @@ Documents arrive in many forms, from webpages and office files to digital PDFs a
 
 *Overview of Document AI, adapted from [Cui et al. (2021)](../references.md#cui-2021).*
 
-*The fundamental structure of Document AI technology under the current deep learning framework is shown in  the above Figure , where various document types are extracted using content extraction tools (HTML/XML extraction, PDF parser, OCR, etc.) where text content, layout information, and visual image information are well-organized. In order to perform a range of downstream Document AI tasks, such as document layout analysis, visual information extraction, document visual question answering, document picture categorization, etc., large-scale deep neural networks are then pre-trained and refined. Deep learning, particularly the pre-training method represented by Convolutional Neural Networks (CNN), Graph Neural Networks (GNN), and Transformer architecture has fundamentally changed the conventional machine learning paradigm that necessitates numerous manual annotations [Cui et al., 2021](https://afriplaybook.waraka.org/references.md#cui-2021)).*
+In the figure, content-extraction tools (HTML and XML extraction, PDF parsers, OCR) first turn each document into text, layout and image information. Large neural networks pretrained on many documents, such as CNNs, graph neural networks and Transformers, are then adapted to downstream tasks: layout analysis, information extraction, document question answering and document classification. Pretraining reduces how much task-specific manual annotation is needed ([Cui et al., 2021](../references.md#cui-2021)).
 
 :::tip[Key points]
 
