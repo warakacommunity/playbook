@@ -992,6 +992,10 @@ Kasai, J., Sakaguchi, K., Dunagan, L., Morrison, J., Le Bras, R., Choi, Y., & Sm
 
 Kazemzadeh, S., Ordonez, V., Matten, M., & Berg, T. *ReferItGame: Referring to Objects in Photographs of Natural Scenes.* Proceedings of EMNLP 2014, pp. 787–798. [doi.org/10.3115/v1/D14-1086](https://doi.org/10.3115/v1/D14-1086)
 
+### Ke, W., et al. (2025) {#ke-2025}
+
+Ke, W., Zheng, Y., Li, Y., Xu, H., Nie, D., Wang, P., & He, Y. *Large Language Models in Document Intelligence: A Comprehensive Survey, Recent Advances, Challenges, and Future Trends.* ACM Transactions on Information Systems, 44(1), 1–64.
+
 ### Kendall, M. G., & Babington Smith, B. (1940) {#kendall-1940}
 
 *On the Method of Paired Comparisons.* Biometrika, 31(3–4), 324–345. Introduces circular triads (A over B, B over C, C over A) as the inconsistent elements of a set of paired comparisons, and a coefficient of consistency based on counting them. [doi.org/10.1093/biomet/31.3-4.324](https://doi.org/10.1093/biomet/31.3-4.324)
