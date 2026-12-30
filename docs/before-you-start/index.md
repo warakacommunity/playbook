@@ -8,7 +8,7 @@ last_update:
 
 # Before You Start
 
-Teams sometimes spend months collecting data that already exists. For example a team might collect Hausa sentiment data that [AfriSenti](https://arxiv.org/abs/2302.08956) already covers ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Similarly, a team might annotate Yorùbá named entities before discovering [MasakhaNER 2](https://arxiv.org/abs/2210.12391) ([Adelani et al., 2022a](../references.md#adelani-2022)).
+Teams sometimes spend months collecting data that already exists. For example, a team might collect Hausa sentiment data that [AfriSenti](https://arxiv.org/abs/2302.08956) already covers ([Muhammad et al., 2023a](../references.md#muhammad-2023)). Similarly, a team might annotate Yorùbá named entities before discovering [MasakhaNER 2](https://arxiv.org/abs/2210.12391) ([Adelani et al., 2022a](../references.md#adelani-2022)).
 
 This happens because African-language datasets are hard to find, and the same language often appears under different names and language codes. For example, Swahili has at least three codes in common use ([SIL International, n.d.](../references.md#iso-639-3)):
 
@@ -16,16 +16,16 @@ This happens because African-language datasets are hard to find, and the same la
 - `swa`: the ISO 639-3 code for Swahili as a macrolanguage, covering all its varieties.
 - `swh`: the ISO 639-3 code for Swahili as an individual language, which leaves out Congo Swahili (`swc`).
 
-All three codes refer for Swahili, but a computer treats them as three different labels, and projects do not consistently use the same code.  The Masakhane benchmarks (AfriMMLU, AfriXNLI, AfriMGSM) use `swa` ([Adelani et al., 2024](../references.md#irokobench-2024)). FLORES and Belebele use `swh` ([NLLB Team, 2022](../references.md#nllb-2022); [Bandarkar et al., 2024](../references.md#belebele-2024)). Many Hugging Face datasets and web-crawled corpora use `sw`. As a result, searching for only one code can cause you to miss datasets indexed under the others.
+All three codes refer to Swahili, but a computer treats them as three different labels, and projects do not consistently use the same code. The Masakhane benchmarks (AfriMMLU, AfriXNLI, AfriMGSM) use `swa` ([Adelani et al., 2024](../references.md#irokobench-2024)). FLORES and Belebele use `swh` ([NLLB Team, 2022](../references.md#nllb-2022); [Bandarkar et al., 2024](../references.md#belebele-2024)). Many Hugging Face datasets and web-crawled corpora use `sw`. As a result, searching for only one code can cause you to miss datasets indexed under the others.
 
 A complete list of African-language datasets would not solve this, because new datasets appear every month and no list stays current for long. Instead, this chapter presents four steps to take before building a dataset: search for what already exists, check whether it fits your needs, decide whether to reuse, extend, or build, and learn from the people who created it.
 
 :::tip[Key points]
 
-- Search before you build: the data you need may already exist under different language name or code.
-- Search with every name and ISO code your language (for Swahili: `sw`, `swa`, `swh`).
+- Search before you build: the data you need may already exist under a different language name or code.
+- Search with every name and ISO code your language goes by (for Swahili: `sw`, `swa`, `swh`).
 - Check each dataset's licence, access, fit, labels, splits, guidelines, quality, and documentation.
-- Prefer reusing or extending existing data usually costs less than collecting and annotating.
+- Prefer reusing or extending existing data: it usually costs less than collecting and annotating new data.
 - Read the papers and guidelines, then talk to the people who built the data.
 
 :::

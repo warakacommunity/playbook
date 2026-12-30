@@ -8,7 +8,7 @@ last_update:
 
 # What this playbook is (and isn't)
 
-This page sets out the playbook's scope: what it covers, what it leaves to other guides, and why. Read it to understand whether the playbook addresses your needs or if you plan to write a new chapter.
+This page sets out the playbook's scope: what it covers, what it leaves to other guides, and why. Read it to find out whether the playbook addresses your needs, or if you plan to write a new chapter.
 
 :::tip[Key points]
 
