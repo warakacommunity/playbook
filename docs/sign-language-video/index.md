@@ -8,7 +8,7 @@ last_update:
 
 # Video
 
-Video adds time to vision: the data is moving images, and the tasks read meaning from motion. This chapter groups four of them (sign language, gesture, general video and long video) under one roof because they share the demanding mechanics of working with video, even though they serve very different ends. The headline task for African languages is sign language, the visual languages of Deaf communities. Most language technology needs speech or text as input, which shuts out signed languages and the Deaf people who use them ([Yin et al., 2021](../references.md#yin-2021)), and African sign languages are only now getting their first datasets.
+Video adds time to vision: the data is moving images, and the tasks read meaning from motion.It is easy to describe a short video using a natural language, but machines find it quite difficult. Automatic video description involves understanding of entities including  background scene, humans, objects, human actions, human-object interactions, human humaninteractions, other events, and the order in which events occur (Aafaq et al, 2019).This chapter groups four of them (sign language, gesture, general video and long video) under one roof because they share the demanding mechanics of working with video, even though they serve very different ends. The headline task for African languages is sign language, the visual languages of Deaf communities. Most language technology needs speech or text as input, which shuts out signed languages and the Deaf people who use them ([Yin et al., 2021](../references.md#yin-2021)), and African sign languages are only now getting their first datasets.
 
 This chapter covers:
 
