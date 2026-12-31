@@ -7,7 +7,7 @@ last_update:
   author: Tadesse Destaw
 ---
 
-# Video
+# General Video
 
 *Last reviewed: 2026-07-07.*
 
